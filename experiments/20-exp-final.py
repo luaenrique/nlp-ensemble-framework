@@ -63,7 +63,7 @@ warnings.filterwarnings("ignore")
 VERBOSE = False  # True só pra debug
 
 # ── Output dirs ────────────────────────────────────────────────────────────────
-RESULTS_DIR = "experiment20_final_results"
+RESULTS_DIR = "experiment20_test_kw1_kd5"
 SUMMARY_CSV = os.path.join(RESULTS_DIR, "summary.csv")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
@@ -88,7 +88,7 @@ WARNING_BUFFER_MAX = 500
 ACC_SMOOTHING      = 500
 
 # ── Sweep grid ─────────────────────────────────────────────────────────────────
-SWEEP_WINDOW_SIZES      = [100, 200, 500]
+SWEEP_WINDOW_SIZES      = [100]
 SWEEP_SELECTION_METHODS = ["convex_hull", "convex_hull_per_class"]
 SWEEP_METRICS           = ["mmd"]
 SWEEP_PCT_LABELED       = [1.0]        # extend with 0.8, 0.6, ... in future runs
@@ -161,23 +161,26 @@ DATASETS = (
     #[_yelp_ss(1), _yelp_ss(2)]
 
     # yelp variants 1, 2, 3
-    [_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
+    #[_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
+
+    # focused test: yelp-1-1 only
+    [_yelp(1, 1)]
 )
 
 # ── Encoders ───────────────────────────────────────────────────────────────────
 ENCODERS = [
-    {
-        "name"              : "ModernBERT",
-        "model_name"        : "answerdotai/ModernBERT-base",
-        "model_class"       : ModernBertForSequenceClassification,
-        "trust_remote_code" : False,
-    },
     #{
-    #    "name"              : "Jina-v2",
-    #    "model_name"        : "jinaai/jina-embeddings-v2-base-en",
-    #    "model_class"       : AutoModelForSequenceClassification,
-    #    "trust_remote_code" : True,
+    #    "name"              : "ModernBERT",
+    #    "model_name"        : "answerdotai/ModernBERT-base",
+    #    "model_class"       : ModernBertForSequenceClassification,
+    #    "trust_remote_code" : False,
     #},
+    {
+        "name"              : "Jina-v2",
+        "model_name"        : "jinaai/jina-embeddings-v2-base-en",
+        "model_class"       : AutoModelForSequenceClassification,
+        "trust_remote_code" : True,
+    },
 ]
 
 # ── Device ─────────────────────────────────────────────────────────────────────
@@ -311,8 +314,8 @@ class ADWINDetector:
 
 class RollingBaselineDetector:
     """Estimates mean/std of the signal during warmup, then flags deviations."""
-    def __init__(self, warmup_windows: int = 20, k_warning: float = 2.0,
-                 k_drift: float = 3.0):
+    def __init__(self, warmup_windows: int = 20, k_warning: float = 1.0,
+                 k_drift: float = 5.0):
         self._warmup  = warmup_windows
         self._k_w     = k_warning
         self._k_d     = k_drift
@@ -383,9 +386,9 @@ class PageHinkleyDetector:
 
 
 DETECTOR_FACTORIES = {
-    "ADWIN":   lambda: ADWINDetector(),
+    #"ADWIN":   lambda: ADWINDetector(),
     "Rolling": lambda: RollingBaselineDetector(),
-    "PH":      lambda: PageHinkleyDetector(),
+    #"PH":      lambda: PageHinkleyDetector(),
 }
 
 DETECTOR_STYLES = {
@@ -689,11 +692,9 @@ def pass_retrain(model, tokenizer, label_map, inv_label_map,
                 X_new = X_new[keep_idx]
                 y_new = y_new[keep_idx]
 
-            n_replay   = len(X_new) // 2
-            replay_idx = np.random.choice(len(burnin_texts), n_replay, replace=False)
-            X_train    = np.concatenate([X_new, burnin_texts[replay_idx]])
-            y_train    = np.concatenate([y_new, burnin_labels[replay_idx]])
-            perm       = np.random.permutation(len(X_train))
+            # TEST: no burnin replay — adapt only with warn_buffer + X_sel
+            X_train, y_train = X_new, y_new
+            perm = np.random.permutation(len(X_train))
             X_train, y_train = X_train[perm], y_train[perm]
 
             train_model(model, tokenizer, X_train, y_train, label_map,
