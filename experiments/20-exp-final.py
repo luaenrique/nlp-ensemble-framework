@@ -63,7 +63,7 @@ warnings.filterwarnings("ignore")
 VERBOSE = False  # True só pra debug
 
 # ── Output dirs ────────────────────────────────────────────────────────────────
-RESULTS_DIR = "experiment20_test_kw1_kd5"
+RESULTS_DIR = "experiment20_test_kw1_kd5_2"
 SUMMARY_CSV = os.path.join(RESULTS_DIR, "summary.csv")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
@@ -158,29 +158,29 @@ DATASETS = (
     #[_airbnb(s, v) for s in range(1, 6) for v in range(1, 4)]
     # yelp -ss
     #[_yelp_ss(s) for s in range(1, 6)]
-    #[_yelp_ss(1), _yelp_ss(2)]
+    [_yelp_ss(1), _yelp_ss(2)],
 
     # yelp variants 1, 2, 3
-    #[_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
+    [_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
 
     # focused test: yelp-1-1 only
-    [_yelp(1, 1)]
+    #[_yelp(1, 1)]
 )
 
 # ── Encoders ───────────────────────────────────────────────────────────────────
 ENCODERS = [
-    #{
-    #    "name"              : "ModernBERT",
-    #    "model_name"        : "answerdotai/ModernBERT-base",
-    #    "model_class"       : ModernBertForSequenceClassification,
-    #    "trust_remote_code" : False,
-    #},
     {
-        "name"              : "Jina-v2",
-        "model_name"        : "jinaai/jina-embeddings-v2-base-en",
-        "model_class"       : AutoModelForSequenceClassification,
-        "trust_remote_code" : True,
+        "name"              : "ModernBERT",
+        "model_name"        : "answerdotai/ModernBERT-base",
+        "model_class"       : ModernBertForSequenceClassification,
+        "trust_remote_code" : False,
     },
+    #{
+    #    "name"              : "Jina-v2",
+    #    "model_name"        : "jinaai/jina-embeddings-v2-base-en",
+    #    "model_class"       : AutoModelForSequenceClassification,
+    #   "trust_remote_code" : True,
+    #},
 ]
 
 # ── Device ─────────────────────────────────────────────────────────────────────
