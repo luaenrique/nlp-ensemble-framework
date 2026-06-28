@@ -88,9 +88,9 @@ WARNING_BUFFER_MAX = 500
 ACC_SMOOTHING      = 500
 
 # ── Sweep grid ─────────────────────────────────────────────────────────────────
-SWEEP_WINDOW_SIZES      = [100]
+SWEEP_WINDOW_SIZES      = [100, 200]
 SWEEP_SELECTION_METHODS = ["convex_hull", "convex_hull_per_class"]
-SWEEP_METRICS           = ["mmd"]
+SWEEP_METRICS           = ["mmd", "jsd"]
 SWEEP_PCT_LABELED       = [1.0]        # extend with 0.8, 0.6, ... in future runs
 SWEEP_SEEDS             = [0, 1, 2, 3, 4]
 
@@ -161,7 +161,7 @@ DATASETS = (
 
     [_yelp_ss(1), _yelp_ss(2)]
     # yelp variants 1, 2, 3
-    + [_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
+    #+ [_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
 
     # focused test: yelp-1-1 only
     #[_yelp(1, 1)]
@@ -175,12 +175,12 @@ ENCODERS = [
         "model_class"       : ModernBertForSequenceClassification,
         "trust_remote_code" : False,
     },
-    #{
-    #    "name"              : "Jina-v2",
-    #    "model_name"        : "jinaai/jina-embeddings-v2-base-en",
-    #    "model_class"       : AutoModelForSequenceClassification,
-    #   "trust_remote_code" : True,
-    #},
+    {
+        "name"              : "Jina-v2",
+        "model_name"        : "jinaai/jina-embeddings-v2-base-en",
+        "model_class"       : AutoModelForSequenceClassification,
+        "trust_remote_code" : True,
+    },
 ]
 
 # ── Device ─────────────────────────────────────────────────────────────────────
