@@ -25,6 +25,7 @@ import csv
 import copy
 import time
 import random
+import collections
 import warnings
 import numpy as np
 import pandas as pd
@@ -153,18 +154,64 @@ def _yelp_ss(subset: int) -> dict:
         "burnin_size":     500,
     }
 
+# ── Yelp 5-classes (mesmos CSVs, SEM binarizar) ──────────────────────────────
+# Espelha o `-ds yelp` do benchmark (stars 1..5). Nome com prefixo "yelp5" p/ não
+# colidir com o yelp binário nas saídas.
+def _yelp5(subset: int, variant: int) -> dict:
+    return {
+        "name":            f"yelp5-{subset}-{variant}",
+        "path":            f"datasets/yelp-comdrift-{subset}-{variant}.csv",
+        "text_col":        "text",
+        "label_col":       "stars",
+        "sort_col":        "year_review",
+        "n_total":         None,
+        "drift_positions": _YELP_DRIFT_POS,
+        "burnin_size":     500,
+    }
+
+def _yelp5_ss(subset: int) -> dict:
+    return {
+        "name":            f"yelp5-{subset}-ss",
+        "path":            f"datasets/yelp-comdrift-{subset}-1-ss.csv",
+        "text_col":        "text",
+        "label_col":       "stars",
+        "sort_col":        "year_review",
+        "n_total":         None,
+        "drift_positions": _YELP_DRIFT_POS,
+        "burnin_size":     500,
+    }
+
+# ── tech_non_tech (arquivo único, drift temporal 2009 -> 2026) ────────────────
+# 22.406 tweets, labels string "tech"/"non-tech" (o label_map do exp-20 mapeia
+# strings automaticamente). Ordenado por created_at; o bloco de 2009 termina
+# em ~12.100, onde começa o salto temporal (a mudança de conceito).
+def _tech_non_tech() -> dict:
+    return {
+        "name":            "tech_non_tech",
+        "path":            "datasets/tech_non_tech_dataset.csv",
+        "text_col":        "text",
+        "label_col":       "label",
+        "sort_col":        "created_at",
+        "n_total":         None,
+        "drift_positions": [12_100],
+        "burnin_size":     500,
+    }
+
 DATASETS = (
-    # airbnb variants 1, 2, 3
-    #[_airbnb(s, v) for s in range(1, 6) for v in range(1, 4)]
-    # yelp -ss
-    #[_yelp_ss(s) for s in range(1, 6)]
+    # airbnb: semantic-shift (-ss) + variante padrão (scenario 1)
+    [_airbnb_ss(s) for s in range(1, 6)]
+    + [_airbnb(s, 1) for s in range(1, 6)]
 
-    [_yelp_ss(1), _yelp_ss(2)]
-    # yelp variants 1, 2, 3
-    #+ [_yelp(s, v) for s in range(1, 6) for v in range(1, 4)]
+    # yelp BINÁRIO (2 classes): -ss + variante 1
+    + [_yelp_ss(s) for s in range(1, 6)]
+    + [_yelp(s, 1) for s in range(1, 6)]
 
-    # focused test: yelp-1-1 only
-    #[_yelp(1, 1)]
+    # yelp 5-CLASSES: -ss + variante 1
+    + [_yelp5_ss(s) for s in range(1, 6)]
+    + [_yelp5(s, 1) for s in range(1, 6)]
+
+    # tech_non_tech (arquivo único)
+    + [_tech_non_tech()]
 )
 
 # ── Encoders ───────────────────────────────────────────────────────────────────
@@ -563,8 +610,11 @@ def pass_baseline(model, tokenizer, inv_label_map,
                   window_size: int, burnin_size: int) -> tuple:
     """No drift detection, no retraining. Returns (positions, accuracies, per_window_rows)."""
     n_windows       = len(stream_texts) // window_size
-    correct_history = []
-    y_true_history, y_pred_history = [], []
+    # deques limitados a ACC_SMOOTHING: só os últimos ACC_SMOOTHING itens são
+    # usados, então guardar o stream inteiro era desperdício (acúmulo de memória)
+    correct_history = collections.deque(maxlen=ACC_SMOOTHING)
+    y_true_history  = collections.deque(maxlen=ACC_SMOOTHING)
+    y_pred_history  = collections.deque(maxlen=ACC_SMOOTHING)
     positions, accuracies, per_window_rows = [], [], []
     cuda_available = torch.cuda.is_available()
 
@@ -582,9 +632,8 @@ def pass_baseline(model, tokenizer, inv_label_map,
         correct_history.extend((preds_orig == y_win).astype(int).tolist())
         y_true_history.extend(y_win.tolist())
         y_pred_history.extend(preds_orig.tolist())
-        acc = float(np.mean(correct_history[-ACC_SMOOTHING:]))
-        macro_f1 = float(f1_score(y_true_history[-ACC_SMOOTHING:],
-                                  y_pred_history[-ACC_SMOOTHING:],
+        acc = float(np.mean(correct_history))
+        macro_f1 = float(f1_score(list(y_true_history), list(y_pred_history),
                                   average="macro", zero_division=0))
         pos = burnin_size + start + window_size // 2
 
@@ -621,8 +670,11 @@ def pass_retrain(model, tokenizer, label_map, inv_label_map,
                  pct_labeled: float = 1.0) -> tuple:
     """Drift detection + LoRA adaptation."""
     n_windows       = len(stream_texts) // window_size
-    correct_history = []
-    y_true_history, y_pred_history = [], []
+    # deques limitados a ACC_SMOOTHING: só os últimos ACC_SMOOTHING itens são
+    # usados, então guardar o stream inteiro era desperdício (acúmulo de memória)
+    correct_history = collections.deque(maxlen=ACC_SMOOTHING)
+    y_true_history  = collections.deque(maxlen=ACC_SMOOTHING)
+    y_pred_history  = collections.deque(maxlen=ACC_SMOOTHING)
     positions, accuracies, adapt_positions = [], [], []
     warn_buffer_X, warn_buffer_y = [], []
     per_window_rows = []
@@ -648,9 +700,8 @@ def pass_retrain(model, tokenizer, label_map, inv_label_map,
         correct_history.extend((preds_orig == y_win).astype(int).tolist())
         y_true_history.extend(y_win.tolist())
         y_pred_history.extend(preds_orig.tolist())
-        acc = float(np.mean(correct_history[-ACC_SMOOTHING:]))
-        macro_f1 = float(f1_score(y_true_history[-ACC_SMOOTHING:],
-                                  y_pred_history[-ACC_SMOOTHING:],
+        acc = float(np.mean(correct_history))
+        macro_f1 = float(f1_score(list(y_true_history), list(y_pred_history),
                                   average="macro", zero_division=0))
         pos = burnin_size + start + window_size // 2
 
