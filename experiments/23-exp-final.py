@@ -6,11 +6,9 @@ benchmark, pegando o 3º drift em 150k — e no MESMO experimento varrer o detec
 Rolling com k_drift=3 (mais sensível, 3σ) E k_drift=5 (5σ). k_warning=1 fixo.
 Detector FROZEN (baseline congelada — a variante que ganhou do re-warmup).
 
-Escopo: SÓ airbnb-ss (semantic shift, cenário justo P(X)). Cada dataset roda com
-os dois k_drift → run_tag inclui "rolling_kd3"/"rolling_kd5".
-RESULTS_DIR próprio; não mexe no 20/21/22 (que ficam em 150k).
-
-Pra incluir o class-swap (v1) também: + [_airbnb(s, 1) for s in range(1, 6)] no DATASETS.
+Escopo: TODO o airbnb — ss (P(X)) + v1 class-swap + v2 class-shift (P(Y|X)),
+subsets 1-5. Cada dataset roda com os dois k_drift → run_tag inclui
+"rolling_kd3"/"rolling_kd5". RESULTS_DIR próprio; não mexe no 20/21/22 (150k).
 """
 
 # ── Imports ────────────────────────────────────────────────────────────────────
@@ -192,10 +190,17 @@ def _tech_non_tech() -> dict:
         "burnin_size":     500,
     }
 
+# Split por subsets — rode 3 cópias (23 / 23b / 23c) com SUBSETS diferentes,
+# cada uma numa GPU. Compartilham o RESULTS_DIR (per_window não colide);
+# summary é por-cópia (nome inclui os subsets) pra não ter corrida de escrita.
+#   cópia 1 (23):  [1, 2]     cópia 2 (23b): [3, 4]     cópia 3 (23c): [5]
+SUBSETS = [1, 2]   # <<< ÚNICA linha que muda entre as cópias
 DATASETS = (
-    # SÓ airbnb-ss, stream INTEIRO (200k, n_total=None). Cada um roda kd3 E kd5.
-    [_airbnb_ss(s) for s in range(1, 6)]
+    [_airbnb_ss(s) for s in SUBSETS]      # ss  (semantic shift, P(X))
+    + [_airbnb(s, 1) for s in SUBSETS]    # v1  (class swap,  P(Y|X))
+    + [_airbnb(s, 2) for s in SUBSETS]    # v2  (class shift, P(Y|X))
 )
+SUMMARY_CSV = os.path.join(RESULTS_DIR, "summary_s" + "".join(map(str, SUBSETS)) + ".csv")
 
 # ── Encoders ───────────────────────────────────────────────────────────────────
 ENCODERS = [
