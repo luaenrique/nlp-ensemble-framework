@@ -1214,3 +1214,12 @@ airbnb-4-2_jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s4,airbnb-4-2,Jina-v2
 airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd3,mmd,100,1.0,4,0.4863,0.9202,0.3304,0.9036,0.1702,0.4498,251,654.7,12327.7
 airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd5,mmd,100,1.0,4,0.4863,0.9031,0.3304,0.881,0.1702,0.4129,184,671.5,12327.7
 airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd3,jsd,100,1.0,4,0.4863,0.9591,0.3304,0.9537,0.1702,0.5832,978,1113.9,12327.7
+airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd5,jsd,100,1.0,4,0.4863,0.9599,0.3304,0.9556,0.1702,0.568,578,1072.8,12326.0
+airbnb-4-2_jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull,rolling_kd3,mmd,200,1.0,4,0.4861,0.8213,0.3305,0.7766,0.1698,0.3002,73,569.7,12326.0
+airbnb-4-2_jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull,rolling_kd5,mmd,200,1.0,4,0.4861,0.7548,0.3305,0.6875,0.1698,0.2951,48,555.6,12326.0
+airbnb-4-2_jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull,rolling_kd3,jsd,200,1.0,4,0.4861,0.9546,0.3305,0.9486,0.1698,0.5735,463,1040.6,12326.0
+airbnb-4-2_jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull,rolling_kd5,jsd,200,1.0,4,0.4861,0.8979,0.3305,0.8732,0.1698,0.4833,199,828.9,12326.0
+airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd3,mmd,200,1.0,4,0.4861,0.8501,0.3305,0.8131,0.1698,0.3271,86,602.1,12326.0
+airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd5,mmd,200,1.0,4,0.4861,0.6465,0.3305,0.5436,0.1698,0.228,31,519.3,12326.0
+airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd3,jsd,200,1.0,4,0.4861,0.9268,0.3305,0.9119,0.1698,0.4936,384,979.0,12326.0
+airbnb-4-2_jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s4,airbnb-4-2,Jina-v2,convex_hull_per_class,rolling_kd5,jsd,200,1.0,4,0.4861,0.9459,0.3305,0.937,0.1698,0.5798,436,1131.1,12326.0
