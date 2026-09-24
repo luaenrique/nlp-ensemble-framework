@@ -65,7 +65,7 @@ VERBOSE = False  # True só pra debug
 
 # ── Output dirs ────────────────────────────────────────────────────────────────
 RESULTS_DIR = "experiment26_yelp_kd5"
-SUBSETS     = [3, 4]   # copia b
+SUBSETS     = [3]      # copia b -- subset 4 movido p/ jobs dedicados (job_y5_4-1/4-2)
 SUMMARY_CSV = os.path.join(RESULTS_DIR, "summary_y5_s" + "".join(map(str, SUBSETS)) + ".csv")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
