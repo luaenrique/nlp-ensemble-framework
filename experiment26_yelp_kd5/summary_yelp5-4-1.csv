@@ -1,0 +1,11 @@
+run_tag,dataset,encoder,selection_method,detector,metric,window_size,pct_labeled,seed,mean_acc_baseline,mean_acc_retrain,mean_acc_post_drift_baseline,mean_acc_post_drift_retrain,mean_macro_f1_baseline,mean_macro_f1_retrain,n_adaptations,wall_time_s,peak_gpu_mem_mb
+yelp5-4-1_modernbert_convex_hull_rolling_mmd_w100_pct100_s0,yelp5-4-1,ModernBERT,convex_hull,Rolling,mmd,100,1.0,0,0.1781,0.2127,0.1226,0.1687,0.103,0.098,3,866.0,8027.3
+yelp5-4-1_modernbert_convex_hull_rolling_jsd_w100_pct100_s0,yelp5-4-1,ModernBERT,convex_hull,Rolling,jsd,100,1.0,0,0.1781,0.3596,0.1226,0.3612,0.103,0.1252,27,891.1,8052.4
+yelp5-4-1_modernbert_convex_hull_per_class_rolling_mmd_w100_pct100_s0,yelp5-4-1,ModernBERT,convex_hull_per_class,Rolling,mmd,100,1.0,0,0.1781,0.1531,0.1226,0.0893,0.103,0.0839,1,859.4,7795.4
+yelp5-4-1_modernbert_convex_hull_per_class_rolling_jsd_w100_pct100_s0,yelp5-4-1,ModernBERT,convex_hull_per_class,Rolling,jsd,100,1.0,0,0.1781,0.4239,0.1226,0.4432,0.103,0.1347,21,887.3,8046.1
+yelp5-4-1_modernbert_convex_hull_rolling_mmd_w200_pct100_s0,yelp5-4-1,ModernBERT,convex_hull,Rolling,mmd,200,1.0,0,0.1779,0.1624,0.1223,0.1017,0.1028,0.0925,1,805.0,8052.4
+yelp5-4-1_modernbert_convex_hull_rolling_jsd_w200_pct100_s0,yelp5-4-1,ModernBERT,convex_hull,Rolling,jsd,200,1.0,0,0.1779,0.3625,0.1223,0.3609,0.1028,0.1288,23,847.9,8021.0
+yelp5-4-1_modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s0,yelp5-4-1,ModernBERT,convex_hull_per_class,Rolling,mmd,200,1.0,0,0.1779,0.1614,0.1223,0.1003,0.1028,0.0916,1,809.5,8021.0
+yelp5-4-1_modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s0,yelp5-4-1,ModernBERT,convex_hull_per_class,Rolling,jsd,200,1.0,0,0.1779,0.4063,0.1223,0.4195,0.1028,0.133,25,860.9,8052.4
+yelp5-4-1_modernbert_convex_hull_rolling_mmd_w100_pct100_s1,yelp5-4-1,ModernBERT,convex_hull,Rolling,mmd,100,1.0,1,0.1825,0.144,0.1392,0.0881,0.1015,0.0843,1,850.3,8046.1
+yelp5-4-1_modernbert_convex_hull_rolling_jsd_w100_pct100_s1,yelp5-4-1,ModernBERT,convex_hull,Rolling,jsd,100,1.0,1,0.1825,0.3845,0.1392,0.4032,0.1015,0.1189,20,894.3,8052.4

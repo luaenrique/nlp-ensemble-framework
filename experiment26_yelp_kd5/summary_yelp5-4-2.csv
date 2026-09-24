@@ -1,0 +1,10 @@
+run_tag,dataset,encoder,selection_method,detector,metric,window_size,pct_labeled,seed,mean_acc_baseline,mean_acc_retrain,mean_acc_post_drift_baseline,mean_acc_post_drift_retrain,mean_macro_f1_baseline,mean_macro_f1_retrain,n_adaptations,wall_time_s,peak_gpu_mem_mb
+yelp5-4-2_modernbert_convex_hull_rolling_mmd_w100_pct100_s0,yelp5-4-2,ModernBERT,convex_hull,Rolling,mmd,100,1.0,0,0.1786,0.1822,0.1276,0.1259,0.0974,0.0985,1,859.7,8045.8
+yelp5-4-2_modernbert_convex_hull_rolling_jsd_w100_pct100_s0,yelp5-4-2,ModernBERT,convex_hull,Rolling,jsd,100,1.0,0,0.1786,0.183,0.1276,0.1248,0.0974,0.0915,10,876.0,8038.6
+yelp5-4-2_modernbert_convex_hull_per_class_rolling_mmd_w100_pct100_s0,yelp5-4-2,ModernBERT,convex_hull_per_class,Rolling,mmd,100,1.0,0,0.1786,0.1822,0.1276,0.1259,0.0974,0.0984,1,864.2,8045.8
+yelp5-4-2_modernbert_convex_hull_per_class_rolling_jsd_w100_pct100_s0,yelp5-4-2,ModernBERT,convex_hull_per_class,Rolling,jsd,100,1.0,0,0.1786,0.1832,0.1276,0.1231,0.0974,0.0895,10,877.2,8038.6
+yelp5-4-2_modernbert_convex_hull_rolling_mmd_w200_pct100_s0,yelp5-4-2,ModernBERT,convex_hull,Rolling,mmd,200,1.0,0,0.1786,0.1822,0.1275,0.1257,0.0974,0.0959,1,810.4,7754.2
+yelp5-4-2_modernbert_convex_hull_rolling_jsd_w200_pct100_s0,yelp5-4-2,ModernBERT,convex_hull,Rolling,jsd,200,1.0,0,0.1786,0.1825,0.1275,0.1243,0.0974,0.1012,7,819.1,8034.4
+yelp5-4-2_modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s0,yelp5-4-2,ModernBERT,convex_hull_per_class,Rolling,mmd,200,1.0,0,0.1786,0.1825,0.1275,0.1262,0.0974,0.0996,1,812.7,7802.9
+yelp5-4-2_modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s0,yelp5-4-2,ModernBERT,convex_hull_per_class,Rolling,jsd,200,1.0,0,0.1786,0.1829,0.1275,0.1231,0.0974,0.076,6,820.2,7901.3
+yelp5-4-2_modernbert_convex_hull_rolling_mmd_w100_pct100_s1,yelp5-4-2,ModernBERT,convex_hull,Rolling,mmd,100,1.0,1,0.1679,0.2374,0.1264,0.2189,0.1007,0.1046,3,848.8,7901.3

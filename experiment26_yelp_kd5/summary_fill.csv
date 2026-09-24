@@ -41,3 +41,4 @@ yelp-4-2_modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s4,yelp-4-2,Mo
 yelp-4-2_modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s4,yelp-4-2,ModernBERT,convex_hull_per_class,Rolling,jsd,200,1.0,4,0.5761,0.5331,0.5025,0.4447,0.3529,0.3733,6,792.0,8038.5
 yelp-4-2_jina-v2_convex_hull_rolling_mmd_w100_pct100_s0,yelp-4-2,Jina-v2,convex_hull,Rolling,mmd,100,1.0,0,0.5761,0.5852,0.5023,0.479,0.3529,0.4504,17,851.0,12321.9
 yelp-4-2_jina-v2_convex_hull_rolling_jsd_w100_pct100_s0,yelp-4-2,Jina-v2,convex_hull,Rolling,jsd,100,1.0,0,0.5761,0.6506,0.5023,0.5645,0.3529,0.4996,37,927.2,12321.9
+yelp-4-2_jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s0,yelp-4-2,Jina-v2,convex_hull_per_class,Rolling,mmd,100,1.0,0,0.5761,0.5828,0.5023,0.4745,0.3529,0.4545,21,885.7,12321.7
