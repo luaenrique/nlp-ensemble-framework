@@ -17,7 +17,9 @@ case "$PRESET" in
     COMBOS=""
     for s in 1 2 3 4 5; do COMBOS="$COMBOS airbnb-$s-1 airbnb-$s-2"; done
     for s in 1 2 3 4 5; do COMBOS="$COMBOS yelp-$s-1 yelp-$s-2"; done
-    ARMS="hyb05,hyb10"; SEEDS="0,1,2" ;;
+    # controle junto: runs do exp-23/26 nao sao reaproveitaveis (GPU nao e
+    # bit-reproduzivel entre execucoes; ver docstring do 27-hybrid-exp.py)
+    ARMS="signal,hyb05,hyb10"; SEEDS="0,1,2" ;;
   *)
     COMBOS="$PRESET"; ARMS="${EXP27_ARMS:-hyb05,hyb10}"; SEEDS="${EXP27_SEEDS:-0,1,2}" ;;
 esac

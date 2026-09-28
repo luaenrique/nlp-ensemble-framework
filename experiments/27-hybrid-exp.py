@@ -22,12 +22,24 @@ Contabilidade de rotulos: cada janela grava labels_detect (gastos na deteccao) e
 labels_adapt (gastos no fine-tuning), e o summary totaliza os dois + a fracao do
 stream que foi rotulada. E o eixo da tese: quantos rotulos para fechar o gap.
 
-Braco de controle (sem ramo de erro) = os runs rolling_kd3 que JA existem em
-experiment23_airbnb200k_kd35/ e experiment26_yelp_kd5/. A amostragem de rotulo
-usa um RNG proprio, entao o stream global de numeros aleatorios nao muda e o
-arm "signal" daqui reproduz aqueles runs bit a bit. Por isso o default nao
-re-roda o controle (economiza metade do tempo); use ARMS=signal,hyb05,hyb10 se
-quiser reproduzir.
+Braco de controle: SEMPRE rodar junto ("signal" em ARMS). NAO reaproveitar os
+runs rolling_kd3 do exp-23/exp-26.
+
+A amostragem de rotulo usa RNG proprio e nao perturba o np.random global, mas
+isso NAO basta: o fine-tuning LoRA na GPU nao e bit-reproduzivel. Medido no
+smoke (airbnb-1-1, seed 0): controle e hyb05 sao identicos ate a janela 22, que
+e a primeira adaptacao; na janela 23 o JSD ja diverge (0.011349 vs 0.011217) e
+ao longo de ~130 adaptacoes as trajetorias separam de vez (130 vs 120
+adaptacoes, macro-F1 0.394 vs 0.383) mesmo com o ramo de erro NUNCA tendo
+disparado nesse run (n_adapt_error=0).
+
+Consequencias praticas:
+  - comparar arm contra arm SO dentro do mesmo processo (mesma GPU, mesmo
+    estado inicial), que e o que este script faz;
+  - o exp-23 da airbnb-1-1 seed 0 tem 100 adaptacoes e F1 0.346 contra 130 e
+    0.394 aqui: a diferenca e de execucao, nao de metodo;
+  - seed unica nao decide nada. O desvio entre seeds no consolidado e ~0.157 de
+    macro-F1, muito maior que o efeito que estamos medindo.
 
 Paralelismo: UM stream por processo, via env var COMBO (ex.: COMBO=airbnb-3-1).
 Cada processo escreve so em experiment27_hybrid/<COMBO>/ e num summary proprio,

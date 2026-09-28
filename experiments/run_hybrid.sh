@@ -28,13 +28,14 @@ SMOKE_ARMS="signal,hyb05,hyb10"
 SMOKE_SEEDS="0"
 
 # pilot: class swap + class shift no airbnb e no yelp binario (onde perdemos).
-# Sem o braco de controle: os runs rolling_kd3 equivalentes ja existem em
-# experiment23_airbnb200k_kd35/ e experiment26_yelp_kd5/ (mesmas seeds, mesma
-# config) e a amostragem de rotulo usa RNG proprio, entao sao comparaveis.
+# COM braco de controle: o smoke mostrou que os runs do exp-23/26 NAO sao
+# reaproveitaveis (o fine-tuning LoRA na GPU nao e bit-reproduzivel, e ao longo
+# de ~130 adaptacoes as trajetorias divergem). Controle e hibrido tem de rodar no
+# mesmo processo pra comparacao ser pareada.
 PILOT_COMBOS=""
 for s in 1 2 3 4 5; do PILOT_COMBOS="$PILOT_COMBOS airbnb-$s-1 airbnb-$s-2"; done
 for s in 1 2 3 4 5; do PILOT_COMBOS="$PILOT_COMBOS yelp-$s-1 yelp-$s-2"; done
-PILOT_ARMS="hyb05,hyb10"
+PILOT_ARMS="signal,hyb05,hyb10"
 PILOT_SEEDS="0,1,2"
 
 case "$PRESET" in
