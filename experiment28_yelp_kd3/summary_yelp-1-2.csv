@@ -1,0 +1,6 @@
+run_tag,dataset,encoder,selection_method,detector,metric,window_size,pct_labeled,seed,mean_acc_baseline,mean_acc_retrain,mean_acc_post_drift_baseline,mean_acc_post_drift_retrain,mean_macro_f1_baseline,mean_macro_f1_retrain,n_adaptations,wall_time_s,peak_gpu_mem_mb
+yelp-1-2_jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0,yelp-1-2,Jina-v2,convex_hull,rolling_kd3,jsd,100,1.0,0,0.5718,0.6903,0.4978,0.6202,0.3509,0.5906,57,951.8,12319.0
+yelp-1-2_jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1,yelp-1-2,Jina-v2,convex_hull,rolling_kd3,jsd,100,1.0,1,0.5718,0.7941,0.4978,0.762,0.3509,0.7189,143,1112.9,12319.7
+yelp-1-2_jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2,yelp-1-2,Jina-v2,convex_hull,rolling_kd3,jsd,100,1.0,2,0.5718,0.8059,0.4978,0.7848,0.3509,0.6721,117,1107.0,12319.7
+yelp-1-2_jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s3,yelp-1-2,Jina-v2,convex_hull,rolling_kd3,jsd,100,1.0,3,0.5718,0.8019,0.4978,0.7719,0.3509,0.7204,162,1147.6,12319.7
+yelp-1-2_jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s4,yelp-1-2,Jina-v2,convex_hull,rolling_kd3,jsd,100,1.0,4,0.5718,0.7702,0.4978,0.7483,0.3509,0.6225,140,1165.7,12319.7
