@@ -1,0 +1,54 @@
+% figures_thesis.tex — ambientes figure para as figuras geradas por
+% make_thesis_figs.py. Os \label casam com os \ref de results_analysis.tex.
+% Requer \usepackage{graphicx} e \graphicspath{{experiments/paper_figs/}}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_kd3}
+  \caption{Windowed macro-F1 along the stream for six representative streams,
+  under \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$. Solid: our method,
+  with a $\pm1$ s.d.\ band over five seeds. Dashed: the same encoder and window
+  without adaptation. Dotted: the supervised SBERT-FT benchmark, drawn as its
+  own per-window trace where the benchmark's per-instance predictions were
+  available and as its run mean otherwise. Vertical dotted lines mark the
+  injected drift points. Recovery is immediate under semantic shift and slow or
+  partial when only $p(y \mid X)$ changes.}
+  \label{fig:traces}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_detector_kd3_kd5}
+  \caption{Effect of the Rolling detector threshold, with the configuration held
+  fixed at \texttt{J/gl/JSD/W100}. Left: each stream as one point, $3\sigma$
+  against $5\sigma$; every point lies above the diagonal. Right: the per-stream
+  gain grouped by dataset family. Loosening the threshold improves macro-F1 on
+  all 44 streams, by $+8.4$ points on average, which exceeds any difference we
+  measure between selection strategies or distance metrics.}
+  \label{fig:detector}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_top5_kd3_airbnb}
+  \caption{The five best configurations against the non-adapted baseline and the
+  supervised benchmark, one observation per stream. The full 16-configuration
+  grid at $k_{\text{drift}}=3$ was run on the Airbnb streams; the equivalent
+  figure over all 44 streams at $5\sigma$
+  (\texttt{fig\_top5\_kd5\_all}) yields the same top-five ranking. All five use
+  the Jina-v2 encoder and four use a window of 100. The horizontal dash inside
+  each box is the mean.}
+  \label{fig:top5}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_recovery}
+  \caption{Fraction of the baseline-to-benchmark interval recovered by label-free
+  adaptation, $(\text{Ours}-\text{Base.})/(\text{Bench.}-\text{Base.})$, by
+  dataset family and drift regime. Values at or above 100\% mean the method
+  reaches the supervised benchmark without using labels to detect drift. The
+  monotone decline from semantic shift to class shift follows from the detection
+  signal being a statistic of $p(X)$ only.}
+  \label{fig:recovery}
+\end{figure}

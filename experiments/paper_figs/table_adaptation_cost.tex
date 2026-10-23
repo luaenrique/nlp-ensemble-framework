@@ -1,0 +1,27 @@
+\begin{table}[t]
+  \caption{Adaptation frequency under J/gl/JSD/W100 with
+  $k_{\text{drift}}=3$, for the five most and three least frequently adapting
+  streams. Ad.\ is adaptation events per run and Rate is the fraction of
+  windows that triggered one. On the most active streams the system
+  retrains every few windows, which is closer to continuous retraining than
+  to drift-triggered adaptation, and bounds how strong the label-efficiency
+  claim can be made. Each event consumes the labels of the selected samples.}
+  \label{tab:adaptation-cost}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Stream & Regime & Ad. & Rate (\%) & Windows/Ad. & F1 \\
+    \midrule
+    airbnb-2-1   & Cl.\ swap    & 1111 & 55.9 & 1.8 & 67.6 \\
+    airbnb-2-ss  & Sem.\ shift  & 1008 & 50.6 & 2.0 & 68.0 \\
+    airbnb-4-2   & Cl.\ shift   & 956 & 48.1 & 2.1 & 58.2 \\
+    airbnb-5-1   & Cl.\ swap    & 918 & 46.2 & 2.2 & 64.8 \\
+    airbnb-5-ss  & Sem.\ shift  & 843 & 42.3 & 2.4 & 67.5 \\
+    \midrule
+    airbnb-3-2   & Cl.\ shift   & 94 & 4.7 & 21.2 & 31.2 \\
+    yelp-3-2     & Cl.\ shift   & 92 & 4.6 & 21.8 & 59.9 \\
+    tech_non_tech & Real         & 6 & 2.6 & 39.1 & 72.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
