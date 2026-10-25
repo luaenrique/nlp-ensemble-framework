@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+  \centering
+  \caption{The five best configurations by mean macro-F1 over all streams, broken down by dataset family. Encoder J is Jina-v2 and M is ModernBERT; gl and pc are the global and per-class convex hull. The full 16-configuration grid was run at $k_{\text{drift}}=3$ for Airbnb and TechNonTech and at $k_{\text{drift}}=5$ for Yelp (Airbnb: $k=3$, Yelp-2c: $k=5$, Yelp-5c: $k=5$, Tech: $k=3$), so the Yelp columns are not directly comparable with the others in absolute terms; the ranking, which is what this table reports, is unchanged between the two thresholds.}
+  \label{tab:top5_datasets}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Configuration & Airbnb & Yelp-2c & Yelp-5c & Tech & All \\
+    \midrule
+    \texttt{J/gl/JSD/W100} & 54.4 & 69.8 & 37.8 & 72.0 & 54.4 \\
+    \texttt{J/pc/JSD/W100} & 53.8 & 69.0 & 36.6 & 71.6 & 53.6 \\
+    \texttt{J/gl/MMD/W100} & 49.6 & 62.1 & 28.5 & 84.1 & 47.7 \\
+    \texttt{J/pc/MMD/W100} & 48.8 & 61.3 & 28.1 & 82.0 & 46.9 \\
+    \texttt{J/pc/JSD/W200} & 46.6 & 50.2 & 18.7 & 79.4 & 39.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
