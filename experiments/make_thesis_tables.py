@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-make_thesis_tables.py — tabelas LaTeX da dissertacao, todas em rolling_kd3.
+make_thesis_tables.py: tabelas LaTeX da dissertacao, todas em rolling_kd3.
 
 Gera em experiments/paper_figs/:
   table_main_kd3.tex            resultado principal por familia x regime
@@ -156,7 +156,9 @@ def table_cost(d):
             L.append(lbl)
         for _, r in part.iterrows():
             wpa = 1.0 / r.adapt_rate if r.adapt_rate else np.inf
-            L.append(f"    {r.ds:12} & {REG_TEX[r.reg]:12} & {r.n_adapt:.0f} & "
+            # \texttt protege o underscore de tech_non_tech, que senao quebra o LaTeX
+            name = r"\texttt{" + r.ds.replace("_", r"\_") + "}"
+            L.append(f"    {name:28} & {REG_TEX[r.reg]:12} & {r.n_adapt:.0f} & "
                      f"{r.adapt_rate*100:.1f} & {wpa:.1f} & {r.f1:.1f} \\\\")
     L += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}"]
     return "\n".join(L) + "\n"

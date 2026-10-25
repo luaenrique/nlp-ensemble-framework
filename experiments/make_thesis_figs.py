@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-make_thesis_figs.py — figuras da dissertacao, grayscale para impressao.
+make_thesis_figs.py: figuras da dissertacao, grayscale para impressao.
 
 Gera em experiments/paper_figs/ (png + pdf):
   fig_traces_kd3        macro-F1 ao longo do stream: baseline / ours / benchmark

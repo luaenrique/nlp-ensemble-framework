@@ -1,5 +1,5 @@
 """
-thesis_data.py — camada de dados unica para as figuras e tabelas da dissertacao.
+thesis_data.py: camada de dados unica para as figuras e tabelas da dissertacao.
 
 Resolve, para cada stream, ONDE estao os per_window do detector pedido. Isso era
 espalhado por varios scripts e e a origem de um erro real: o consolidado antigo
