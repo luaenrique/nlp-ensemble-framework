@@ -26,11 +26,12 @@ The comparison against the supervised SBERT-FT benchmark is more informative,
 because it separates cleanly by drift regime. Under semantic shift, where the
 text distribution $p(X)$ changes, the method is level with or ahead of a system
 that consumes every label in the stream: $+3.5$ on Yelp-2c, $+4.2$ on Yelp-5c
-and $-1.0$ on Airbnb, winning on 9 of the 13 streams. Expressed as the fraction
-of the baseline-to-benchmark interval that adaptation recovers
-(Figure~\ref{fig:recovery}), this is 97--116\%. When the drift is confined to
-$p(y \mid X)$ the picture degrades monotonically: 77--98\% recovered under class
-swap and 50--86\% under class shift.
+and $-1.0$ on Airbnb, winning on 9 of the 13 streams. When the drift is confined
+to $p(y \mid X)$ the remaining distance grows monotonically
+(Figure~\ref{fig:deltas}, right): $-0.9$ to $-14.0$ under class swap and $-4.8$
+to $-26.1$ under class shift. The gain over the baseline, by contrast, is large
+in every regime ($+25.8$ to $+55.5$), so the drift regime does not decide whether
+adaptation helps, only how much of the supervised result it reaches.
 
 This ordering is not incidental, it follows from the detection signal. MMD and
 JSD are computed between embeddings of the current window and of a reference

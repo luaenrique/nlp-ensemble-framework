@@ -41,14 +41,16 @@
   \label{fig:top5}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{fig_recovery}
-  \caption{Fraction of the baseline-to-benchmark interval recovered by label-free
-  adaptation, $(\text{Ours}-\text{Base.})/(\text{Bench.}-\text{Base.})$, by
-  dataset family and drift regime. Values at or above 100\% mean the method
-  reaches the supervised benchmark without using labels to detect drift. The
-  monotone decline from semantic shift to class shift follows from the detection
-  signal being a statistic of $p(X)$ only.}
-  \label{fig:recovery}
+  \includegraphics[width=\linewidth]{fig_deltas}
+  \caption{Left: the gain of adaptation over its own non-adapted baseline,
+  which is what the method contributes. Right: the remaining distance to the
+  supervised benchmark, where values above zero mean the label-free method is
+  ahead of a system that consumes every label. Both panels are in macro-F1
+  points on the same scale of measurement, shown separately because their
+  ranges differ. Adaptation contributes between 26 and 55 points in every
+  regime; what changes across regimes is how much of the supervised result
+  remains out of reach.}
+  \label{fig:deltas}
 \end{figure}

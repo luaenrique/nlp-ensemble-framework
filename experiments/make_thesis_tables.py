@@ -37,10 +37,12 @@ def collect(k_drift=3) -> pd.DataFrame:
         if np.isnan(f1):
             continue
         st = T.adapt_stats(rp)
+        per_seed = T.per_seed_f1(rp)
         rows.append(dict(ds=ds, fam=T.family(ds), reg=T.regime(ds), f1=f1,
+                         sd=float(np.std(per_seed)) if len(per_seed) > 1 else np.nan,
                          base=T.mean_f1(T.baseline_paths(ds, k_drift=k_drift)),
                          bench=T.bench_f1(ds), n_adapt=st["n_adapt"],
-                         adapt_rate=st["adapt_rate"], seeds=len(T.per_seed_f1(rp))))
+                         adapt_rate=st["adapt_rate"], seeds=len(per_seed)))
     return pd.DataFrame(rows)
 
 
@@ -51,11 +53,13 @@ def blocks(d: pd.DataFrame) -> list:
             s = d[(d.fam == fam) & (d.reg == reg)]
             if not len(s):
                 continue
-            span = s.bench.mean() - s.base.mean()
-            out.append(dict(fam=fam, reg=reg, n=len(s), f1=s.f1.mean(),
+            # desvio do bloco = raiz da media das variancias entre seeds
+            sd = float(np.sqrt((s.sd.dropna() ** 2).mean())) if s.sd.notna().any() else np.nan
+            out.append(dict(fam=fam, reg=reg, n=len(s), f1=s.f1.mean(), sd=sd,
                             base=s.base.mean(), bench=s.bench.mean(),
+                            d_base=s.f1.mean() - s.base.mean(),
                             delta=s.f1.mean() - s.bench.mean(),
-                            rec=(s.f1.mean() - s.base.mean()) / span * 100 if span else np.nan,
+                            wins=int((s.f1 > s.bench).sum()),
                             n_adapt=s.n_adapt.mean(), adapt_rate=s.adapt_rate.mean()))
     return out
 
@@ -74,29 +78,35 @@ def table_main(d):
     blks = blocks(d)
     tot = sum(b["n"] for b in blks)
     wm = lambda k: sum(b[k] * b["n"] for b in blks) / tot
-    L = [r"\begin{table}[t]",
+    L = [r"\begin{table}[htbp]", r"  \centering",
          r"  \caption{Mean windowed macro-F1 ($\times 100$) by dataset family and drift",
          r"  regime, for the single configuration " + T.HEADLINE_TAG + r" and the",
          r"  Rolling detector at $k_{\text{drift}}=3$, applied unchanged to every stream",
          r"  (no per-dataset tuning). Base.\ is the same encoder and window without",
          r"  adaptation. Bench.\ is the supervised SBERT-FT baseline, which consumes",
-         r"  every label in the stream. Rec.\ is the fraction of the",
-         r"  Base.$\rightarrow$Bench.\ interval recovered by adaptation,",
-         r"  $(\text{Ours}-\text{Base.})/(\text{Bench.}-\text{Base.})$. Families are",
-         r"  reported separately because Yelp-5c is a five-class problem whose macro-F1",
-         r"  is structurally lower; pooling it masks the result under semantic shift.}",
+         r"  every label in the stream. $\Delta_{\text{B}}$ is the gain of adaptation",
+         r"  over its own baseline, which is what the method contributes;",
+         r"  $\Delta_{\text{S}}$ is the distance to the supervised benchmark.",
+         r"  The $\pm$ term is the standard deviation across the five seeds, pooled over",
+         r"  the streams of the block. Families are reported separately because Yelp-5c",
+         r"  is a five-class problem whose macro-F1 is structurally lower; pooling it",
+         r"  masks the result under semantic shift.}",
          r"  \label{tab:main-kd3}", r"  \small", r"  \setlength{\tabcolsep}{5pt}",
-         r"  \begin{tabular}{@{}llrrrrrr@{}}", r"    \toprule",
-         r"    Dataset & Regime & $n$ & Ours & Base. & Bench. & $\Delta$ & Rec.\ (\%) \\",
+         r"  \begin{tabular}{@{}llrr@{\,}lrrrr@{}}", r"    \toprule",
+         r"    Dataset & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. "
+         r"& $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ \\",
          r"    \midrule"]
+    sd = lambda b: ("" if b["sd"] != b["sd"] else f"$\\pm${b['sd']:.1f}")
     L += _rows_with_rules(blks, lambda b, name:
         f"    {name:8} & {REG_TEX[b['reg']]:12} & {b['n']:2d} & "
-        f"{b['f1']:.1f} & {b['base']:.1f} & {b['bench']:.1f} & "
-        f"{b['delta']:+.1f} & {b['rec']:.0f} \\\\")
+        f"{b['f1']:.1f} & {sd(b):9} & {b['base']:.1f} & {b['bench']:.1f} & "
+        f"${b['d_base']:+.1f}$ & ${b['delta']:+.1f}$ " + r"\\")
+    all_sd = r"$\pm$" + format(wm("sd"), ".1f")
+    db, dsv = wm("f1") - wm("base"), wm("f1") - wm("bench")
     L += [r"    \midrule",
           f"    All      &              & {tot:2d} & {wm('f1'):.1f} & "
-          f"{wm('base'):.1f} & {wm('bench'):.1f} & {wm('f1')-wm('bench'):+.1f} & "
-          f"{(wm('f1')-wm('base'))/(wm('bench')-wm('base'))*100:.0f} \\\\",
+          f"{all_sd:9} & {wm('base'):.1f} & {wm('bench'):.1f} & "
+          f"${db:+.1f}$ & ${dsv:+.1f}$ " + r"\\",
           r"    \bottomrule", r"  \end{tabular}", r"\end{table}"]
     return "\n".join(L) + "\n"
 
@@ -108,7 +118,7 @@ def table_ablation(d3, d5):
     keys.sort(key=lambda k: (T.FAM_ORDER.index(k[0]), T.REGIME_ORDER.index(k[1])))
     wins = (d3.set_index("ds").f1 > d5.set_index("ds").f1).sum()
     n_cmp = len(set(d3.ds) & set(d5.ds))
-    L = [r"\begin{table}[t]",
+    L = [r"\begin{table}[htbp]", r"  \centering",
          r"  \caption{Detector sensitivity. Same configuration (" + T.HEADLINE_TAG + r"),",
          r"  only the Rolling threshold changes: $k_{\text{drift}}=3$ ($3\sigma$) against",
          r"  $k_{\text{drift}}=5$ ($5\sigma$). Ad.\ is the mean number of adaptation events",
@@ -139,7 +149,7 @@ def table_ablation(d3, d5):
 def table_cost(d):
     s = d.sort_values("adapt_rate", ascending=False)
     hi, lo = s.head(5), s.tail(3)
-    L = [r"\begin{table}[t]",
+    L = [r"\begin{table}[htbp]", r"  \centering",
          r"  \caption{Adaptation frequency under " + T.HEADLINE_TAG + r" with",
          r"  $k_{\text{drift}}=3$, for the five most and three least frequently adapting",
          r"  streams. Ad.\ is adaptation events per run and Rate is the fraction of",

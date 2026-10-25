@@ -8,7 +8,7 @@ Gera em experiments/paper_figs/ (png + pdf):
   fig_top5_kd3_airbnb   top-5 configs vs baseline vs benchmark (grade kd3 completa)
   fig_top5_kd5_all      idem nos 44 streams (a grade de 16 configs so existe
                         completa em kd5; em kd3 o yelp tem so a config manchete)
-  fig_recovery          fracao do intervalo baseline->benchmark recuperada
+  fig_deltas            ganho sobre o baseline e distancia ao benchmark
 
 Impressao em P&B: identidade NUNCA sai so da cor. Linhas usam tom + estilo de
 traco, caixas usam tom + hachura, e as series levam rotulo direto alem da legenda.
@@ -235,37 +235,55 @@ def fig_top5(streams, k_drift, name, subtitle):
     return top, g
 
 
-# ── 4) recuperacao do intervalo ──────────────────────────────────────────────
-def fig_recovery():
+# ── 4) os dois deltas ────────────────────────────────────────────────────────
+def fig_deltas():
+    """Ganho sobre o baseline e distancia ao benchmark, nas mesmas unidades.
+
+    Substitui a figura anterior, que normalizava pela razao
+    (ours-base)/(bench-base): essa razao estoura 100% quando o metodo ganha do
+    benchmark, fica indefinida quando base e bench quase coincidem, e assume o
+    benchmark como teto, o que os proprios dados contradizem. Dois paineis em
+    vez de um eixo duplo, porque as faixas sao muito diferentes.
+    """
     d = pd.read_csv(os.path.join(OUT, "thesis_streams_kd3.csv"))
     d = d[d.reg != "Real"]
     order = [r for r in T.REGIME_ORDER if r in set(d.reg)]
     fams = [f for f in T.FAM_ORDER if f in set(d.fam)]
-    fig, ax = plt.subplots(figsize=(7.4, 3.6))
-    w, tones = 0.26, {"Airbnb": "0.70", "Yelp-2c": "0.48", "Yelp-5c": "0.26"}
+    tones = {"Airbnb": "0.70", "Yelp-2c": "0.48", "Yelp-5c": "0.26"}
     hat = {"Airbnb": "///", "Yelp-2c": None, "Yelp-5c": ".."}
-    for i, fam in enumerate(fams):
-        xs, ys = [], []
-        for j, reg in enumerate(order):
-            s = d[(d.fam == fam) & (d.reg == reg)]
-            if not len(s):
-                continue
-            span = s.bench.mean() - s.base.mean()
-            xs.append(j + (i - 1) * w)
-            ys.append((s.f1.mean() - s.base.mean()) / span * 100 if span else np.nan)
-        b = ax.bar(xs, ys, width=w * 0.92, label=fam, facecolor=tones[fam],
-                   edgecolor="0.15", linewidth=0.8, hatch=hat[fam])
-        ax.bar_label(b, fmt="%.0f", fontsize=7.5, padding=2, color="0.2")
-    ax.axhline(100, color="0.25", lw=1.1, ls=":")
-    ax.text(len(order) - 0.52, 103, "benchmark level", fontsize=7.5, color="0.3", ha="right")
-    ax.set_xticks(range(len(order))); ax.set_xticklabels(order)
-    ax.set_ylabel("% of baseline$\\rightarrow$benchmark gap recovered")
-    ax.set_ylim(0, 130)
-    ax.set_title("Label-free adaptation matches the supervised gap under semantic\n"
-                 "shift, and recovers 50 to 98% of it when only $p(y\\,|\\,X)$ moves")
-    ax.legend(frameon=False, ncol=3, loc="upper right")
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    specs = [(axes[0], lambda s: s.f1.mean() - s.base.mean(),
+              r"$\Delta_{B}$: gain over own baseline",
+              "What adaptation contributes"),
+             (axes[1], lambda s: s.f1.mean() - s.bench.mean(),
+              r"$\Delta_{S}$: distance to supervised benchmark",
+              "What full supervision still buys")]
+    w = 0.26
+    for ax, fn, ylab, title in specs:
+        for i, fam in enumerate(fams):
+            xs, ys = [], []
+            for j, reg in enumerate(order):
+                sub = d[(d.fam == fam) & (d.reg == reg)]
+                if len(sub):
+                    xs.append(j + (i - 1) * w)
+                    ys.append(fn(sub))
+            b = ax.bar(xs, ys, width=w * 0.92, label=fam, facecolor=tones[fam],
+                       edgecolor="0.15", linewidth=0.8, hatch=hat[fam])
+            ax.bar_label(b, fmt="%+.1f", fontsize=7, padding=2, color="0.2")
+        ax.axhline(0, color="0.2", lw=1.0)
+        ax.set_xticks(range(len(order)))
+        ax.set_xticklabels(order)
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        ax.margins(y=0.22)
+    axes[1].text(0.015, 0.06, "above 0: better than the\nsupervised benchmark",
+                 transform=axes[1].transAxes, fontsize=7.5, color="0.3")
+    axes[0].legend(frameon=False, ncol=3, loc="upper center")
+    fig.suptitle("Adaptation contributes 26 to 55 points on every regime;\n"
+                 "what remains depends on which distribution moved", y=1.06)
     fig.tight_layout()
-    save(fig, "fig_recovery")
+    save(fig, "fig_deltas")
 
 
 if __name__ == "__main__":
@@ -276,6 +294,6 @@ if __name__ == "__main__":
                        "Full 16-configuration grid at $k_{drift}=3$ exists only for Airbnb.")
     top5, _ = fig_top5(T.all_streams(), 5, "fig_top5_kd5_all",
                        "At $k_{drift}=5$ the full grid covers every stream.")
-    fig_recovery()
+    fig_deltas()
     print("\ntop-5 kd3 (airbnb):", top3)
     print("top-5 kd5 (44 streams):", top5)

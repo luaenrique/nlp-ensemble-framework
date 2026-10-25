@@ -1,36 +1,39 @@
-\begin{table}[t]
+\begin{table}[htbp]
+  \centering
   \caption{Mean windowed macro-F1 ($\times 100$) by dataset family and drift
   regime, for the single configuration J/gl/JSD/W100 and the
   Rolling detector at $k_{\text{drift}}=3$, applied unchanged to every stream
   (no per-dataset tuning). Base.\ is the same encoder and window without
   adaptation. Bench.\ is the supervised SBERT-FT baseline, which consumes
-  every label in the stream. Rec.\ is the fraction of the
-  Base.$\rightarrow$Bench.\ interval recovered by adaptation,
-  $(\text{Ours}-\text{Base.})/(\text{Bench.}-\text{Base.})$. Families are
-  reported separately because Yelp-5c is a five-class problem whose macro-F1
-  is structurally lower; pooling it masks the result under semantic shift.}
+  every label in the stream. $\Delta_{\text{B}}$ is the gain of adaptation
+  over its own baseline, which is what the method contributes;
+  $\Delta_{\text{S}}$ is the distance to the supervised benchmark.
+  The $\pm$ term is the standard deviation across the five seeds, pooled over
+  the streams of the block. Families are reported separately because Yelp-5c
+  is a five-class problem whose macro-F1 is structurally lower; pooling it
+  masks the result under semantic shift.}
   \label{tab:main-kd3}
   \small
   \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}llrrrrrr@{}}
+  \begin{tabular}{@{}llrr@{\,}lrrrr@{}}
     \toprule
-    Dataset & Regime & $n$ & Ours & Base. & Bench. & $\Delta$ & Rec.\ (\%) \\
+    Dataset & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. & $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ \\
     \midrule
-    Airbnb   & Sem.\ shift  &  5 & 63.5 & 32.6 & 64.4 & -1.0 & 97 \\
-             & Cl.\ swap    &  5 & 56.8 & 9.4 & 70.8 & -14.0 & 77 \\
-             & Cl.\ shift   &  5 & 42.8 & 17.1 & 68.9 & -26.1 & 50 \\
+    Airbnb   & Sem.\ shift  &  5 & 63.5 & $\pm$4.2  & 32.6 & 64.4 & $+30.9$ & $-1.0$ \\
+             & Cl.\ swap    &  5 & 56.8 & $\pm$8.5  & 9.4 & 70.8 & $+47.4$ & $-14.0$ \\
+             & Cl.\ shift   &  5 & 42.8 & $\pm$10.3 & 17.1 & 68.9 & $+25.8$ & $-26.1$ \\
     \midrule
-    Yelp-2c  & Sem.\ shift  &  4 & 86.0 & 45.6 & 82.5 & +3.5 & 110 \\
-             & Cl.\ swap    &  5 & 85.4 & 29.9 & 86.4 & -0.9 & 98 \\
-             & Cl.\ shift   &  5 & 67.4 & 35.4 & 76.7 & -9.2 & 78 \\
+    Yelp-2c  & Sem.\ shift  &  4 & 86.0 & $\pm$2.2  & 45.6 & 82.5 & $+40.4$ & $+3.5$ \\
+             & Cl.\ swap    &  5 & 85.4 & $\pm$5.1  & 29.9 & 86.4 & $+55.5$ & $-0.9$ \\
+             & Cl.\ shift   &  5 & 67.4 & $\pm$8.7  & 35.4 & 76.7 & $+32.1$ & $-9.2$ \\
     \midrule
-    Yelp-5c  & Sem.\ shift  &  4 & 45.8 & 14.6 & 41.6 & +4.2 & 116 \\
-             & Cl.\ swap    &  5 & 42.9 & 8.3 & 46.5 & -3.6 & 91 \\
-             & Cl.\ shift   &  5 & 40.9 & 10.0 & 45.7 & -4.8 & 86 \\
+    Yelp-5c  & Sem.\ shift  &  4 & 45.8 & $\pm$4.2  & 14.6 & 41.6 & $+31.2$ & $+4.2$ \\
+             & Cl.\ swap    &  5 & 42.9 & $\pm$7.5  & 8.3 & 46.5 & $+34.6$ & $-3.6$ \\
+             & Cl.\ shift   &  5 & 40.9 & $\pm$9.1  & 10.0 & 45.7 & $+30.8$ & $-4.8$ \\
     \midrule
-    Tech     & Real         &  1 & 72.0 & 79.4 & 92.1 & -20.1 & -59 \\
+    Tech     & Real         &  1 & 72.0 & $\pm$6.5  & 79.4 & 92.1 & $-7.4$ & $-20.1$ \\
     \midrule
-    All      &              & 44 & 59.0 & 23.5 & 65.6 & -6.5 & 84 \\
+    All      &              & 44 & 59.0 & $\pm$6.8  & 23.5 & 65.6 & $+35.5$ & $-6.5$ \\
     \bottomrule
   \end{tabular}
 \end{table}
