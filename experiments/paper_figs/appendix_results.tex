@@ -48,24 +48,50 @@ $k_{\text{drift}}=3$, averaged over five seeds.
 \section{Evolution Along the Stream}
 \label{app:traces}
 
+Figures~\ref{fig:traces_yelp2c} to~\ref{fig:traces_tech} show the per-window
+macro-F1 of the three systems along the stream. Resolution is one point per
+window, not smoothed into blocks, because the shape of the recovery after each
+drift is what these figures exist to show. Airbnb is in
+Figure~\ref{fig:traces_airbnb} in Chapter~\ref{chap:results}.
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{fig_traces_kd3}
-  \caption{Windowed macro-F1 along the stream for six representative streams,
-  one subset per panel. Solid: the proposed method, with a $\pm1$ s.d.\ band
-  over five seeds. Dashed: the same encoder and window without adaptation.
-  Dotted: the supervised benchmark, drawn as its own per-window trace where its
-  per-instance predictions were available and as its run mean otherwise.
-  Vertical dotted lines mark the injected drifts.}
-  \label{fig:traces}
+  \includegraphics[width=\linewidth]{fig_traces_yelp2c}
+  \caption{Two-class Yelp, averaged over subsets and seeds. Semantic shift has
+  four subsets because the source file for subset~2 does not exist. Under
+  semantic shift and class swap the proposed method sits above the supervised
+  benchmark for most of the post-drift stream; under class shift it recovers
+  after each of the three drifts but does not close the gap within the
+  interval.}
+  \label{fig:traces_yelp2c}
 \end{figure}
 
-Figures~\ref{fig:streams_airbnb} to~\ref{fig:streams_yelp5c} give the complete
-picture: every subset of every family, so that the between-subset spread that
-the averages hide becomes visible. The spread is substantial and is the main
-source of variance in the aggregated tables. On Airbnb class swap, for instance,
-subset~3 stays near 20 macro-F1 for the whole post-drift stretch while the other
-four recover above 70.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_yelp5c}
+  \caption{Five-class Yelp, averaged over subsets and seeds. Absolute values are
+  lower than in the two-class case because macro-F1 over five classes is
+  structurally smaller, which is why the families are reported separately
+  throughout; the shape of the curves is the comparable quantity.}
+  \label{fig:traces_yelp5c}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_tech}
+  \caption{TechNonTech (real drift) for \texttt{J/gl/MMD/W100}, the best
+  configuration on this stream, averaged over five seeds with the band showing
+  $\pm1$ s.d. The method tracks the benchmark closely until the drift and then
+  recovers to roughly 85 against the benchmark's 92. This is a single stream, so
+  no configuration can be selected on it without selecting on the test set.}
+  \label{fig:traces_tech}
+\end{figure}
+
+Figures~\ref{fig:streams_airbnb} to~\ref{fig:streams_yelp5c} disaggregate the
+same data by subset, so that the between-subset spread the averages hide becomes
+visible. The spread is substantial and is the main source of variance in the
+aggregated tables: on Airbnb class swap, subset~3 stays near 20 macro-F1 for the
+whole post-drift stretch while the other four recover above 70.
 
 \begin{figure}[htbp]
   \centering
@@ -80,8 +106,7 @@ four recover above 70.
   \centering
   \includegraphics[width=\linewidth]{fig_streams_yelp2c}
   \caption{Two-class Yelp: windowed macro-F1 for every subset, one panel per
-  drift regime. Semantic shift has four subsets because the source file for
-  subset~2 does not exist.}
+  drift regime.}
   \label{fig:streams_yelp2c}
 \end{figure}
 
@@ -89,31 +114,8 @@ four recover above 70.
   \centering
   \includegraphics[width=\linewidth]{fig_streams_yelp5c}
   \caption{Five-class Yelp: windowed macro-F1 for every subset, one panel per
-  drift regime. Absolute values are lower than in the two-class case because
-  macro-F1 over five classes is structurally smaller, which is why the families
-  are reported separately throughout.}
+  drift regime.}
   \label{fig:streams_yelp5c}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{fig_traces_yelp5_avg}
-  \caption{Five-class Yelp averaged over subsets and seeds, with the band
-  showing the spread across subsets. The same three regimes as
-  Figure~\ref{fig:streams_yelp5c}, condensed.}
-  \label{fig:traces_yelp5}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{fig_traces_tech_avg}
-  \caption{TechNonTech (real drift) for \texttt{J/gl/MMD/W100}, the best
-  configuration on this stream, averaged over five seeds. The vertical dotted
-  line marks the approximate onset of the drift. The method tracks the benchmark
-  closely until the drift, then recovers to roughly 85 against the benchmark's
-  92; note that this is a single stream, so no configuration can be selected on
-  it without selecting on the test set.}
-  \label{fig:traces_tech}
 \end{figure}
 
 % ---------------------------------------------------------------------

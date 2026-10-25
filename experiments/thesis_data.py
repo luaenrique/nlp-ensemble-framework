@@ -26,7 +26,17 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONSOLIDATED = os.path.join(ROOT, "consolidated_thesis", "summary_thesis.csv")
-BENCH_TRACES = os.path.join(ROOT, "consolidated_thesis", "traces")
+# Os tracos por janela do benchmark ficam espalhados por varios comparison_thesis/.
+# consolidated_thesis/traces cobre so 10 streams; somando os outros diretorios a
+# cobertura e dos 44. A coluna `benchmark` nao depende do detector (e o traco do
+# proprio benchmark), entao vale pegar de qualquer um deles.
+BENCH_TRACE_DIRS = [
+    os.path.join(ROOT, "experiment23_airbnb200k_kd35", "comparison_thesis", "traces"),
+    os.path.join(ROOT, "experiment26_yelp_kd5", "comparison_thesis", "traces"),
+    os.path.join(ROOT, "experiment24_tech_kd35", "comparison_thesis_kd3", "traces"),
+    os.path.join(ROOT, "consolidated_thesis", "traces"),
+    os.path.join(ROOT, "experiment20_test_kw1_kd5_2", "comparison_thesis", "traces"),
+]
 
 HEADLINE = ("jina-v2", "convex_hull", "jsd", 100)
 HEADLINE_TAG = "J/gl/JSD/W100"
@@ -146,18 +156,18 @@ def bench_trace(ds, enc=HEADLINE[0], sel=HEADLINE[1], metric=HEADLINE[2],
                 window=HEADLINE[3]):
     """Traco por janela do benchmark, quando existe localmente.
 
-    So foi pre-calculado para parte dos streams (os predictions_labels do
-    benchmark nao estao todos na maquina local). Devolve None quando falta, e o
-    chamador desenha o benchmark como linha de referencia horizontal.
+    Procura em todos os BENCH_TRACE_DIRS; a cobertura somada e dos 44 streams.
+    Devolve None so quando realmente falta.
     """
     name = f"{ds}_{enc}_{sel}_{metric}_w{window}.csv"
-    p = os.path.join(BENCH_TRACES, name)
-    if not os.path.exists(p):
-        return None
-    d = pd.read_csv(p)
-    if "benchmark" not in d.columns or d.benchmark.isna().all():
-        return None
-    return d[["window_pos", "benchmark"]]
+    for base in BENCH_TRACE_DIRS:
+        p = os.path.join(base, name)
+        if not os.path.exists(p):
+            continue
+        d = pd.read_csv(p)
+        if "benchmark" in d.columns and d.benchmark.notna().any():
+            return d[["window_pos", "benchmark"]].dropna()
+    return None
 
 
 def grid_configs(ds, k_drift=3) -> list:

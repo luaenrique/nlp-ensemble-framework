@@ -8,8 +8,7 @@ Nao precisa de GPU, so le os per_window.
 
 Gera em experiments/paper_figs/:
   fig_cd_kd3            diferenca critica (Friedman + Nemenyi), 3 metodos
-  fig_traces_yelp5_avg  yelp 5 classes, media de subsets e seeds, por regime
-  fig_traces_tech_avg   TechNonTech com J/gl/MMD/W100
+  (tracos por regime migraram para make_traces.py)
   fig_streams_airbnb    evolucao COMPLETA: um painel por regime, uma linha por subset
   fig_streams_yelp2c    idem
   fig_streams_yelp5c    idem
@@ -442,11 +441,6 @@ def tab_grid_airbnb():
 
 if __name__ == "__main__":
     fig_cd()
-    fig_traces_family_avg(
-        "Yelp-5c", "fig_traces_yelp5_avg",
-        "Five-class Yelp, averaged over subsets and seeds, "
-        + T.HEADLINE_TAG + " at $k_{drift}=3$")
-    fig_traces_tech()
     for fam, nm in (("Airbnb", "fig_streams_airbnb"),
                     ("Yelp-2c", "fig_streams_yelp2c"),
                     ("Yelp-5c", "fig_streams_yelp5c")):

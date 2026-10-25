@@ -3,7 +3,7 @@
 make_thesis_figs.py: figuras da dissertacao, grayscale para impressao.
 
 Gera em experiments/paper_figs/ (png + pdf):
-  fig_traces_kd3        macro-F1 ao longo do stream: baseline / ours / benchmark
+  (tracos do stream agora em make_traces.py, em resolucao de janela e cor)
   fig_detector_kd3_kd5  efeito do limiar do detector, pareado por stream
   fig_top5_kd3_airbnb   top-5 configs vs baseline vs benchmark (grade kd3 completa)
   fig_top5_kd5_all      idem nos 44 streams (a grade de 16 configs so existe
@@ -287,7 +287,6 @@ def fig_deltas():
 
 
 if __name__ == "__main__":
-    fig_traces()
     dd = fig_detector()
     airbnb = [d for d in T.all_streams() if d.startswith("airbnb")]
     top3, _ = fig_top5(airbnb, 3, "fig_top5_kd3_airbnb",
