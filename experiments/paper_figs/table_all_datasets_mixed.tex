@@ -1,0 +1,62 @@
+\begin{table}[t]\centering
+\caption{Windowed macro-F1 ($\times$100) per dataset and regime: the five best configurations, the supervised benchmark, and the no-adaptation baseline. Best value per block in \textbf{bold}. $n$ is the number of streams (subsets); the baseline is the strongest no-adaptation encoder and window. Encoder J is Jina-v2 and MB is ModernBERT; gl and pc are the global and per-class convex hull. The full 16-configuration grid was run at $k_{\text{drift}}=3$ for Airbnb, Tech and at $k_{\text{drift}}=5$ for Yelp-5c, Yelp-binary; each block uses the threshold at which its grid exists, since the purpose of this table is to rank configurations within a block. Absolute values are therefore not comparable across the two groups of blocks; the headline numbers at $k_{\text{drift}}=3$ are in Table~\ref{tab:main-kd3}.}
+\label{tab:all_datasets}
+\small
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lc@{\hspace{2em}}c@{\hspace{2em}}lc}
+\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}
+Method / configuration & Macro-F1 & & Method / configuration & Macro-F1 \\
+\cmidrule[\lightrulewidth]{1-2}\cmidrule[\lightrulewidth]{4-5}
+% ---------- Block 1 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Semantic shift ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-binary -- Class shift ($n$=5)}} \\
+\texttt{J/pc/JSD/W100} & 63.5 & & \texttt{J/gl/JSD/W100} & 54.7 \\
+\texttt{J/gl/JSD/W100} & 63.5 & & \texttt{J/pc/JSD/W100} & 52.0 \\
+\texttt{J/gl/MMD/W100} & 57.4 & & \texttt{J/gl/MMD/W100} & 48.2 \\
+\texttt{J/pc/JSD/W200} & 57.3 & & \texttt{J/pc/MMD/W100} & 47.1 \\
+\texttt{J/gl/JSD/W200} & 57.1 & & \texttt{J/gl/JSD/W200} & 40.6 \\
+Benchmark (SBERT-FT) & \textbf{64.4} & & Benchmark (SBERT-FT) & \textbf{76.7} \\
+Baseline (no adapt.) & 41.2 & & Baseline (no adapt.) & 35.4 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 2 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Class swap ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Semantic shift ($n$=4)}} \\
+\texttt{J/gl/JSD/W100} & 56.8 & & \texttt{J/gl/JSD/W100} & 41.1 \\
+\texttt{J/pc/JSD/W100} & 55.4 & & \texttt{J/pc/JSD/W100} & 40.6 \\
+\texttt{J/gl/MMD/W100} & 49.1 & & \texttt{J/pc/MMD/W100} & 36.6 \\
+\texttt{J/pc/MMD/W100} & 47.9 & & \texttt{J/gl/MMD/W100} & 36.2 \\
+\texttt{M/pc/MMD/W100} & 47.8 & & \texttt{J/pc/MMD/W200} & 27.8 \\
+Benchmark (SBERT-FT) & \textbf{70.8} & & Benchmark (SBERT-FT) & \textbf{41.6} \\
+Baseline (no adapt.) & 15.4 & & Baseline (no adapt.) & 15.3 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 3 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Class shift ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class swap ($n$=5)}} \\
+\texttt{J/gl/JSD/W100} & 42.8 & & \texttt{J/gl/JSD/W100} & 39.1 \\
+\texttt{J/pc/JSD/W100} & 42.5 & & \texttt{J/pc/JSD/W100} & 37.2 \\
+\texttt{J/gl/MMD/W100} & 42.3 & & \texttt{J/gl/MMD/W100} & 26.3 \\
+\texttt{J/pc/MMD/W100} & 41.9 & & \texttt{J/pc/MMD/W100} & 26.2 \\
+\texttt{M/gl/MMD/W100} & 37.4 & & \texttt{J/pc/JSD/W200} & 16.3 \\
+Benchmark (SBERT-FT) & \textbf{68.9} & & Benchmark (SBERT-FT) & \textbf{46.5} \\
+Baseline (no adapt.) & 22.9 & & Baseline (no adapt.) & 9.3 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 4 ----------
+\multicolumn{2}{l}{\textit{Yelp-binary -- Semantic shift ($n$=4)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class shift ($n$=5)}} \\
+\texttt{J/pc/JSD/W100} & 82.4 & & \texttt{J/gl/JSD/W100} & 34.0 \\
+\texttt{J/gl/JSD/W100} & 82.1 & & \texttt{J/pc/JSD/W100} & 32.7 \\
+\texttt{J/gl/MMD/W100} & 79.9 & & \texttt{J/gl/MMD/W100} & 24.7 \\
+\texttt{J/pc/MMD/W100} & 79.2 & & \texttt{J/pc/MMD/W100} & 23.1 \\
+\texttt{J/gl/MMD/W200} & 75.5 & & \texttt{J/pc/JSD/W200} & 15.4 \\
+Benchmark (SBERT-FT) & \textbf{82.5} & & Benchmark (SBERT-FT) & \textbf{45.7} \\
+Baseline (no adapt.) & 45.6 & & Baseline (no adapt.) & 10.0 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 5 ----------
+\multicolumn{2}{l}{\textit{Yelp-binary -- Class swap ($n$=5)}} & & \multicolumn{2}{l}{\textit{Tech -- Real ($n$=1)}} \\
+\texttt{J/pc/JSD/W100} & 75.4 & & \texttt{J/gl/MMD/W100} & 84.1 \\
+\texttt{J/gl/JSD/W100} & 75.0 & & \texttt{M/gl/JSD/W200} & 82.8 \\
+\texttt{J/gl/MMD/W100} & 61.7 & & \texttt{M/pc/JSD/W200} & 82.4 \\
+\texttt{J/pc/MMD/W100} & 61.2 & & \texttt{M/gl/MMD/W200} & 82.0 \\
+\texttt{J/pc/JSD/W200} & 46.6 & & \texttt{J/pc/MMD/W100} & 82.0 \\
+Benchmark (SBERT-FT) & \textbf{86.4} & & Benchmark (SBERT-FT) & \textbf{92.1} \\
+Baseline (no adapt.) & 29.9 & & Baseline (no adapt.) & 79.4 \\
+\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}
+\end{tabular}
+}
+\end{table}
