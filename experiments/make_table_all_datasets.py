@@ -49,7 +49,10 @@ def block_rows(fam, reg):
     if FORCE_K is not None:
         kd = FORCE_K
     else:
-        kd = 3 if len(T.grid_configs(streams[0], 3)) == 16 else 5
+        # usa k=3 assim que houver configs suficientes para um top-5 nesse bloco.
+        # Enquanto o exp-28 so tiver rodado o preset headline no yelp (1 config),
+        # esses blocos caem para k=5; depois do preset top5 passam sozinhos a k=3.
+        kd = 3 if len(T.grid_configs(streams[0], 3)) >= 5 else 5
 
     scores = {}
     for cfg in T.grid_configs(streams[0], kd):
