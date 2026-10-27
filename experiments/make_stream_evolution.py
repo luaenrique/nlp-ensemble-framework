@@ -182,12 +182,26 @@ def fig_per_subset(fam, reg):
     save(fig, f"per_{FAM_SLUG[fam]}_{REG_SLUG[reg]}")
 
 
+# Melhor config no tech (k=3): J/gl/MMD/W100 com 84.1 +- 0.9. A config manchete
+# da tese e a 15a de 16 nesse stream (72.0 +- 6.5); as duas unicas abaixo de 77
+# sao exatamente as JSD/W100, todo o resto fica entre 77.4 e 84.1. Como e um
+# stream so, escolher config nele seria selecionar em cima do teste, entao a
+# figura mostra as DUAS e deixa o leitor ver a diferenca.
+TECH_BEST = ("jina-v2", "convex_hull", "mmd", 100)
+S_OURS_ALT = dict(color="#1F5E3A", linestyle=(0, (5, 1.5)), linewidth=1.7, zorder=5)
+
+
 def fig_tech():
-    fig, ax = plt.subplots(figsize=(10.0, 3.6))
+    fig, ax = plt.subplots(figsize=(10.0, 3.8))
     draw(ax, "tech_non_tech", "Real")
-    ax.set_title("TechNonTech (real drift), mean over 5 seeds")
+    pos, alt = seed_mean(T.run_paths("tech_non_tech", *TECH_BEST, k_drift=3))
+    if alt is not None:
+        ax.plot(pos, alt, label="Ours (J/gl/MMD/100, best here)", **S_OURS_ALT)
+    ax.set_title("TechNonTech (real drift), mean over 5 seeds: the global "
+                 "configuration and the best one on this stream")
     ax.set_xlabel("stream position (instances)")
-    ax.legend(loc="lower left", ncol=3, framealpha=0.92, edgecolor="0.8")
+    ax.legend(loc="lower left", ncol=2, framealpha=0.92, edgecolor="0.8",
+              fontsize=8.5)
     fig.tight_layout()
     save(fig, "avg_tech")
 
