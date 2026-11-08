@@ -94,17 +94,29 @@ WARNING_BUFFER_MAX = 500
 ACC_SMOOTHING      = 500
 
 # ── Sweep grid ─────────────────────────────────────────────────────────────────
+def _env_list(name, default, cast=str):
+    """Aceita virgula, '+' ou espaco. O '+' e por causa do --export do SLURM,
+    que separa VAR=VALOR por virgula e por isso nao aceita virgula no valor."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    raw = raw.replace("+", ",").replace(" ", ",")
+    return [cast(x) for x in raw.split(",") if x]
+
+
 _FULL = os.environ.get("EXP28_FULL_GRID", "") not in ("", "0", "false")
 if _FULL:                      # grade completa, igual ao exp-26 (16 configs)
-    SWEEP_WINDOW_SIZES      = [100, 200]
-    SWEEP_SELECTION_METHODS = ["convex_hull", "convex_hull_per_class"]
-    SWEEP_METRICS           = ["mmd", "jsd"]
-    _ENCODER_FILTER         = None
+    _W, _SEL, _MET, _ENC = [100, 200], \
+        ["convex_hull", "convex_hull_per_class"], ["mmd", "jsd"], None
 else:                          # so a config manchete da tabela principal
-    SWEEP_WINDOW_SIZES      = [100]
-    SWEEP_SELECTION_METHODS = ["convex_hull"]
-    SWEEP_METRICS           = ["jsd"]
-    _ENCODER_FILTER         = "Jina-v2"
+    _W, _SEL, _MET, _ENC = [100], ["convex_hull"], ["jsd"], "Jina-v2"
+
+# Sobrescrevivel por env var: e assim que o preset top5 do submit_yelp_kd3.sh
+# pede um recorte da grade sem precisar rodar as 16 configs.
+SWEEP_WINDOW_SIZES      = _env_list("EXP28_WINDOWS", _W, int)
+SWEEP_SELECTION_METHODS = _env_list("EXP28_SELECTION", _SEL)
+SWEEP_METRICS           = _env_list("EXP28_METRICS", _MET)
+_ENCODER_FILTER         = os.environ.get("EXP28_ENCODER", _ENC or "").strip() or None
 SWEEP_PCT_LABELED       = [1.0]
 SWEEP_SEEDS             = [int(x) for x in
                            os.environ.get("EXP28_SEEDS", "0,1,2,3,4").replace("+", ",").split(",") if x]

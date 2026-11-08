@@ -43,6 +43,12 @@ if command -v sacct >/dev/null 2>&1; then
   bad=$(sacct -u "$USER" -S "$(date -d '3 days ago' +%F 2>/dev/null || date -v-3d +%F)" \
         --name=yelp-kd3,yelp-kd3-agg -X -n -P -o JobID,State,ExitCode 2>/dev/null \
         | grep -Ev "COMPLETED|RUNNING|PENDING" || true)
+  total=$(sacct -u "$USER" -S "$(date -d '3 days ago' +%F 2>/dev/null || date -v-3d +%F)" \
+          --name=yelp-kd3 -X -n -P -o JobID 2>/dev/null | wc -l | tr -d ' ')
+  echo "  tarefas yelp-kd3 registradas nos ultimos 3 dias: $total"
+  if [ "$total" -eq 0 ]; then
+    echo "  -> NENHUMA rodou. O submit nao chegou a enfileirar nada."
+  fi
   if [ -z "$bad" ]; then
     echo "  nenhuma falha registrada"
   else

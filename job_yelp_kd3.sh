@@ -36,5 +36,7 @@ fi
 
 echo "[$(date)] array task $SLURM_ARRAY_TASK_ID -> COMBO=$COMBO"
 echo "  seeds=${EXP28_SEEDS:-default}  full_grid=${EXP28_FULL_GRID:-0}"
+echo "  windows=${EXP28_WINDOWS:-default}  selection=${EXP28_SELECTION:-default}"
+echo "  metrics=${EXP28_METRICS:-default}  encoder=${EXP28_ENCODER:-default}"
 python experiments/28-yelp-kd3.py
 echo "[$(date)] $COMBO done"
