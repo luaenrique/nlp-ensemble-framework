@@ -106,8 +106,26 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
     half = (len(data) + 1) // 2
     left, right = data[:half], data[half:]
     kds = sorted({b["kd"] for b in data})
+    # quantas das 16 configuracoes existem em disco, por familia
+    ncfg = {}
+    for fam in T.FAM_ORDER:
+        st = [d for d in T.all_streams() if T.family(d) == fam]
+        if st:
+            ncfg[fam] = len(T.grid_configs(st[0], FORCE_K or 3))
+    partial = sorted(f for f, k in ncfg.items() if k < 16)
+    extra = ""
+    if partial and (FORCE_K in (None, 3)):
+        joined = (" and ".join(partial) if len(partial) < 3
+                  else ", ".join(partial[:-1]) + " and " + partial[-1])
+        extra = (r" For " + joined + r" only "
+                 + str(ncfg[partial[0]]) + r" of the 16 configurations were run "
+                 r"at this threshold, chosen as the five best at "
+                 r"$k_{\text{drift}}=5$, where the full grid is available; the "
+                 r"ranking of the grid is unchanged between the two thresholds "
+                 r"on the datasets where both exist, but a configuration outside "
+                 r"that five cannot be ruled out of these blocks.")
     if len(kds) == 1:
-        note = (r"All blocks use $k_{\text{drift}}=" + str(kds[0]) + r"$.")
+        note = (r"All blocks use $k_{\text{drift}}=" + str(kds[0]) + r"$." + extra)
     else:
         a = ", ".join(sorted({b["title"].split(" -- ")[0] for b in data if b["kd"] == 3}))
         c = ", ".join(sorted({b["title"].split(" -- ")[0] for b in data if b["kd"] == 5}))
@@ -127,12 +145,12 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
          r"no-adaptation encoder and window. Encoder J is Jina-v2 and MB is "
          r"ModernBERT; gl and pc are the global and per-class convex hull. "
          + note + r"}",
-         r"\label{tab:all_datasets}", r"\small",
-         r"\resizebox{\columnwidth}{!}{",
-         r"\begin{tabular}{lc@{\hspace{2em}}c@{\hspace{2em}}lc}",
-         r"\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}",
+         r"\label{tab:all_datasets}", r"\footnotesize",
+         r"\renewcommand{\arraystretch}{0.92}",
+         r"\begin{tabular}{@{}lc@{\hspace{1em}}c@{\hspace{1em}}lc@{}}",
+         r"\cline{1-2}\cline{4-5}",
          r"Method / configuration & Macro-F1 & & Method / configuration & Macro-F1 \\",
-         r"\cmidrule[\lightrulewidth]{1-2}\cmidrule[\lightrulewidth]{4-5}"]
+         r"\cline{1-2}\cline{4-5}"]
 
     for i in range(half):
         lb = left[i]
@@ -148,11 +166,9 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
             ln = ln if ln.startswith(("B", "-")) else r"\texttt{" + ln + "}"
             rn = rn if rn.startswith(("B", "-")) or rn == "" else r"\texttt{" + rn + "}"
             L.append(f"{ln} & {lv} & & {rn} & {rv} \\\\")
-        L.append(r"\cmidrule{1-2}\cmidrule{4-5}"
-                 if i < half - 1 else
-                 r"\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}")
+        L.append(r"\cline{1-2}\cline{4-5}")
 
-    L += [r"\end{tabular}", r"}", r"\end{table}"]
+    L += [r"\end{tabular}", r"\end{table}"]
     p = os.path.join(OUT, out_name)
     open(p, "w").write("\n".join(L) + "\n")
     print(f"OK -> {p}\n")
@@ -163,8 +179,9 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
 
 
 if __name__ == "__main__":
-    # (a) cada bloco no limiar em que sua grade existe (airbnb/tech k=3, yelp k=5)
-    main(None, "table_all_datasets_mixed.tex")
+    # (a) cada bloco no limiar em que sua grade existe; com o preset top5 do
+    #     exp-28 concluido, isso hoje da k=3 em todos os blocos
+    main(None, "table_all_datasets_kd3.tex")
     print()
     # (b) tudo em k=5: tabela internamente consistente, ranking identico
     main(5, "table_all_datasets_k5.tex")
