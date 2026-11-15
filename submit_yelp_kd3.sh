@@ -27,10 +27,17 @@ esac
 
 NSEEDS=$(echo "$SEEDS" | tr '+,' '  ' | wc -w)
 TOTAL=$(( NCOMBOS * NCFG * NSEEDS ))
+# o script pula per_window ja existente, entao a estimativa desconta o que esta
+# pronto: sem isso o preset full anuncia 600h quando faltam 358h
+RES="${EXP28_RESULTS_DIR:-experiment28_yelp_kd3}"
+DONE=$(find "$RES" -path "*/per_window/*rolling_kd3*.csv" 2>/dev/null | wc -l | tr -d ' ')
+[ "$DONE" -gt "$TOTAL" ] && DONE=$TOTAL
+LEFT=$(( TOTAL - DONE ))
 echo "exp-28 yelp kd3 | preset=$PRESET"
 echo "  $NCOMBOS streams x $NCFG configs x $NSEEDS seeds = $TOTAL runs"
+echo "  ja em disco: $DONE   a rodar: $LEFT"
 echo "  array de $NCOMBOS tarefas, no maximo $MAXPAR simultaneas"
-echo "  estimativa: ~$(( TOTAL * 16 / 60 ))h de GPU no total"
+echo "  estimativa: ~$(( LEFT * 16 / 60 ))h de GPU, ~$(( LEFT * 16 / 60 / MAXPAR ))h de relogio"
 echo
 
 # ── 1) array(s) dos experimentos (paralelo, limitado a %MAXPAR) ──────────────
