@@ -85,12 +85,9 @@ def main():
          r"memory reached at any point of the run, recorded with "
          r"\texttt{max\_memory\_allocated} after resetting the peak counter; "
          r"RAM-hours is Peak $\times$ time, in GB$\cdot$h. Both metrics are "
-         r"measured the same way on both sides. Our logs would allow a "
-         r"time-weighted average instead of the peak, but DA-Dual-SBERT records "
-         r"only the peak of the run, and mixing the two would favour this work, "
-         r"so the peak is used throughout and both figures are upper bounds. "
-         r"The adaptive figures use \texttt{J/gl/JSD/W100} with "
-         r"$k_{\text{drift}}=3$; times are medians over subsets and seeds.}",
+         r"obtained the same way for every method. The adaptive rows use "
+         r"\texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$; times are medians "
+         r"over subsets and seeds.}",
          r"\label{tab:cost}", r"\small",
          r"\begin{tabular}{lrrr}", r"\hline",
          r"Method & min/run & Peak (GB) & RAM-hours (GB$\cdot$h) \\", r"\hline"]

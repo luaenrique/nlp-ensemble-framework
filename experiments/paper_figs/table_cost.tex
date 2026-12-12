@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption[Computational cost of each method.]{Computational cost per run, by dataset. Min/run is wall-clock time; Peak is the highest GPU memory reached at any point of the run, recorded with \texttt{max\_memory\_allocated} after resetting the peak counter; RAM-hours is Peak $\times$ time, in GB$\cdot$h. Both metrics are measured the same way on both sides. Our logs would allow a time-weighted average instead of the peak, but DA-Dual-SBERT records only the peak of the run, and mixing the two would favour this work, so the peak is used throughout and both figures are upper bounds. The adaptive figures use \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$; times are medians over subsets and seeds.}
+\caption[Computational cost of each method.]{Computational cost per run, by dataset. Min/run is wall-clock time; Peak is the highest GPU memory reached at any point of the run, recorded with \texttt{max\_memory\_allocated} after resetting the peak counter; RAM-hours is Peak $\times$ time, in GB$\cdot$h. Both metrics are obtained the same way for every method. The adaptive rows use \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$; times are medians over subsets and seeds.}
 \label{tab:cost}
 \small
 \begin{tabular}{lrrr}
