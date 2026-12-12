@@ -115,11 +115,18 @@ def main():
 
     L += [r"\end{tabular}"]
     if missing:
-        L.append(r"\vspace{2pt}")
-        L.append(r"\footnotesize The ModernBERT rows are absent for Yelp "
-                 r"because at $k_{\text{drift}}=3$ only Jina configurations "
-                 r"were run on that dataset; the full grid at that threshold "
-                 r"is available for Airbnb and TechNonTech.")
+        # A nota precisa de uma caixa com largura propria. Solta depois do
+        # tabular ela flui como texto inline e o \centering do table espalha as
+        # linhas ao lado da tabela em vez de abaixo dela.
+        L += [r"",
+              r"\vspace{4pt}",
+              r"\begin{minipage}{0.92\linewidth}",
+              r"\footnotesize\raggedright",
+              r"The ModernBERT rows are absent for Yelp because at "
+              r"$k_{\text{drift}}=3$ only Jina configurations were run on that "
+              r"dataset; the full grid at that threshold is available for "
+              r"Airbnb and TechNonTech.",
+              r"\end{minipage}"]
     L.append(r"\end{table}")
 
     p = os.path.join(OUT, "table_timing_kd3.tex")

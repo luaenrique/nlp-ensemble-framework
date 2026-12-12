@@ -124,12 +124,17 @@ def main():
              f"{(wm('ours') - wm('base')) / (wm('bench') - wm('base')) * 100:.0f} \\\\")
     L += [r"    \bottomrule",
           r"  \end{tabular}",
-          r"  \vspace{2pt}",
-          r"  \footnotesize\textsuperscript{a}TechNonTech is a single stream, so any",
+          r"  \vspace{4pt}",
+          # a nota precisa de caixa propria: solta depois do tabular ela flui
+          # como texto inline e o centering a espalha ao lado da tabela
+          r"  \begin{minipage}{0.92\linewidth}",
+          r"  \footnotesize\raggedright",
+          r"  \textsuperscript{a}TechNonTech is a single stream, so any",
           r"  per-stream choice of configuration would select on the test data. The",
           r"  value reported is the global configuration, which happens to be the",
           f"  weakest of the 16 on this stream: the 16 configurations span {t_lo:.1f}--{t_hi:.1f}",
           f"  (median {t_med:.1f}), and 14 of them beat the no-adaptation baseline.",
+          r"  \end{minipage}",
           r"\end{table}"]
 
     path = os.path.join(OUT, "table_by_family.tex")
