@@ -91,22 +91,24 @@ def main():
               f"{r.labels:9.0f}+-{r.sd:<4.0f} {r.stream_len:11,.0f} "
               f"{r.pct:11.2f}%")
 
-    L = [r"\begin{table}[t]\centering",
-         r"  \caption{Labelling cost of adaptation. Labels are counted as the"
-         r" windows buffered during warning plus the samples selected at each"
-         r" drift event, reconstructed from the per-window logs. The supervised"
-         r" benchmark labels the entire stream. Configuration J/gl/JSD.}",
+    # formato alinhado com a versao editada a mao: uma linha por dataset, so
+    # W100 (a janela dos resultados principais), hline em vez de booktabs.
+    L = [r"\begin{table}[htbp]", r"  \centering",
+         r"  \caption{Labelling cost of adaptation for \texttt{J/gl/JSD/W100} "
+         r"at $k_{\text{drift}}=3$. Labels are the instances buffered during "
+         r"warnings plus the instances selected at each drift event, "
+         r"reconstructed from the per-window logs. DA-Dual-SBERT labels the "
+         r"entire stream.}",
          r"  \label{tab:labels}", r"  \small",
-         r"  \begin{tabular}{@{}llrrr@{}}", r"    \toprule",
-         r"    Dataset & Window & Labels/run & Stream & \% labelled \\",
-         r"    \midrule"]
-    prev = None
-    for _, r in t.iterrows():
-        name = r.fam if r.fam != prev else ""
-        prev = r.fam
-        L.append(f"    {name:8} & W{int(r.w)} & {r.labels:,.0f} & "
-                 f"{r.stream_len:,.0f} & {r.pct:.2f}\\% \\\\")
-    L += [r"    \bottomrule", r"  \end{tabular}", r"\end{table}"]
+         r"  \begin{tabular}{lrrr}", r"    \hline",
+         r"    Dataset & Labels/run & Stream size & Labelled (\%) \\",
+         r"    \hline"]
+    NAME = {"Airbnb": "Airbnb", "Yelp-2c": "Yelp-2c", "Yelp-5c": "Yelp-5c",
+            "Tech": "TechNonTech"}
+    for _, r in t[t.w == 100].iterrows():
+        L.append(f"    {NAME.get(r.fam, r.fam):11} & {r.labels:,.0f} & "
+                 f"{r.stream_len:,.0f} & {r.pct:.1f} " + r"\\")
+    L += [r"    \hline", r"  \end{tabular}", r"\end{table}"]
     path = os.path.join(OUT, "table_labels.tex")
     open(path, "w").write("\n".join(L) + "\n")
     print("\nOK ->", path)

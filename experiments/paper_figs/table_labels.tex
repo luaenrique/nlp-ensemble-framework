@@ -1,17 +1,16 @@
-\begin{table}[t]\centering
-  \caption{Labelling cost of adaptation. Labels are counted as the windows buffered during warning plus the samples selected at each drift event, reconstructed from the per-window logs. The supervised benchmark labels the entire stream. Configuration J/gl/JSD.}
+\begin{table}[htbp]
+  \centering
+  \caption{Labelling cost of adaptation for \texttt{J/gl/JSD/W100} at $k_{\text{drift}}=3$. Labels are the instances buffered during warnings plus the instances selected at each drift event, reconstructed from the per-window logs. DA-Dual-SBERT labels the entire stream.}
   \label{tab:labels}
   \small
-  \begin{tabular}{@{}llrrr@{}}
-    \toprule
-    Dataset & Window & Labels/run & Stream & \% labelled \\
-    \midrule
-    Airbnb   & W100 & 66,556 & 199,517 & 33.36\% \\
-             & W200 & 40,375 & 199,400 & 20.25\% \\
-    Yelp-2c  & W100 & 46,974 & 199,943 & 23.49\% \\
-    Yelp-5c  & W100 & 47,427 & 199,943 & 23.72\% \\
-    Tech     & W100 & 1,440 & 22,350 & 6.44\% \\
-             & W200 & 2,360 & 22,200 & 10.63\% \\
-    \bottomrule
+  \begin{tabular}{lrrr}
+    \hline
+    Dataset & Labels/run & Stream size & Labelled (\%) \\
+    \hline
+    Airbnb      & 66,556 & 199,517 & 33.4 \\
+    Yelp-2c     & 46,974 & 199,943 & 23.5 \\
+    Yelp-5c     & 47,427 & 199,943 & 23.7 \\
+    TechNonTech & 1,440 & 22,350 & 6.4 \\
+    \hline
   \end{tabular}
 \end{table}
