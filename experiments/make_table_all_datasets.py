@@ -56,8 +56,14 @@ def block_rows(fam, reg):
 
     scores = {}
     for cfg in T.grid_configs(streams[0], kd):
-        v = [T.mean_f1(T.run_paths(d, *cfg, k_drift=kd)) for d in streams]
-        v = [x for x in v if not np.isnan(x)]
+        # so entra no ranking a configuracao avaliada nas 5 seeds de TODOS os
+        # streams do bloco: comparar uma media de 5 seeds com uma de 3 nao e
+        # apples-to-apples. A legenda diz "evaluated on all five seeds", entao
+        # a tabela continua verdadeira quando alguma fica de fora.
+        per = [T.per_seed_f1(T.run_paths(d, *cfg, k_drift=kd)) for d in streams]
+        if any(len(x) < 5 for x in per):
+            continue
+        v = [float(np.mean(x)) for x in per]
         if v:
             scores[T.cfg_tag(*cfg)] = float(np.mean(v))
     top = sorted(scores.items(), key=lambda kv: -kv[1])[:5]
@@ -112,23 +118,6 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
         st = [d for d in T.all_streams() if T.family(d) == fam]
         if st:
             ncfg[fam] = len(T.grid_configs(st[0], FORCE_K or 3))
-    # configuracoes com cobertura de seeds incompleta entre as que a tabela
-    # mostra: a media delas vem de menos runs e nao e estritamente comparavel
-    thin = {}
-    for b in data:
-        for cfg, _ in b["top"]:
-            if cfg in thin or cfg == "--":
-                continue
-            enc = {"J": "jina-v2", "M": "modernbert"}[cfg.split("/")[0]]
-            sel = {"gl": "convex_hull", "pc": "convex_hull_per_class"}[cfg.split("/")[1]]
-            met = cfg.split("/")[2].lower()
-            win = int(cfg.split("/")[3][1:])
-            ns = [len(T.per_seed_f1(T.run_paths(d, enc, sel, met, win, k_drift=b["kd"])))
-                  for d in T.all_streams()]
-            ns = [n for n in ns if n]
-            if ns and min(ns) < 5:
-                thin[cfg] = min(ns)
-
     partial = sorted(f for f, k in ncfg.items() if k < 16)
     extra = ""
     if partial and (FORCE_K in (None, 3)):
@@ -141,12 +130,6 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
                  r"ranking of the grid is unchanged between the two thresholds "
                  r"on the datasets where both exist, but a configuration outside "
                  r"that five cannot be ruled out of these blocks.")
-    if thin:
-        names = ", ".join(r"\texttt{" + c + "}" for c in sorted(thin))
-        lo = min(thin.values())
-        extra += (r" Configurations " + names + r" were evaluated on "
-                  f"{lo}--4 of the five seeds rather than all five; every other "
-                  r"figure in the table is a mean over five seeds.")
     if len(kds) == 1:
         note = (r"All blocks use $k_{\text{drift}}=" + str(kds[0]) + r"$." + extra)
     else:
@@ -162,7 +145,8 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
 
     L = [r"\begin{table}[t]\centering",
          r"\caption{Windowed macro-F1 ($\times$100) per dataset and regime: the "
-         r"five best configurations, the supervised benchmark, and the "
+         r"five best configurations evaluated on all five seeds, the supervised "
+         r"benchmark, and the "
          r"no-adaptation baseline. Best value per block in \textbf{bold}. $n$ is "
          r"the number of streams (subsets); the baseline is the strongest "
          r"no-adaptation encoder and window. Encoder J is Jina-v2 and MB is "
