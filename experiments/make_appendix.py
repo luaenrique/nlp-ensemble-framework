@@ -304,7 +304,7 @@ def fig_exec_time():
                 if "wall_time_s" in d.columns:
                     rows.append(dict(method=lbl, minutes=d.wall_time_s.sum() / 60))
     df = pd.DataFrame(rows)
-    order = ["Ours (adaptive)", "Baseline (inference only)", "Benchmark (SBERT-FT)"]
+    order = ["Ours (adaptive)", "Baseline (inference only)", "DA-Dual-SBERT"]
     data = [df[df.method == order[0]].minutes.values,
             df[df.method == order[1]].minutes.values,
             np.array([43.8])]       # medido: 43.8 +- 3.7 min em 15 runs

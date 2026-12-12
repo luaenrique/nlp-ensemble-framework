@@ -87,7 +87,7 @@ def render(b):
     out = [(cfg, fmt(v, best)) for cfg, v in b["top"]]
     while len(out) < 5:
         out.append(("--", "--"))
-    out.append(("Benchmark (SBERT-FT)", fmt(b["bench"], best)))
+    out.append(("DA-Dual-SBERT", fmt(b["bench"], best)))
     out.append(("Baseline (no adapt.)", fmt(b["base"], best)))
     return out
 
@@ -162,10 +162,13 @@ def main(force_k=None, out_name="table_all_datasets_kd3.tex"):
                + r" ($n$=" + str(rb["n"]) + r")}}") if rb else r"\multicolumn{2}{l}{}")
         L.append(f"{lt} & & {rt} \\\\")
         lr, rr = render(lb), (render(rb) if rb else [("", "")] * 7)
+        # so as configuracoes vao em \texttt; os rotulos de metodo ficam em
+        # texto normal. Testar o primeiro caractere quebrou quando o benchmark
+        # passou a se chamar DA-Dual-SBERT, entao a lista e explicita.
+        plain = {"DA-Dual-SBERT", "Baseline (no adapt.)", "--", ""}
+        tt = lambda x: x if x in plain else r"\texttt{" + x + "}"
         for (ln, lv), (rn, rv) in zip(lr, rr):
-            ln = ln if ln.startswith(("B", "-")) else r"\texttt{" + ln + "}"
-            rn = rn if rn.startswith(("B", "-")) or rn == "" else r"\texttt{" + rn + "}"
-            L.append(f"{ln} & {lv} & & {rn} & {rv} \\\\")
+            L.append(f"{tt(ln)} & {lv} & & {tt(rn)} & {rv} \\\\")
         L.append(r"\cline{1-2}\cline{4-5}")
 
     L += [r"\end{tabular}", r"\end{table}"]

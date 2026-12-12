@@ -22,7 +22,7 @@ baseline in 43 of the 44 streams. The mechanism under test, selecting boundary
 samples by convex hull and fine-tuning a LoRA adapter with experience replay,
 therefore does what it was designed to do.
 
-The comparison against the supervised SBERT-FT benchmark is more informative,
+The comparison against the supervised DA-Dual-SBERT benchmark is more informative,
 because it separates cleanly by drift regime. Under semantic shift, where the
 text distribution $p(X)$ changes, the method is level with or ahead of a system
 that consumes every label in the stream: $+3.5$ on Yelp-2c, $+4.2$ on Yelp-5c

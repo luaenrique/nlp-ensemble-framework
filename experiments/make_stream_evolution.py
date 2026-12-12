@@ -89,7 +89,7 @@ def draw(ax, ds, reg, show_label=True):
     bt = T.bench_trace(ds, *CFG)
     if bt is not None:
         ax.plot(bt.window_pos, bt.benchmark * 100,
-                label="Benchmark (SBERT-FT)" if show_label else None, **S_BENCH)
+                label="DA-Dual-SBERT" if show_label else None, **S_BENCH)
     ax.plot(pos, ours, label=CFG_LABEL if show_label else None, **S_OURS)
     for dp in DRIFTS[reg]:
         ax.axvline(dp, **DRIFT_KW)
@@ -129,7 +129,7 @@ def fig_avg(fam):
         if not series["ours"]:
             continue
         for key, style, lab in (("base", S_BASE, "Baseline (no adapt.)"),
-                                ("bench", S_BENCH, "Benchmark (SBERT-FT)"),
+                                ("bench", S_BENCH, "DA-Dual-SBERT"),
                                 ("ours", S_OURS, CFG_LABEL)):
             if not series[key]:
                 continue

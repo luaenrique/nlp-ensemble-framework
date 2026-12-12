@@ -1,0 +1,176 @@
+% figures_explained.tex
+% Draft explaining each results figure, one per section.
+% Simple and direct; refine as needed. All figures live in this same folder.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\graphicspath{{./}}
+\title{Results figures: what each one shows}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+Terminology used below. A \emph{stream} is one (dataset subset $\times$ drift
+scenario) evaluation, e.g.\ ``Airbnb subset 1, semantic shift''. \emph{Ours} is
+our label-free detection (MMD/JSD) plus LoRA adaptation with convex-hull sample
+selection. \emph{Baseline} is the same encoder with no adaptation.
+\emph{Benchmark} is the supervised SBERT fine-tuning method. All methods are
+evaluated with the exact same metric: prequential windowed macro-F1 (trailing
+500), at the same stream positions. Detectors: kd3 for Airbnb and Tech, kd5 for
+Yelp (one detector per family, never mixed).
+
+%======================================================================
+\section{Statistical significance (main claim)}
+
+\subsection*{Best vs.\ worst configuration (Fig.~\ref{fig:cd_bw})}
+Critical Difference diagram (Friedman test + Nemenyi post-hoc, $\alpha=0.05$).
+Methods connected by a bar are \emph{not} significantly different. This is the
+headline result: our \textbf{best} configuration (Jina / global / JSD / W100)
+lands in the same group as the supervised benchmark, i.e.\ it is
+\textbf{statistically indistinguishable from the supervised method}, while being
+label-free in detection and about $4\times$ cheaper. Our \textbf{worst}
+configuration (ModernBERT / per-class / JSD / W200) lands in the same group as
+the no-adaptation baseline. Takeaway: configuration choice is decisive, and the
+right configuration matches full supervision.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=0.9\linewidth]{fig_cd_diagram_bestworst.pdf}
+  \caption{Best and worst of our configurations against the baseline and the
+  supervised benchmark. Same group = no significant difference.}
+  \label{fig:cd_bw}
+\end{figure}
+
+\subsection*{All configurations (Fig.~\ref{fig:cd_all})}
+Same test over 34 streams, now comparing all eight of our W100 configurations
+plus baseline and benchmark. The ranking is
+Benchmark $>$ Ours (Jina) $>$ Ours (ModernBERT) $>$ Baseline. The whole
+Jina/JSD family sits next to the benchmark; the ModernBERT configurations and
+the baseline rank significantly lower. Takeaway: the encoder (Jina) and the
+divergence metric (JSD) matter more than the selection variant.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_cd_diagram.pdf}
+  \caption{Full ranking of methods across 34 streams. Configurations are at
+  W100; the detector is kd3 for Airbnb/Tech and kd5 for Yelp.}
+  \label{fig:cd_all}
+\end{figure}
+
+%======================================================================
+\section{Accuracy per stream}
+For each stream we show the top-5 of our configurations (dot = mean over seeds,
+bar = $\pm 1\sigma$), the no-adaptation baseline, and the supervised benchmark
+(also with its seed variability).
+
+\subsection*{Airbnb (Fig.~\ref{fig:f1_airbnb})}
+Under semantic shift (favorable), our method sits close to the benchmark and far
+above the baseline. Under class swap and class shift (adversarial), the baseline
+collapses while our method recovers a large fraction of the performance.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_f1_airbnb.pdf}
+  \caption{Macro-F1 on Airbnb (15 streams).}
+  \label{fig:f1_airbnb}
+\end{figure}
+
+\subsection*{Yelp, binary (Fig.~\ref{fig:f1_yelpb})}
+On the binary Yelp task our method frequently matches or exceeds the supervised
+benchmark.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_f1_yelp_binary.pdf}
+  \caption{Macro-F1 on Yelp binary (13 streams).}
+  \label{fig:f1_yelpb}
+\end{figure}
+
+\subsection*{Yelp, 5-class (Fig.~\ref{fig:f1_yelp5})}
+The 5-class task is harder (lower absolute F1 for everyone), but our method still
+tracks or beats the benchmark on the covered streams. Coverage here is partial.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_f1_yelp_5class.pdf}
+  \caption{Macro-F1 on Yelp 5-class (7 streams, partial coverage).}
+  \label{fig:f1_yelp5}
+\end{figure}
+
+\subsection*{Tech/Non-tech (Fig.~\ref{fig:f1_tech})}
+A single, clean temporal-plus-semantic drift. Here the baseline does not
+collapse, so adaptation helps only marginally; the supervised benchmark is
+highest.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=0.6\linewidth]{fig_f1_tech.pdf}
+  \caption{Macro-F1 on Tech/Non-tech (single stream).}
+  \label{fig:f1_tech}
+\end{figure}
+
+%======================================================================
+\section{Cost and efficiency}
+
+\subsection*{Execution time (Fig.~\ref{fig:time})}
+Wall-clock minutes per run on Airbnb (200k stream), one row per method. Our
+configurations run in about 11 minutes, the baseline in about 6, and the
+supervised benchmark in about 42. Our method is roughly $3.6\times$ faster than
+the benchmark. Each row is labeled on the left, so small boxes are still
+identifiable.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=0.85\linewidth]{fig_exec_time.pdf}
+  \caption{Wall-clock time per run by method (Airbnb, favorable regime).}
+  \label{fig:time}
+\end{figure}
+
+\subsection*{Cost vs.\ accuracy (Fig.~\ref{fig:pareto})}
+Each point is a method placed by its cost (x, minutes per run) and its accuracy
+(y, macro-F1). Our configurations occupy the efficient region: near-benchmark
+accuracy at a fraction of the cost. The benchmark is isolated in the expensive
+corner; the baseline is cheap but weak.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=0.75\linewidth]{fig_pareto.pdf}
+  \caption{Cost vs.\ accuracy on Airbnb (favorable regime).}
+  \label{fig:pareto}
+\end{figure}
+
+%======================================================================
+\section{Recovery over the stream}
+Windowed macro-F1 along the stream (smoothed), with drift markers, for our best
+configuration per stream vs.\ baseline vs.\ benchmark.
+
+\subsection*{Semantic shift (Fig.~\ref{fig:tr_ss})}
+Our method tracks the benchmark closely across all five subsets; the baseline
+stays flat and low.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_traces_airbnb_semshift.pdf}
+  \caption{Macro-F1 over the stream, Airbnb semantic shift (5 subsets).}
+  \label{fig:tr_ss}
+\end{figure}
+
+\subsection*{Class swap (Fig.~\ref{fig:tr_cs})}
+This is the clearest picture of the contribution: at the drift the baseline
+collapses to near zero and stays there, while our method drops and then
+\emph{recovers}, climbing back to track the benchmark.
+
+\begin{figure}[h]\centering
+  \includegraphics[width=\linewidth]{fig_traces_airbnb_classswap.pdf}
+  \caption{Macro-F1 over the stream, Airbnb class swap (5 subsets).}
+  \label{fig:tr_cs}
+\end{figure}
+
+%======================================================================
+\section{Label budget (for the text, no figure)}
+Detection is label-free for our method (MMD/JSD on embeddings, zero labels),
+whereas the supervised benchmark needs the label of every instance just to
+monitor drift (running macro-F1), i.e.\ the full labeled stream (about 200k
+labels). For adaptation, our best configuration (W100) labels about 8k instances
+per run and our worst (W200) about 900; both use only a small fraction of the
+labels the benchmark requires. There is a labels-vs-accuracy trade-off inside our
+own method: smaller windows adapt more often, spending more labels for higher
+accuracy.
+
+\end{document}

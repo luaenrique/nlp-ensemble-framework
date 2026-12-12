@@ -81,7 +81,7 @@ def main():
                  f"{BENCH_MIN / mins:.1f}$\\times$ & "
                  f"{s.peak.mean():.1f} / {s.idle.mean():.1f} " + r"\\")
     bench_inst = d.inst.mean()
-    L += [f"    {'Benchmark (SBERT-FT)':26} & {BENCH_N:3d} & "
+    L += [f"    {'DA-Dual-SBERT':26} & {BENCH_N:3d} & "
           f"{BENCH_MIN:.1f} $\\pm$ {BENCH_SD:.1f} & "
           f"{BENCH_MIN * 60 * 1000 / bench_inst:.2f} & "
           r"1.0$\times$ (ref) & not instrumented \\",

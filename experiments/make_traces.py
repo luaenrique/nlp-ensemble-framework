@@ -49,7 +49,7 @@ STYLE = {
                                   linewidth=1.5, zorder=2),
     "Ours (J/gl/JSD/W100)":  dict(color="#2E8B57", linestyle="-",
                                   linewidth=1.7, zorder=4),
-    "Benchmark (SBERT-FT)":  dict(color="#3B76C4", linestyle="-.",
+    "DA-Dual-SBERT":  dict(color="#3B76C4", linestyle="-.",
                                   linewidth=1.4, zorder=3),
 }
 DRIFT_KW = dict(color="0.45", linestyle=":", linewidth=1.1, zorder=1)
@@ -111,7 +111,7 @@ def fig_family(fam, name, k_drift=3, cfg=None):
         if c["ours"][0] is None:
             continue
         for key, pack in (("Baseline (no adapt.)", c["base"]),
-                          ("Benchmark (SBERT-FT)", c["bench"]),
+                          ("DA-Dual-SBERT", c["bench"]),
                           ("Ours (J/gl/JSD/W100)", c["ours"])):
             if pack is None or pack[0] is None:
                 continue
@@ -148,7 +148,7 @@ def fig_tech():
     bt = T.bench_trace("tech_non_tech", *cfg)
     if bt is not None:
         ax.plot(bt.window_pos, bt.benchmark * 100,
-                label="Benchmark (SBERT-FT)", **STYLE["Benchmark (SBERT-FT)"])
+                label="DA-Dual-SBERT", **STYLE["DA-Dual-SBERT"])
     ax.fill_between(pos, M.mean(0) - M.std(0), M.mean(0) + M.std(0),
                     color=STYLE["Ours (J/gl/JSD/W100)"]["color"], alpha=0.18, lw=0)
     ax.plot(pos, M.mean(0), label="Ours (J/gl/MMD/W100)",

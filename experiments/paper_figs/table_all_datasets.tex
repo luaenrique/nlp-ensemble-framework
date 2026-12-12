@@ -1,0 +1,62 @@
+\begin{table}[t]\centering
+\caption{Windowed macro-F1 ($\times$100) per dataset and regime: our top-5 configurations, the supervised benchmark, and the no-adaptation baseline. Best value per block in \textbf{bold} (ties included). $n$ is the number of streams (subsets); baseline is the strongest no-adaptation encoder.}
+\label{tab:all_datasets}
+\small
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lc@{\hspace{2em}}c@{\hspace{2em}}lc}
+\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}
+Method / configuration & Macro-F1 & & Method / configuration & Macro-F1 \\
+\cmidrule[\lightrulewidth]{1-2}\cmidrule[\lightrulewidth]{4-5}
+% ---------- Block 1 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Semantic shift ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-binary -- Class shift ($n$=5)}} \\
+J/pc/JSD/W100 & 63.5 & & J/gl/JSD/W100 & 54.7 \\
+J/gl/JSD/W100 & 63.5 & & J/pc/JSD/W100 & 52.0 \\
+J/gl/MMD/W100 & 57.4 & & J/gl/MMD/W100 & 48.2 \\
+J/pc/JSD/W200 & 57.3 & & J/pc/MMD/W100 & 47.1 \\
+J/gl/JSD/W200 & 57.1 & & J/gl/JSD/W200 & 40.6 \\
+Benchmark (SBERT-FT) & \textbf{64.4} & & Benchmark (SBERT-FT) & \textbf{76.7} \\
+Baseline (no adapt.) & 41.2 & & Baseline (no adapt.) & 35.4 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 2 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Class swap ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Semantic shift ($n$=4)}} \\
+J/gl/JSD/W100 & 56.8 & & J/gl/JSD/W100 & 41.1 \\
+J/pc/JSD/W100 & 55.4 & & J/pc/JSD/W100 & 40.6 \\
+J/gl/MMD/W100 & 49.1 & & J/pc/MMD/W100 & 36.6 \\
+J/pc/MMD/W100 & 47.9 & & J/gl/MMD/W100 & 36.2 \\
+MB/pc/MMD/W100 & 47.8 & & J/pc/MMD/W200 & 27.8 \\
+Benchmark (SBERT-FT) & \textbf{70.8} & & Benchmark (SBERT-FT) & \textbf{41.6} \\
+Baseline (no adapt.) & 15.4 & & Baseline (no adapt.) & 16.1 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 3 ----------
+\multicolumn{2}{l}{\textit{Airbnb -- Class shift ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class swap ($n$=5)}} \\
+J/gl/JSD/W100 & 42.8 & & J/gl/JSD/W100 & 39.1 \\
+J/pc/JSD/W100 & 42.5 & & J/pc/JSD/W100 & 37.2 \\
+J/gl/MMD/W100 & 42.3 & & J/gl/MMD/W100 & 26.3 \\
+J/pc/MMD/W100 & 41.9 & & J/pc/MMD/W100 & 26.2 \\
+MB/gl/MMD/W100 & 37.4 & & J/pc/JSD/W200 & 16.3 \\
+Benchmark (SBERT-FT) & \textbf{68.9} & & Benchmark (SBERT-FT) & \textbf{46.5} \\
+Baseline (no adapt.) & 22.9 & & Baseline (no adapt.) & 9.5 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 4 ----------
+\multicolumn{2}{l}{\textit{Yelp-binary -- Semantic shift ($n$=4)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class shift ($n$=5)}} \\
+J/pc/JSD/W100 & 82.4 & & J/gl/JSD/W100 & 34.0 \\
+J/gl/JSD/W100 & 82.1 & & J/pc/JSD/W100 & 32.7 \\
+J/gl/MMD/W100 & 79.9 & & J/gl/MMD/W100 & 24.6 \\
+J/pc/MMD/W100 & 79.2 & & J/pc/MMD/W100 & 23.1 \\
+J/gl/MMD/W200 & 75.5 & & J/gl/MMD/W200 & 15.4 \\
+Benchmark (SBERT-FT) & \textbf{82.5} & & Benchmark (SBERT-FT) & \textbf{45.7} \\
+Baseline (no adapt.) & 45.6 & & Baseline (no adapt.) & 10.3 \\
+\cmidrule{1-2}\cmidrule{4-5}
+% ---------- Block 5 ----------
+\multicolumn{2}{l}{\textit{Yelp-binary -- Class swap ($n$=5)}} & & \multicolumn{2}{l}{\textit{Tech -- Real ($n$=1)}} \\
+J/pc/JSD/W100 & 75.4 & & J/gl/MMD/W100 & 84.0 \\
+J/gl/JSD/W100 & 75.0 & & MB/gl/JSD/W200 & 82.8 \\
+J/gl/MMD/W100 & 61.7 & & MB/pc/JSD/W200 & 82.4 \\
+J/pc/MMD/W100 & 61.2 & & MB/gl/MMD/W200 & 82.0 \\
+J/pc/JSD/W200 & 46.6 & & J/pc/MMD/W100 & 82.0 \\
+Benchmark (SBERT-FT) & \textbf{86.4} & & Benchmark (SBERT-FT) & \textbf{92.2} \\
+Baseline (no adapt.) & 29.9 & & Baseline (no adapt.) & 79.5 \\
+\cmidrule[\heavyrulewidth]{1-2}\cmidrule[\heavyrulewidth]{4-5}
+\end{tabular}
+}
+\end{table}

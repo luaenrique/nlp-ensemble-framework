@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\caption{Wall-clock minutes per run and processing time per instance (ms) for our best configuration of each encoder, the no-adaptation baseline, and the supervised benchmark, with the resulting speedup over the benchmark ($=$ benchmark time / method time). Times are the median over subsets and seeds.}
+\label{tab:timing}
+\begin{tabular}{lccc}
+\toprule
+Method & min/run & ms/inst & Speedup \\
+\midrule
+\multicolumn{4}{l}{\textit{Airbnb}} \\
+Ours (Jina, gl/JSD/W100) & 14.9 & 4.49 & \textbf{2.9$\times$} \\
+Ours (ModernBERT, pc/JSD/W100) & 9.0 & 2.72 & \textbf{4.7$\times$} \\
+Baseline (Jina) & 6.2 & 1.87 & 6.9$\times$ \\
+Baseline (ModernBERT) & 6.5 & 1.96 & 6.5$\times$ \\
+Benchmark (SBERT-FT) & 42.8 & 12.83 & 1.0$\times$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Yelp-binary}} \\
+Ours (Jina, gl/JSD/W100) & 17.4 & 5.23 & \textbf{3.1$\times$} \\
+Ours (ModernBERT, pc/JSD/W100) & 13.9 & 4.19 & \textbf{3.9$\times$} \\
+Baseline (Jina) & 12.3 & 3.71 & 4.4$\times$ \\
+Baseline (ModernBERT) & 12.2 & 3.67 & 4.4$\times$ \\
+Benchmark (SBERT-FT) & 54.0 & 16.21 & 1.0$\times$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Yelp-5c}} \\
+Ours (Jina, gl/JSD/W100) & 17.8 & 5.34 & \textbf{5.3$\times$} \\
+Ours (ModernBERT, pc/JSD/W100) & 14.1 & 4.24 & \textbf{6.7$\times$} \\
+Baseline (Jina) & 12.4 & 3.72 & 7.7$\times$ \\
+Baseline (ModernBERT) & 12.1 & 3.65 & 7.8$\times$ \\
+Benchmark (SBERT-FT) & 95.0 & 28.50 & 1.0$\times$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Tech/Non-tech}} \\
+Ours (Jina, gl/JSD/W100) & 0.4 & 1.15 & \textbf{14.2$\times$} \\
+Ours (ModernBERT, pc/JSD/W100) & 0.8 & 2.17 & \textbf{7.6$\times$} \\
+Baseline (Jina) & 0.2 & 0.59 & 27.6$\times$ \\
+Baseline (ModernBERT) & 0.2 & 0.64 & 25.8$\times$ \\
+Benchmark (SBERT-FT) & 6.1 & 16.42 & 1.0$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

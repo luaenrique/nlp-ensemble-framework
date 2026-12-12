@@ -83,7 +83,7 @@ def table_main(d):
          r"  regime, for the single configuration " + T.HEADLINE_TAG + r" and the",
          r"  Rolling detector at $k_{\text{drift}}=3$, applied unchanged to every stream",
          r"  (no per-dataset tuning). Base.\ is the same encoder and window without",
-         r"  adaptation. Bench.\ is the supervised SBERT-FT baseline, which consumes",
+         r"  adaptation. Bench.\ is the supervised DA-Dual-SBERT method, which consumes",
          r"  every label in the stream. $\Delta_{\text{B}}$ is the gain of adaptation",
          r"  over its own baseline, which is what the method contributes;",
          r"  $\Delta_{\text{S}}$ is the distance to the supervised benchmark.",

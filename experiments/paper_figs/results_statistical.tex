@@ -1,0 +1,95 @@
+% =====================================================================
+% Results: Critical Difference analysis.
+%
+% Protocol decisions (per supervisor guidance):
+%   - one Friedman block per (stream, seed): seeds capture model
+%     diversity, subsets capture data diversity;
+%   - the pooled analysis over all streams is the primary result, to
+%     avoid restricting the comparison to the regime that favours us;
+%   - three configurations rather than one, since picking a single best
+%     configuration is open to criticism.
+%
+% Numbers from make_cd_final.py.
+%
+% Figures:
+%   fig_cd_k5_pooled.pdf -> fig:cd_pooled  (primary: all streams, top-3)
+%   fig_cd_k5_panel.pdf  -> fig:cd_regime  (secondary: per regime)
+% =====================================================================
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+
+We compare our method against the supervised benchmark and the
+no-adaptation baseline with a Friedman test followed by a Nemenyi post-hoc
+test at $\alpha = 0.05$, reported as critical difference (CD) diagrams.
+Each block is a (stream, seed) pair, so that the test accounts for both the
+diversity across data subsets and the diversity across model
+initialisations, giving 174 blocks over the 44 streams. We include our
+three strongest configurations rather than a single one, since selecting a
+single best configuration after the fact is open to criticism, and we
+report the pooled analysis over all streams as the primary result.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/fig_cd_k5_pooled.pdf}
+\caption{Critical difference diagram (Friedman + Nemenyi, $\alpha=0.05$)
+over all 44 streams, for our three strongest configurations against the
+supervised benchmark and the no-adaptation baseline. Methods further to the
+right rank better; methods joined by a bold bar are statistically
+indistinguishable.}
+\label{fig:cd_pooled}
+\end{figure}
+
+Figure~\ref{fig:cd_pooled} shows the pooled result. The supervised
+benchmark obtains the best mean rank (1.68) and is significantly ahead of
+our best configuration (2.42), since the gap of 0.74 exceeds the critical
+difference of 0.46. All three of our configurations, in turn, rank
+significantly ahead of the no-adaptation baseline.
+
+This ordering is expected, and the relevant question is not whether an
+unsupervised method matches a fully supervised one, but how much of the
+supervised gain it recovers and at what labelling cost. Taking the
+no-adaptation baseline as the floor, the supervised benchmark recovers
+39.5 macro-F1 points over it (26.3 to 65.8), while our method recovers
+28.3 points (26.3 to 54.6). Our method therefore captures roughly 72\% of
+the gain obtained by full supervision while requesting labels for about 4\%
+of the stream, and requiring none at all for detection. Section~\ref{sec:cost}
+quantifies this trade-off in terms of labelling and runtime cost.
+
+\paragraph{Sensitivity to the drift regime.}
+The pooled result aggregates streams whose drift is of different natures,
+and the comparison is not uniform across them. Figure~\ref{fig:cd_regime}
+repeats the analysis per regime. Under semantic shift, that is, drift in
+the marginal distribution $P(X)$, our best configuration obtains a better
+mean rank than the supervised benchmark (2.08 against 2.50) and the two
+fall in the same equivalence group, so the difference is not significant.
+Under both regimes that alter the conditional distribution $P(Y|X)$, the
+benchmark is significantly ahead. This follows from the design of the
+detector: a shift confined to $P(Y|X)$ leaves the marginal distribution of
+the embeddings largely unchanged, so MMD and JSD have little to detect. It
+also explains the pooled ranking, since 30 of the 44 streams carry $P(Y|X)$
+drift and therefore dominate the aggregate. We report the pooled diagram as
+the primary result precisely because restricting the comparison to the
+regime that favours our method would not be a fair summary.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig_cd_k5_panel.pdf}
+\caption{The same analysis broken down by drift regime. Under semantic
+shift our method ranks ahead of the supervised benchmark and the two are
+statistically indistinguishable; under both regimes that alter $P(Y|X)$ the
+benchmark is significantly ahead.}
+\label{fig:cd_regime}
+\end{figure*}
+
+\paragraph{Ranks and means disagree under semantic shift.}
+Table~\ref{tab:all_datasets} shows the benchmark marginally ahead in mean
+macro-F1 under semantic shift, while Figure~\ref{fig:cd_regime} places our
+method ahead in mean rank. The two measure different quantities and we
+report both. Our method is ahead in 32 of the 52 semantic-shift blocks
+(62\%), which is what the rank-based test registers, but our losses are
+deeper than our wins: $-8.9$ points on average when we lose against $+4.1$
+when we win. The mean is therefore pulled below the benchmark by a small
+number of large failures concentrated in four subsets, while the median
+(65.6 against 64.4) agrees with the rank-based result. We state this
+asymmetry explicitly, as it is a property a practitioner should know: our
+method is more often the better choice under semantic shift, but its
+failure cases are more severe.
