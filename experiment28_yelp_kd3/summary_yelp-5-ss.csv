@@ -76,3 +76,6 @@ yelp-5-ss_jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s2,yelp-5-ss
 yelp-5-ss_jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s3,yelp-5-ss,Jina-v2,convex_hull,rolling_kd3,mmd,200,1.0,3,0.7692,0.8097,0.7593,0.7844,0.4346,0.7491,10,829.3,12315.6
 yelp-5-ss_jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s3,yelp-5-ss,Jina-v2,convex_hull,rolling_kd3,jsd,200,1.0,3,0.7692,0.8273,0.7593,0.8221,0.4346,0.7364,6,809.4,12315.6
 yelp-5-ss_jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s3,yelp-5-ss,Jina-v2,convex_hull_per_class,rolling_kd3,mmd,200,1.0,3,0.7692,0.7692,0.7593,0.7593,0.4346,0.4346,2,792.3,12315.6
+yelp-5-ss_jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s4,yelp-5-ss,Jina-v2,convex_hull,rolling_kd3,mmd,200,1.0,4,0.7692,0.851,0.7593,0.8671,0.4346,0.7198,17,857.9,12315.6
+yelp-5-ss_jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s4,yelp-5-ss,Jina-v2,convex_hull,rolling_kd3,jsd,200,1.0,4,0.7692,0.8542,0.7593,0.8572,0.4346,0.7517,12,851.0,12315.6
+yelp-5-ss_jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s4,yelp-5-ss,Jina-v2,convex_hull_per_class,rolling_kd3,mmd,200,1.0,4,0.7692,0.8322,0.7593,0.8422,0.4346,0.655,11,832.9,12315.6
