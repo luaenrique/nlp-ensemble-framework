@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
 """
-make_table_cost.py: custo computacional, tempo de parede e PICO de memoria.
+make_table_cost.py: custo computacional por dataset, tempo e memoria.
 
-Por que pico e nao RAM hours: o protocolo descrevia RAM hours (RAM media x
-tempo), mas RAM de CPU nunca foi instrumentada em nenhum dos lados, entao esse
-numero nao existe nos resultados. O que o codigo grava, desde o inicio, e
-torch.cuda.reset_peak_memory_stats() por janela seguido de
-max_memory_allocated(), ou seja o PICO de memoria de GPU. Pico tambem responde
-melhor a pergunta pratica (cabe na placa?) do que uma media ponderada por tempo.
+Duas metricas, medidas do MESMO jeito nos dois lados:
 
-O benchmark nao instrumenta memoria (zero ocorrencias de max_memory_allocated
-em cli_structure.py), entao a coluna de memoria so cobre os dois metodos nossos.
-Seu tempo vem do elapsed_time que ele proprio grava.
+  Peak      maior memoria de GPU atingida no run, por
+            torch.cuda.reset_peak_memory_stats() no inicio e
+            max_memory_allocated() no fim. Pior caso, nao media.
+  RAM-hours pico (GB) x tempo do run (h), ou seja GB.h.
+
+Por que pico e nao a media ponderada no tempo: o nosso lado grava memoria por
+janela e permitiria a integral real, mas o benchmark so gravou o pico do run.
+Usar a integral de um lado e o pico do outro favoreceria este trabalho (no
+Airbnb a razao cairia de 5.7x para 3.7x). Pico nos dois e a comparacao honesta,
+e e um limite superior para ambos.
+
+O gap de memoria vem de configuracao, nao da estrategia de adaptacao:
+  encoder          Jina-v2 137M  contra  MiniLM-L6 22M
+  batch de treino  16            contra  8
+  max_seq_length   512           contra  128 (default do checkpoint SBERT)
+Memoria de ativacao escala com batch x comprimento, o que ja da 8x antes de
+contar o tamanho do modelo. O baseline SEM adaptar tambem atinge 7.8 GB, entao
+a adaptacao responde por 4.3 GB do total, nao pelos 11.3.
 
     python experiments/make_table_cost.py
 """
 import os
 import sys
+import glob
 
 import numpy as np
 import pandas as pd
@@ -25,75 +36,93 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import thesis_data as T
 
 OUT = os.path.join(T.ROOT, "experiments", "paper_figs")
-BENCH_MIN, BENCH_SD, BENCH_N = 43.8, 3.7, 15   # medido nos parquets do benchmark
+BENCH_DIR = os.path.join(T.ROOT, "benchmarking-approaches-fine-tuning-stream")
+BENCH_DS = {"Airbnb": "airbnb", "Yelp-2c": "yelp_binary",
+            "Yelp-5c": "yelp", "Tech": "tech_non_tech"}
+FAM_TEX = {"Airbnb": "Airbnb", "Yelp-2c": "Yelp-binary",
+           "Yelp-5c": "Yelp-5c", "Tech": "TechNonTech"}
 
 
-def collect():
-    rows = []
-    for ds in T.all_streams():
-        if not ds.startswith("airbnb"):     # tabela e no airbnb, stream de 200k
+def bench_cost():
+    """(pico GB, minutos) do benchmark, por dataset, da sonda mem_probe."""
+    out = {}
+    for f in glob.glob(os.path.join(BENCH_DIR, "mem_probe", "results",
+                                    "*-results*.parquet")):
+        d = pd.read_parquet(f)
+        if "peak_gpu_mem_mb" not in d.columns:
             continue
-        for lbl, paths in (("Ours (adaptive)", T.run_paths(ds, k_drift=3)),
-                           ("Baseline (inference only)",
-                            T.baseline_paths(ds, k_drift=3))):
-            for d in T.load_runs(paths):
-                if "wall_time_s" not in d.columns:
-                    continue
-                rows.append(dict(
-                    method=lbl, minutes=d.wall_time_s.sum() / 60,
-                    peak=d.gpu_mem_mb.max() / 1024 if "gpu_mem_mb" in d else np.nan,
-                    idle=(d.loc[d.adapted == 0, "gpu_mem_mb"].median() / 1024
-                          if "adapted" in d.columns else np.nan),
-                    inst=len(d) * 100))
-    return pd.DataFrame(rows)
+        for _, r in d.iterrows():
+            if not np.isfinite(r.peak_gpu_mem_mb):
+                continue
+            out.setdefault(str(r.get("dataset", "?")), []).append(
+                (float(r.peak_gpu_mem_mb) / 1024,
+                 float(r.get("elapsed_time", 0)) / 60))
+    return {k: (float(np.median([x[0] for x in v])),
+                float(np.median([x[1] for x in v]))) for k, v in out.items()}
+
+
+def ours_cost(fam, kind):
+    """(minutos, pico GB) medianos de um metodo nosso numa familia."""
+    mins, peaks = [], []
+    for ds in [d for d in T.all_streams() if T.family(d) == fam]:
+        paths = (T.run_paths(ds, k_drift=3) if kind == "ours"
+                 else T.baseline_paths(ds, k_drift=3))
+        for d in T.load_runs(paths):
+            if "wall_time_s" not in d.columns or "gpu_mem_mb" not in d.columns:
+                continue
+            mins.append(d.wall_time_s.sum() / 60)
+            peaks.append(d.gpu_mem_mb.max() / 1024)
+    if not mins:
+        return None
+    return float(np.median(mins)), float(np.median(peaks))
 
 
 def main():
-    d = collect()
-    L = [r"\begin{table}[htbp]", r"  \centering",
-         r"  \caption{Computational cost on the 200k-instance Airbnb streams, "
-         r"measured on the same hardware. Min/run is the wall-clock time of one "
-         r"pass over a stream and ms/inst the same figure per instance. Peak is "
-         r"the highest GPU memory reached at any point of the run, recorded per "
-         r"window with \texttt{max\_memory\_allocated} after resetting the peak "
-         r"counter, so it is a worst case rather than an average; Steady is the "
-         r"median over the windows in which no adaptation was triggered, which "
-         r"is what the run holds most of the time. The peak is reached only "
-         r"while a LoRA adapter is being fine-tuned. Memory was not instrumented "
-         r"in the benchmark, so it is reported for the two methods of this work "
-         r"only; its time comes from the elapsed time it records itself. Our "
-         r"timer covers the stream loop, while the benchmark's also includes "
-         r"model construction, so the speedup is slightly optimistic for this "
-         r"work.}",
-         r"  \label{tab:cost}", r"  \small",
-         r"  \begin{tabular}{@{}lrrrrr@{}}", r"    \toprule",
-         r"    Method & Runs & Min/run & ms/inst & Speedup & "
-         r"Peak / Steady (GB) \\", r"    \midrule"]
+    bench = bench_cost()
+    L = [r"\begin{table}[htbp]", r"\centering",
+         r"\caption[Computational cost of each method.]{Computational cost per "
+         r"run, by dataset. Min/run is wall-clock time; Peak is the highest GPU "
+         r"memory reached at any point of the run, recorded with "
+         r"\texttt{max\_memory\_allocated} after resetting the peak counter; "
+         r"RAM-hours is Peak $\times$ time, in GB$\cdot$h. Both metrics are "
+         r"measured the same way on both sides. Our logs would allow a "
+         r"time-weighted average instead of the peak, but DA-Dual-SBERT records "
+         r"only the peak of the run, and mixing the two would favour this work, "
+         r"so the peak is used throughout and both figures are upper bounds. "
+         r"The adaptive figures use \texttt{J/gl/JSD/W100} with "
+         r"$k_{\text{drift}}=3$; times are medians over subsets and seeds.}",
+         r"\label{tab:cost}", r"\small",
+         r"\begin{tabular}{lrrr}", r"\hline",
+         r"Method & min/run & Peak (GB) & RAM-hours (GB$\cdot$h) \\", r"\hline"]
 
-    for m in ("Ours (adaptive)", "Baseline (inference only)"):
-        s = d[d.method == m]
-        if not len(s):
+    for fam in T.FAM_ORDER:
+        b = bench.get(BENCH_DS[fam])
+        o = ours_cost(fam, "ours")
+        bl = ours_cost(fam, "base")
+        if o is None or b is None:
             continue
-        mins, inst = s.minutes.mean(), s.inst.mean()
-        L.append(f"    {m:26} & {len(s):3d} & "
-                 f"{mins:.1f} $\\pm$ {s.minutes.std():.1f} & "
-                 f"{mins * 60 * 1000 / inst:.2f} & "
-                 f"{BENCH_MIN / mins:.1f}$\\times$ & "
-                 f"{s.peak.mean():.1f} / {s.idle.mean():.1f} " + r"\\")
-    bench_inst = d.inst.mean()
-    L += [f"    {'DA-Dual-SBERT':26} & {BENCH_N:3d} & "
-          f"{BENCH_MIN:.1f} $\\pm$ {BENCH_SD:.1f} & "
-          f"{BENCH_MIN * 60 * 1000 / bench_inst:.2f} & "
-          r"1.0$\times$ (ref) & not instrumented \\",
-          r"    \bottomrule", r"  \end{tabular}", r"\end{table}"]
+        L.append(r"\multicolumn{4}{l}{\textit{" + FAM_TEX[fam] + r"}} \\")
+        L.append(f"Ours (adaptive) & {o[0]:.1f} & {o[1]:.1f} & "
+                 f"{o[1] * o[0] / 60:.2f} " + r"\\")
+        if bl:
+            L.append(f"Baseline (no adapt.) & {bl[0]:.1f} & {bl[1]:.1f} & "
+                     f"{bl[1] * bl[0] / 60:.2f} " + r"\\")
+        L.append(f"DA-Dual-SBERT & {b[1]:.1f} & {b[0]:.2f} & "
+                 f"{b[0] * b[1] / 60:.2f} " + r"\\")
+        L.append(r"\hline")
 
+    L += [r"\end{tabular}", r"\end{table}"]
     p = os.path.join(OUT, "table_cost.tex")
     open(p, "w").write("\n".join(L) + "\n")
     print(f"OK -> {p}\n")
-    for m in ("Ours (adaptive)", "Baseline (inference only)"):
-        s = d[d.method == m]
-        print(f"  {m:26} n={len(s):3d}  {s.minutes.mean():5.1f} min  "
-              f"pico {s.peak.mean():.2f} GB  regime {s.idle.mean():.2f} GB")
+    print(f"  {'familia':10} {'ours min':>9} {'ours pico':>10} {'ours GB.h':>10} "
+          f"{'bench GB.h':>11} {'razao':>7}")
+    for fam in T.FAM_ORDER:
+        b, o = bench.get(BENCH_DS[fam]), ours_cost(fam, "ours")
+        if o and b:
+            og, bg = o[1] * o[0] / 60, b[0] * b[1] / 60
+            print(f"  {fam:10} {o[0]:9.1f} {o[1]:10.2f} {og:10.2f} {bg:11.3f} "
+                  f"{og / bg:6.1f}x")
 
 
 if __name__ == "__main__":

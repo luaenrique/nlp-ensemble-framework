@@ -1,15 +1,31 @@
 \begin{table}[htbp]
-  \centering
-  \caption{Computational cost on the 200k-instance Airbnb streams, measured on the same hardware. Min/run is the wall-clock time of one pass over a stream and ms/inst the same figure per instance. Peak is the highest GPU memory reached at any point of the run, recorded per window with \texttt{max\_memory\_allocated} after resetting the peak counter, so it is a worst case rather than an average; Steady is the median over the windows in which no adaptation was triggered, which is what the run holds most of the time. The peak is reached only while a LoRA adapter is being fine-tuned. Memory was not instrumented in the benchmark, so it is reported for the two methods of this work only; its time comes from the elapsed time it records itself. Our timer covers the stream loop, while the benchmark's also includes model construction, so the speedup is slightly optimistic for this work.}
-  \label{tab:cost}
-  \small
-  \begin{tabular}{@{}lrrrrr@{}}
-    \toprule
-    Method & Runs & Min/run & ms/inst & Speedup & Peak / Steady (GB) \\
-    \midrule
-    Ours (adaptive)            &  75 & 14.7 $\pm$ 4.4 & 4.42 & 3.0$\times$ & 12.0 / 5.3 \\
-    Baseline (inference only)  &  75 & 6.2 $\pm$ 0.1 & 1.87 & 7.1$\times$ & 7.8 / 5.3 \\
-    DA-Dual-SBERT              &  15 & 43.8 $\pm$ 3.7 & 13.20 & 1.0$\times$ (ref) & not instrumented \\
-    \bottomrule
-  \end{tabular}
+\centering
+\caption[Computational cost of each method.]{Computational cost per run, by dataset. Min/run is wall-clock time; Peak is the highest GPU memory reached at any point of the run, recorded with \texttt{max\_memory\_allocated} after resetting the peak counter; RAM-hours is Peak $\times$ time, in GB$\cdot$h. Both metrics are measured the same way on both sides. Our logs would allow a time-weighted average instead of the peak, but DA-Dual-SBERT records only the peak of the run, and mixing the two would favour this work, so the peak is used throughout and both figures are upper bounds. The adaptive figures use \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$; times are medians over subsets and seeds.}
+\label{tab:cost}
+\small
+\begin{tabular}{lrrr}
+\hline
+Method & min/run & Peak (GB) & RAM-hours (GB$\cdot$h) \\
+\hline
+\multicolumn{4}{l}{\textit{Airbnb}} \\
+Ours (adaptive) & 14.9 & 12.0 & 2.99 \\
+Baseline (no adapt.) & 6.2 & 7.8 & 0.80 \\
+DA-Dual-SBERT & 41.7 & 0.74 & 0.52 \\
+\hline
+\multicolumn{4}{l}{\textit{Yelp-binary}} \\
+Ours (adaptive) & 20.8 & 12.0 & 4.16 \\
+Baseline (no adapt.) & 12.3 & 7.7 & 1.59 \\
+DA-Dual-SBERT & 52.2 & 0.66 & 0.57 \\
+\hline
+\multicolumn{4}{l}{\textit{Yelp-5c}} \\
+Ours (adaptive) & 21.0 & 12.0 & 4.22 \\
+Baseline (no adapt.) & 12.5 & 7.7 & 1.61 \\
+DA-Dual-SBERT & 81.9 & 0.75 & 1.02 \\
+\hline
+\multicolumn{4}{l}{\textit{TechNonTech}} \\
+Ours (adaptive) & 0.4 & 5.2 & 0.04 \\
+Baseline (no adapt.) & 0.2 & 4.6 & 0.02 \\
+DA-Dual-SBERT & 4.0 & 0.23 & 0.02 \\
+\hline
+\end{tabular}
 \end{table}
