@@ -1,0 +1,40 @@
+% methodology_efficiency.tex: substitui a subsecao "Computational Efficiency
+% Metrics". A versao anterior definia RAM hours, que nao e reportada em lugar
+% nenhum dos resultados porque RAM de CPU nunca foi instrumentada. O que o
+% codigo grava desde o inicio e o PICO de memoria de GPU.
+
+\subsection{Computational Efficiency Metrics}
+\label{sub:efficiency}
+
+In addition to the predictive performance metrics, two measures of computational
+cost were collected.
+
+\textit{Wall time} is the elapsed time from the start to the end of a pass over
+a stream, including every step needed to produce the predictions: encoding,
+drift detection, sample selection and adaptation. It is reported both per run,
+in minutes, and per instance, in milliseconds, so that runs over streams of
+different lengths remain comparable. This metric speaks to the practical
+feasibility of the method in production, where response time is a binding
+constraint.
+
+\textit{Peak memory} is the highest GPU memory the process reaches at any point
+of a run. It is recorded per window: the peak counter is reset at the start of
+the window and read at its end with \texttt{max\_memory\_allocated}, and the run
+reports the largest of these values. Alongside it we report the \textit{steady}
+figure, the median over the windows in which no adaptation was triggered, which
+is what the process holds for most of the stream. Reporting the peak rather than
+an average weighted by time answers the question a practitioner actually asks,
+namely whether the method fits on a given device, and the gap between the two
+figures shows how much of that requirement comes from the adaptation step alone
+rather than from inference.
+
+Memory was not instrumented in the benchmark, so the comparison of memory is
+restricted to the methods proposed here; its wall time is taken from the elapsed
+time that it records itself. A further caveat applies to the time comparison:
+our timer covers the stream loop, whereas the benchmark's also includes model
+construction, so the speedup reported in Table~\ref{tab:cost} is conservative
+for the benchmark and slightly optimistic for this work.
+
+Together these metrics allow a cost-benefit reading of the results that
+considers not only predictive quality but also the time and the hardware
+required to obtain it.

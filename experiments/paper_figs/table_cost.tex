@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Computational cost on the 200k-instance Airbnb streams, measured on the same hardware. Min/run is the wall-clock time of one pass over a stream and ms/inst the same figure per instance. Peak is the highest GPU memory reached at any point of the run, recorded per window with \texttt{max\_memory\_allocated} after resetting the peak counter, so it is a worst case rather than an average; Steady is the median over the windows in which no adaptation was triggered, which is what the run holds most of the time. The peak is reached only while a LoRA adapter is being fine-tuned. Memory was not instrumented in the benchmark, so it is reported for the two methods of this work only; its time comes from the elapsed time it records itself. Our timer covers the stream loop, while the benchmark's also includes model construction, so the speedup is slightly optimistic for this work.}
+  \label{tab:cost}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Method & Runs & Min/run & ms/inst & Speedup & Peak / Steady (GB) \\
+    \midrule
+    Ours (adaptive)            &  75 & 14.7 $\pm$ 4.4 & 4.42 & 3.0$\times$ & 12.0 / 5.3 \\
+    Baseline (inference only)  &  75 & 6.2 $\pm$ 0.1 & 1.87 & 7.1$\times$ & 7.8 / 5.3 \\
+    Benchmark (SBERT-FT)       &  15 & 43.8 $\pm$ 3.7 & 13.20 & 1.0$\times$ (ref) & not instrumented \\
+    \bottomrule
+  \end{tabular}
+\end{table}
