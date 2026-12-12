@@ -1,0 +1,7 @@
+
+EnvironmentLocationNotFound: Not a conda environment: /home/lua.enrique/.conda/envs/meu-ambiente
+
+Traceback (most recent call last):
+  File "/users/home/lua.enrique/nlp-ensemble-framework/experiments/20-exp-final.py", line 30, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

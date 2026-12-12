@@ -1,0 +1,56 @@
+[Sun Oct 11 12:18:15 PM -03 2026] array task 9 -> COMBO=yelp-1-2
+  seeds=0+1+2+3+4  full_grid=0
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 1 selections × 1 detectors × 1 metrics × 1 pct_labeled = 5 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-1-2.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s0
+  [1/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=57  wall=951.8s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=967.4s
+
+  --- seed=1 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s1
+  [2/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=143  wall=1112.9s  peak_mem=12320MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=1128.5s
+
+  --- seed=2 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s2
+  [3/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=117  wall=1107.0s  peak_mem=12320MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=1122.6s
+
+  --- seed=3 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s3
+  [4/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=162  wall=1147.6s  peak_mem=12320MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=1163.3s
+
+  --- seed=4 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s4
+  [5/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=140  wall=1165.7s  peak_mem=12320MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=1180.8s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp-1-2 concluido.  5 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp-1-2.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Sun Oct 11 01:51:34 PM -03 2026] yelp-1-2 done

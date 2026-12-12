@@ -1,0 +1,4 @@
+[Mon Nov 16 12:05:29 PM -03 2026] array task 8 -> COMBO=yelp-5-1
+  seeds=0+1+2+3+4  full_grid=1
+  windows=default  selection=default
+  metrics=default  encoder=default

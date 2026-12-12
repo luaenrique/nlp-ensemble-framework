@@ -1,0 +1,41 @@
+[Wed Oct 28 02:59:27 AM -03 2026] array task 14 -> COMBO=yelp5-1-ss
+  seeds=0+1+2+3+4  full_grid=0
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 1 selections × 1 detectors × 1 metrics × 1 pct_labeled = 5 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-1-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=14.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=14.4s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=14.0s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=14.3s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=14.1s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp5-1-ss concluido.  5 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp5-1-ss.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Wed Oct 28 03:01:08 AM -03 2026] yelp5-1-ss done

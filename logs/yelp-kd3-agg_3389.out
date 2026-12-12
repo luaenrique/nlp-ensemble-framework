@@ -1,0 +1,3 @@
+[Wed Oct 28 04:14:47 AM -03 2026] consolidando exp-28 (yelp kd3)
+  encoders=jina-v2 | windows=100 200 | selections=convex_hull convex_hull_per_class | metrics=mmd jsd | seeds=0 1 2 3 4
+[Wed Oct 28 04:14:47 AM -03 2026] pronto -> experiment28_yelp_kd3/comparison_thesis/summary_thesis.csv

@@ -12,7 +12,7 @@
 # então se o job estourar as 12h, basta re-submeter que ele continua de onde parou.
 
 source /opt/conda/etc/profile.d/conda.sh
-conda activate meu-ambiente
+conda activate /home/lua.enrique/.conda/envs/meu-ambiente
 cd ~/nlp-ensemble-framework/
 python experiments/20-exp-final.py
 

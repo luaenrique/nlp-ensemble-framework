@@ -1,0 +1,142 @@
+COMBO=yelp5-1-2
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 2 encoders × 5 seeds × 2 windows × 2 selections × 1 detectors × 2 metrics × 1 pct_labeled = 80 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-1-2.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=19.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=12.4s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=12.6s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=12.5s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=12.5s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [42/80] jina-v2_convex_hull_rolling_jsd_w100_pct100_s0
+  [DONE] n_adapt=214  wall=1270.2s  peak_mem=12319MB
+  [43/80] jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s0
+  [DONE] n_adapt=9  wall=851.5s  peak_mem=12319MB
+  [44/80] jina-v2_convex_hull_per_class_rolling_jsd_w100_pct100_s0
+  [DONE] n_adapt=195  wall=1242.5s  peak_mem=12319MB
+  [45/80] jina-v2_convex_hull_rolling_mmd_w200_pct100_s0
+  [DONE] n_adapt=1  wall=802.3s  peak_mem=12319MB
+  [46/80] jina-v2_convex_hull_rolling_jsd_w200_pct100_s0
+  [DONE] n_adapt=2  wall=807.3s  peak_mem=12319MB
+  [47/80] jina-v2_convex_hull_per_class_rolling_mmd_w200_pct100_s0
+  [DONE] n_adapt=1  wall=801.6s  peak_mem=12319MB
+  [48/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s0
+  [DONE] n_adapt=2  wall=808.3s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=7357.7s
+
+  --- seed=1 ---
+  [49/80] jina-v2_convex_hull_rolling_mmd_w100_pct100_s1
+  [DONE] n_adapt=173  wall=1126.1s  peak_mem=12319MB
+  [50/80] jina-v2_convex_hull_rolling_jsd_w100_pct100_s1
+  [DONE] n_adapt=184  wall=1217.7s  peak_mem=12319MB
+  [51/80] jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s1
+  [DONE] n_adapt=141  wall=1057.6s  peak_mem=12319MB
+  [52/80] jina-v2_convex_hull_per_class_rolling_jsd_w100_pct100_s1
+  [DONE] n_adapt=243  wall=1336.6s  peak_mem=12319MB
+  [53/80] jina-v2_convex_hull_rolling_mmd_w200_pct100_s1
+  [DONE] n_adapt=1  wall=804.2s  peak_mem=12319MB
+  [54/80] jina-v2_convex_hull_rolling_jsd_w200_pct100_s1
+  [DONE] n_adapt=3  wall=817.1s  peak_mem=12319MB
+  [55/80] jina-v2_convex_hull_per_class_rolling_mmd_w200_pct100_s1
+  [DONE] n_adapt=1  wall=806.7s  peak_mem=12319MB
+  [56/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s1
+  [DONE] n_adapt=3  wall=819.3s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=9511.9s
+
+  --- seed=2 ---
+  [57/80] jina-v2_convex_hull_rolling_mmd_w100_pct100_s2
+  [DONE] n_adapt=34  wall=908.2s  peak_mem=12319MB
+  [58/80] jina-v2_convex_hull_rolling_jsd_w100_pct100_s2
+  [DONE] n_adapt=92  wall=1057.0s  peak_mem=12319MB
+  [59/80] jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s2
+  [DONE] n_adapt=25  wall=879.1s  peak_mem=12319MB
+  [60/80] jina-v2_convex_hull_per_class_rolling_jsd_w100_pct100_s2
+  [DONE] n_adapt=145  wall=1154.6s  peak_mem=12319MB
+  [61/80] jina-v2_convex_hull_rolling_mmd_w200_pct100_s2
+  [DONE] n_adapt=1  wall=807.0s  peak_mem=12319MB
+  [62/80] jina-v2_convex_hull_rolling_jsd_w200_pct100_s2
+  [DONE] n_adapt=13  wall=867.5s  peak_mem=12319MB
+  [63/80] jina-v2_convex_hull_per_class_rolling_mmd_w200_pct100_s2
+  [DONE] n_adapt=1  wall=806.2s  peak_mem=12319MB
+  [64/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s2
+  [DONE] n_adapt=9  wall=846.9s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=8857.8s
+
+  --- seed=3 ---
+  [65/80] jina-v2_convex_hull_rolling_mmd_w100_pct100_s3
+  [DONE] n_adapt=47  wall=958.6s  peak_mem=12319MB
+  [66/80] jina-v2_convex_hull_rolling_jsd_w100_pct100_s3
+  [DONE] n_adapt=25  wall=900.8s  peak_mem=12319MB
+  [67/80] jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s3
+  [DONE] n_adapt=57  wall=978.6s  peak_mem=12319MB
+  [68/80] jina-v2_convex_hull_per_class_rolling_jsd_w100_pct100_s3
+  [DONE] n_adapt=62  wall=980.9s  peak_mem=12319MB
+  [69/80] jina-v2_convex_hull_rolling_mmd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=812.6s  peak_mem=12319MB
+  [70/80] jina-v2_convex_hull_rolling_jsd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=812.4s  peak_mem=12319MB
+  [71/80] jina-v2_convex_hull_per_class_rolling_mmd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=811.5s  peak_mem=12319MB
+  [72/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=812.3s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=8600.2s
+
+  --- seed=4 ---
+  [73/80] jina-v2_convex_hull_rolling_mmd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=830.4s  peak_mem=12319MB
+  [74/80] jina-v2_convex_hull_rolling_jsd_w100_pct100_s4
+  [DONE] n_adapt=15  wall=871.4s  peak_mem=12319MB
+  [75/80] jina-v2_convex_hull_per_class_rolling_mmd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=831.4s  peak_mem=12319MB
+  [76/80] jina-v2_convex_hull_per_class_rolling_jsd_w100_pct100_s4
+  [DONE] n_adapt=11  wall=864.3s  peak_mem=12319MB
+  [77/80] jina-v2_convex_hull_rolling_mmd_w200_pct100_s4
+  [DONE] n_adapt=1  wall=806.0s  peak_mem=12319MB
+  [78/80] jina-v2_convex_hull_rolling_jsd_w200_pct100_s4
+  [DONE] n_adapt=1  wall=807.0s  peak_mem=12319MB
+  [79/80] jina-v2_convex_hull_per_class_rolling_mmd_w200_pct100_s4
+  [DONE] n_adapt=1  wall=805.8s  peak_mem=12319MB
+  [80/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s4
+  [DONE] n_adapt=1  wall=802.5s  peak_mem=12319MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=8150.1s
+
+======================================================================
+Experiment 26 (yelp full, frozen kd5, subsets [1, 2]) complete.  80 runs.
+  Summary → experiment26_yelp_kd5/summary_yelp5-1-2.csv
+  Plots   → experiment26_yelp_kd5/{dataset}/plots/
+combo yelp5-1-2 done

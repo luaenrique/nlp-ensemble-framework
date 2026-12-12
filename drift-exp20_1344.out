@@ -1,0 +1,661 @@
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  31 datasets × 2 encoders × 5 seeds × 2 windows × 2 selections × 1 detectors × 2 metrics × 1 pct_labeled = 2480 retrain runs
+
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-1-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=10.4s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=7.5s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=7.4s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=7.5s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=7.5s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.9s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.7s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.8s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.7s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-2-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=7.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=7.7s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=7.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=7.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=7.7s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=13.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.6s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.6s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.5s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-3-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.6s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.5s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.6s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.5s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.9s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.7s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.7s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-4-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.0s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.1s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.0s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.1s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=13.1s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.6s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.8s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-5-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.8s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.7s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.7s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.8s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=13.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=13.0s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=13.2s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=13.0s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=13.1s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-1-1.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=7.6s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=7.5s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=7.5s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=7.5s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=7.6s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.6s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.7s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-2-1.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=7.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=7.7s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=7.7s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=7.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=7.7s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.5s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.7s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.6s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-3-1.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.5s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.6s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.5s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.5s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.5s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.6s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.5s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.6s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-4-1.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.1s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.1s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.1s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.1s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.0s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=12.7s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=12.8s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=12.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.7s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=12.7s
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-5-1.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=8.8s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=8.7s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=8.9s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=8.8s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=8.7s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=13.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=13.1s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=13.4s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=12.9s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=13.1s
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-1-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=11.9s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=11.8s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=11.8s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=11.9s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=11.8s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=14.3s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=14.3s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=14.5s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=14.3s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=14.3s
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-2-1-ss.csv
+######################################################################
+  [SKIP] file not found: datasets/yelp-comdrift-2-1-ss.csv
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-3-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=11.0s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=11.1s
+
+  --- seed=2 ---
+  [899/2480] modernbert_convex_hull_per_class_rolling_mmd_w100_pct100_s2
+  [DONE] n_adapt=1  wall=791.4s  peak_mem=8046MB
+  [900/2480] modernbert_convex_hull_per_class_rolling_jsd_w100_pct100_s2
+  [DONE] n_adapt=3  wall=793.3s  peak_mem=7869MB
+  [901/2480] modernbert_convex_hull_rolling_mmd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=764.6s  peak_mem=8046MB
+  [902/2480] modernbert_convex_hull_rolling_jsd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=764.6s  peak_mem=7869MB
+  [903/2480] modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=763.3s  peak_mem=8046MB
+  [904/2480] modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=763.7s  peak_mem=7869MB
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=5375.2s
+
+  --- seed=3 ---
+  [905/2480] modernbert_convex_hull_rolling_mmd_w100_pct100_s3
+  [DONE] n_adapt=1  wall=792.1s  peak_mem=8046MB
+  [906/2480] modernbert_convex_hull_rolling_jsd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=795.1s  peak_mem=8051MB
+  [907/2480] modernbert_convex_hull_per_class_rolling_mmd_w100_pct100_s3
+  [DONE] n_adapt=1  wall=791.7s  peak_mem=8046MB
+  [908/2480] modernbert_convex_hull_per_class_rolling_jsd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=794.2s  peak_mem=8051MB
+  [909/2480] modernbert_convex_hull_rolling_mmd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=765.9s  peak_mem=8046MB
+  [910/2480] modernbert_convex_hull_rolling_jsd_w200_pct100_s3
+  [DONE] n_adapt=4  wall=765.3s  peak_mem=7741MB
+  [911/2480] modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s3
+  [DONE] n_adapt=2  wall=763.9s  peak_mem=8046MB
+  [912/2480] modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s3
+  [DONE] n_adapt=4  wall=767.6s  peak_mem=8046MB
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=7695.8s
+
+  --- seed=4 ---
+  [913/2480] modernbert_convex_hull_rolling_mmd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=792.4s  peak_mem=8046MB
+  [914/2480] modernbert_convex_hull_rolling_jsd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=792.0s  peak_mem=8046MB
+  [915/2480] modernbert_convex_hull_per_class_rolling_mmd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=792.6s  peak_mem=8046MB
+  [916/2480] modernbert_convex_hull_per_class_rolling_jsd_w100_pct100_s4
+  [DONE] n_adapt=1  wall=791.9s  peak_mem=8046MB
+  [917/2480] modernbert_convex_hull_rolling_mmd_w200_pct100_s4
+  [DONE] n_adapt=2  wall=764.3s  peak_mem=7741MB
+  [918/2480] modernbert_convex_hull_rolling_jsd_w200_pct100_s4
+  [DONE] n_adapt=2  wall=765.3s  peak_mem=8046MB
+  [919/2480] modernbert_convex_hull_per_class_rolling_mmd_w200_pct100_s4
+  [DONE] n_adapt=2  wall=763.9s  peak_mem=7741MB
+  [920/2480] modernbert_convex_hull_per_class_rolling_jsd_w200_pct100_s4
+  [DONE] n_adapt=2  wall=764.5s  peak_mem=7741MB
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=7685.8s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [921/2480] jina-v2_convex_hull_rolling_mmd_w100_pct100_s0

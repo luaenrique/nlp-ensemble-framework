@@ -1,0 +1,65 @@
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 2 encoders × 5 seeds × 2 windows × 2 selections × 1 detectors × 2 metrics × 1 pct_labeled = 80 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-4-2.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=19.4s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=11.4s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=11.5s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=11.4s
+
+  --- seed=4 ---
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=11.4s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=14.5s
+
+  --- seed=1 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=14.5s
+
+  --- seed=2 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=14.0s
+
+  --- seed=3 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=14.2s
+
+  --- seed=4 ---
+  [80/80] jina-v2_convex_hull_per_class_rolling_jsd_w200_pct100_s4
+  [DONE] n_adapt=2  wall=809.7s  peak_mem=12322MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=824.0s
+
+======================================================================
+Experiment 26 (yelp full, frozen kd5, subsets [1, 2]) complete.  80 runs.
+  Summary → experiment26_yelp_kd5/summary_yelp5-4-2.csv
+  Plots   → experiment26_yelp_kd5/{dataset}/plots/
+y5 4-2 done

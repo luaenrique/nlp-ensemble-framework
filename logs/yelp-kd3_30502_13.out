@@ -1,0 +1,73 @@
+[Sun Nov  8 09:30:24 AM -03 2026] array task 13 -> COMBO=yelp-5-2
+  seeds=0+1+2+3+4  full_grid=0
+  windows=100  selection=convex_hull+convex_hull_per_class
+  metrics=mmd+jsd  encoder=default
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 2 selections × 1 detectors × 2 metrics × 1 pct_labeled = 20 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-5-2.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [1/20] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=102  wall=1015.3s  peak_mem=12316MB
+  [3/20] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=80  wall=972.0s  peak_mem=12316MB
+  [4/20] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=279  wall=1409.6s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=3413.0s
+
+  --- seed=1 ---
+  [5/20] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=120  wall=1022.5s  peak_mem=12316MB
+  [7/20] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=63  wall=943.6s  peak_mem=12316MB
+  [8/20] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=549  wall=1799.3s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=3781.4s
+
+  --- seed=2 ---
+  [9/20] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=232  wall=1133.9s  peak_mem=12316MB
+  [11/20] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=205  wall=1084.9s  peak_mem=12316MB
+  [12/20] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=667  wall=1754.0s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=3989.6s
+
+  --- seed=3 ---
+  [13/20] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=296  wall=1224.9s  peak_mem=12316MB
+  [15/20] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=249  wall=1180.5s  peak_mem=12316MB
+  [16/20] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=734  wall=1866.1s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=4287.7s
+
+  --- seed=4 ---
+  [17/20] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=312  wall=1180.4s  peak_mem=12316MB
+  [19/20] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=345  wall=1231.6s  peak_mem=12316MB
+  [20/20] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=623  wall=1691.9s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=4120.9s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp-5-2 concluido.  20 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp-5-2.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Sun Nov  8 02:57:32 PM -03 2026] yelp-5-2 done

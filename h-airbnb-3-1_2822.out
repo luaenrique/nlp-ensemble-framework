@@ -1,0 +1,48 @@
+COMBO=airbnb-3-1  ARMS=signal+hyb05+hyb10  SEEDS=0+1+2
+Device: cuda
+
+Experiment 27 — Deteccao hibrida (sinal OR taxa de erro)
+  COMBO=airbnb-3-1  ->  experiment27_hybrid/airbnb-3-1/
+  bracos=['signal', 'hyb05', 'hyb10']  orcamentos=[0.0, 0.05, 0.1]  seeds=[0, 1, 2]
+  encoder=['Jina-v2']  sel=['convex_hull']  metric=['jsd']  W=[100]  k_drift=3.0
+  ramo de erro: historico=20j  warmup=20j  k=3.0  piso=0.15
+  = 9 retrain runs
+
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-3-1.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=13.8s
+
+  --- seed=1 ---
+  [4/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=29 (sinal=29 erro=0 ambos=0)  rotulos=5,650 (2.84% do stream)  wall=475.2s  peak_mem=12316MB
+  [5/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s1
+  [DONE] n_adapt=29 (sinal=28 erro=1 ambos=0)  rotulos=15,595 (7.84% do stream)  wall=477.9s  peak_mem=12316MB
+  [6/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s1
+  [DONE] n_adapt=29 (sinal=28 erro=1 ambos=0)  rotulos=25,540 (12.84% do stream)  wall=478.9s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=1822.4s
+
+  --- seed=2 ---
+  [7/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=216 (sinal=216 erro=0 ambos=0)  rotulos=35,300 (17.75% do stream)  wall=667.8s  peak_mem=12316MB
+  [8/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s2
+  [DONE] n_adapt=176 (sinal=175 erro=1 ambos=0)  rotulos=43,345 (21.79% do stream)  wall=652.6s  peak_mem=12316MB
+  [9/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s2
+  [DONE] n_adapt=137 (sinal=136 erro=1 ambos=0)  rotulos=48,040 (24.15% do stream)  wall=618.6s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=2329.4s
+
+======================================================================
+Experiment 27 (hibrido) — COMBO=airbnb-3-1 concluido.  9 runs.
+  Summary → experiment27_hybrid/summary_airbnb-3-1.csv
+  Plots   → experiment27_hybrid/{dataset}/plots/
+hybrid airbnb-3-1 done

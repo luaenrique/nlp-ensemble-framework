@@ -1,0 +1,56 @@
+[Sun Oct 11 08:27:32 AM -03 2026] array task 2 -> COMBO=yelp-4-ss
+  seeds=0+1+2+3+4  full_grid=0
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 1 selections × 1 detectors × 1 metrics × 1 pct_labeled = 5 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-4-1-ss.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s0
+  [1/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=308  wall=1457.2s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=1475.7s
+
+  --- seed=1 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s1
+  [2/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=258  wall=1305.6s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=1320.1s
+
+  --- seed=2 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s2
+  [3/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=303  wall=1382.7s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=1397.8s
+
+  --- seed=3 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s3
+  [4/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=273  wall=1280.1s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=1294.4s
+
+  --- seed=4 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s4
+  [5/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=73  wall=977.9s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=992.5s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp-4-ss concluido.  5 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp-4-ss.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Sun Oct 11 10:16:43 AM -03 2026] yelp-4-ss done

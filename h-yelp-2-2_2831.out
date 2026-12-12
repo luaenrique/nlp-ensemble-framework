@@ -1,0 +1,54 @@
+COMBO=yelp-2-2  ARMS=signal+hyb05+hyb10  SEEDS=0+1+2
+Device: cuda
+
+Experiment 27 — Deteccao hibrida (sinal OR taxa de erro)
+  COMBO=yelp-2-2  ->  experiment27_hybrid/yelp-2-2/
+  bracos=['signal', 'hyb05', 'hyb10']  orcamentos=[0.0, 0.05, 0.1]  seeds=[0, 1, 2]
+  encoder=['Jina-v2']  sel=['convex_hull']  metric=['jsd']  W=[100]  k_drift=3.0
+  ramo de erro: historico=20j  warmup=20j  k=3.0  piso=0.15
+  = 9 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-2-2.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [1/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=187 (sinal=187 erro=0 ambos=0)  rotulos=46,150 (23.13% do stream)  wall=1284.7s  peak_mem=12321MB
+  [2/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s0
+  [DONE] n_adapt=169 (sinal=165 erro=4 ambos=0)  rotulos=47,625 (23.87% do stream)  wall=1210.0s  peak_mem=12321MB
+  [3/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s0
+  [DONE] n_adapt=147 (sinal=145 erro=2 ambos=0)  rotulos=54,300 (27.22% do stream)  wall=1169.8s  peak_mem=12321MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=4458.4s
+
+  --- seed=1 ---
+  [4/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=265 (sinal=265 erro=0 ambos=0)  rotulos=58,650 (29.40% do stream)  wall=1391.6s  peak_mem=12321MB
+  [5/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s1
+  [DONE] n_adapt=323 (sinal=321 erro=2 ambos=0)  rotulos=69,025 (34.60% do stream)  wall=1391.0s  peak_mem=12321MB
+  [6/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s1
+  [DONE] n_adapt=222 (sinal=222 erro=0 ambos=0)  rotulos=72,750 (36.47% do stream)  wall=1342.8s  peak_mem=12321MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=4911.0s
+
+  --- seed=2 ---
+  [7/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=183 (sinal=183 erro=0 ambos=0)  rotulos=39,450 (19.77% do stream)  wall=1182.1s  peak_mem=12321MB
+  [8/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s2
+  [DONE] n_adapt=92 (sinal=88 erro=4 ambos=0)  rotulos=32,975 (16.53% do stream)  wall=1029.4s  peak_mem=12321MB
+  [9/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s2
+  [DONE] n_adapt=147 (sinal=146 erro=1 ambos=0)  rotulos=56,800 (28.47% do stream)  wall=1151.7s  peak_mem=12321MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=4134.3s
+
+======================================================================
+Experiment 27 (hibrido) — COMBO=yelp-2-2 concluido.  9 runs.
+  Summary → experiment27_hybrid/summary_yelp-2-2.csv
+  Plots   → experiment27_hybrid/{dataset}/plots/
+hybrid yelp-2-2 done

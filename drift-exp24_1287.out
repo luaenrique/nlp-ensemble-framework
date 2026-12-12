@@ -1,0 +1,383 @@
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 2 encoders × 5 seeds × 2 windows × 2 selections × 2 k_drift × 2 metrics × 1 pct_labeled = 160 retrain runs
+
+
+######################################################################
+  Dataset: datasets/tech_non_tech_dataset.csv
+######################################################################
+
+============================================================
+  Encoder: ModernBERT
+============================================================
+
+  --- seed=0 ---
+  [1/160] modernbert_convex_hull_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=12  wall=33.3s  peak_mem=2580MB
+  [2/160] modernbert_convex_hull_rolling_kd5_mmd_w100_pct100_s0
+  [DONE] n_adapt=9  wall=37.6s  peak_mem=2407MB
+  [3/160] modernbert_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=12  wall=41.5s  peak_mem=2580MB
+  [4/160] modernbert_convex_hull_rolling_kd5_jsd_w100_pct100_s0
+  [DONE] n_adapt=10  wall=44.8s  peak_mem=2340MB
+  [5/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=12  wall=33.6s  peak_mem=2580MB
+  [6/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s0
+  [DONE] n_adapt=9  wall=37.5s  peak_mem=2611MB
+  [7/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=12  wall=42.1s  peak_mem=2580MB
+  [8/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s0
+  [DONE] n_adapt=10  wall=45.2s  peak_mem=2340MB
+  [9/160] modernbert_convex_hull_rolling_kd3_mmd_w200_pct100_s0
+  [DONE] n_adapt=10  wall=34.2s  peak_mem=2585MB
+  [10/160] modernbert_convex_hull_rolling_kd5_mmd_w200_pct100_s0
+  [DONE] n_adapt=6  wall=30.7s  peak_mem=2575MB
+  [11/160] modernbert_convex_hull_rolling_kd3_jsd_w200_pct100_s0
+  [DONE] n_adapt=10  wall=44.6s  peak_mem=2585MB
+  [12/160] modernbert_convex_hull_rolling_kd5_jsd_w200_pct100_s0
+  [DONE] n_adapt=6  wall=39.8s  peak_mem=2580MB
+  [13/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s0
+  [DONE] n_adapt=10  wall=35.8s  peak_mem=2585MB
+  [14/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s0
+  [DONE] n_adapt=6  wall=30.8s  peak_mem=2575MB
+  [15/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s0
+  [DONE] n_adapt=10  wall=44.9s  peak_mem=2585MB
+  [16/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s0
+  [DONE] n_adapt=5  wall=40.7s  peak_mem=2580MB
+
+  [ENC/SEED DONE] ModernBERT seed=0  total=661.6s
+
+  --- seed=1 ---
+  [17/160] modernbert_convex_hull_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=15  wall=39.6s  peak_mem=2612MB
+  [18/160] modernbert_convex_hull_rolling_kd5_mmd_w100_pct100_s1
+  [DONE] n_adapt=10  wall=40.8s  peak_mem=2416MB
+  [19/160] modernbert_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=13  wall=47.5s  peak_mem=2651MB
+  [20/160] modernbert_convex_hull_rolling_kd5_jsd_w100_pct100_s1
+  [DONE] n_adapt=7  wall=42.4s  peak_mem=2611MB
+  [21/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=15  wall=39.6s  peak_mem=2611MB
+  [22/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s1
+  [DONE] n_adapt=10  wall=41.0s  peak_mem=2393MB
+  [23/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=20  wall=47.8s  peak_mem=2652MB
+  [24/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s1
+  [DONE] n_adapt=7  wall=42.3s  peak_mem=2611MB
+  [25/160] modernbert_convex_hull_rolling_kd3_mmd_w200_pct100_s1
+  [DONE] n_adapt=13  wall=43.8s  peak_mem=2611MB
+  [26/160] modernbert_convex_hull_rolling_kd5_mmd_w200_pct100_s1
+  [DONE] n_adapt=8  wall=42.1s  peak_mem=2587MB
+  [27/160] modernbert_convex_hull_rolling_kd3_jsd_w200_pct100_s1
+  [DONE] n_adapt=13  wall=53.3s  peak_mem=2652MB
+  [28/160] modernbert_convex_hull_rolling_kd5_jsd_w200_pct100_s1
+  [DONE] n_adapt=8  wall=47.7s  peak_mem=2587MB
+  [29/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s1
+  [DONE] n_adapt=14  wall=41.7s  peak_mem=2611MB
+  [30/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s1
+  [DONE] n_adapt=8  wall=41.9s  peak_mem=2587MB
+  [31/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s1
+  [DONE] n_adapt=13  wall=53.6s  peak_mem=2652MB
+  [32/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s1
+  [DONE] n_adapt=8  wall=48.2s  peak_mem=2587MB
+
+  [ENC/SEED DONE] ModernBERT seed=1  total=755.9s
+
+  --- seed=2 ---
+  [33/160] modernbert_convex_hull_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=10  wall=35.1s  peak_mem=2580MB
+  [34/160] modernbert_convex_hull_rolling_kd5_mmd_w100_pct100_s2
+  [DONE] n_adapt=10  wall=36.2s  peak_mem=2393MB
+  [35/160] modernbert_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=17  wall=41.5s  peak_mem=2650MB
+  [36/160] modernbert_convex_hull_rolling_kd5_jsd_w100_pct100_s2
+  [DONE] n_adapt=14  wall=45.8s  peak_mem=2650MB
+  [37/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=10  wall=36.0s  peak_mem=2581MB
+  [38/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s2
+  [DONE] n_adapt=10  wall=35.0s  peak_mem=2612MB
+  [39/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=15  wall=45.3s  peak_mem=2650MB
+  [40/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s2
+  [DONE] n_adapt=14  wall=44.7s  peak_mem=2650MB
+  [41/160] modernbert_convex_hull_rolling_kd3_mmd_w200_pct100_s2
+  [DONE] n_adapt=12  wall=46.1s  peak_mem=2612MB
+  [42/160] modernbert_convex_hull_rolling_kd5_mmd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=39.6s  peak_mem=2581MB
+  [43/160] modernbert_convex_hull_rolling_kd3_jsd_w200_pct100_s2
+  [DONE] n_adapt=9  wall=48.9s  peak_mem=2650MB
+  [44/160] modernbert_convex_hull_rolling_kd5_jsd_w200_pct100_s2
+  [DONE] n_adapt=8  wall=49.0s  peak_mem=2650MB
+  [45/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s2
+  [DONE] n_adapt=10  wall=42.1s  peak_mem=2581MB
+  [46/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=39.8s  peak_mem=2581MB
+  [47/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s2
+  [DONE] n_adapt=12  wall=45.7s  peak_mem=2650MB
+  [48/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s2
+  [DONE] n_adapt=8  wall=52.9s  peak_mem=2650MB
+
+  [ENC/SEED DONE] ModernBERT seed=2  total=726.4s
+
+  --- seed=3 ---
+  [49/160] modernbert_convex_hull_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=14  wall=44.6s  peak_mem=2588MB
+  [50/160] modernbert_convex_hull_rolling_kd5_mmd_w100_pct100_s3
+  [DONE] n_adapt=5  wall=36.0s  peak_mem=2677MB
+  [51/160] modernbert_convex_hull_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=46  wall=52.7s  peak_mem=2608MB
+  [52/160] modernbert_convex_hull_rolling_kd5_jsd_w100_pct100_s3
+  [DONE] n_adapt=32  wall=59.4s  peak_mem=2612MB
+  [53/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=18  wall=48.5s  peak_mem=2676MB
+  [54/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s3
+  [DONE] n_adapt=5  wall=36.1s  peak_mem=2589MB
+  [55/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=26  wall=50.9s  peak_mem=2676MB
+  [56/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s3
+  [DONE] n_adapt=21  wall=49.6s  peak_mem=2589MB
+  [57/160] modernbert_convex_hull_rolling_kd3_mmd_w200_pct100_s3
+  [DONE] n_adapt=26  wall=58.6s  peak_mem=2612MB
+  [58/160] modernbert_convex_hull_rolling_kd5_mmd_w200_pct100_s3
+  [DONE] n_adapt=13  wall=46.5s  peak_mem=2612MB
+  [59/160] modernbert_convex_hull_rolling_kd3_jsd_w200_pct100_s3
+  [DONE] n_adapt=20  wall=62.7s  peak_mem=2589MB
+  [60/160] modernbert_convex_hull_rolling_kd5_jsd_w200_pct100_s3
+  [DONE] n_adapt=14  wall=60.8s  peak_mem=2612MB
+  [61/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s3
+  [DONE] n_adapt=29  wall=65.3s  peak_mem=2650MB
+  [62/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s3
+  [DONE] n_adapt=12  wall=46.4s  peak_mem=2589MB
+  [63/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s3
+  [DONE] n_adapt=26  wall=59.0s  peak_mem=2589MB
+  [64/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s3
+  [DONE] n_adapt=16  wall=53.3s  peak_mem=2676MB
+
+  [ENC/SEED DONE] ModernBERT seed=3  total=872.7s
+
+  --- seed=4 ---
+  [65/160] modernbert_convex_hull_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=10  wall=36.5s  peak_mem=2580MB
+  [66/160] modernbert_convex_hull_rolling_kd5_mmd_w100_pct100_s4
+  [DONE] n_adapt=8  wall=31.5s  peak_mem=2580MB
+  [67/160] modernbert_convex_hull_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=18  wall=50.5s  peak_mem=2641MB
+  [68/160] modernbert_convex_hull_rolling_kd5_jsd_w100_pct100_s4
+  [DONE] n_adapt=10  wall=43.9s  peak_mem=2641MB
+  [69/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=10  wall=35.3s  peak_mem=2581MB
+  [70/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s4
+  [DONE] n_adapt=8  wall=30.8s  peak_mem=2581MB
+  [71/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=17  wall=47.8s  peak_mem=2641MB
+  [72/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s4
+  [DONE] n_adapt=9  wall=40.7s  peak_mem=2641MB
+  [73/160] modernbert_convex_hull_rolling_kd3_mmd_w200_pct100_s4
+  [DONE] n_adapt=13  wall=46.5s  peak_mem=2612MB
+  [74/160] modernbert_convex_hull_rolling_kd5_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=39.5s  peak_mem=2581MB
+  [75/160] modernbert_convex_hull_rolling_kd3_jsd_w200_pct100_s4
+  [DONE] n_adapt=14  wall=47.6s  peak_mem=2641MB
+  [76/160] modernbert_convex_hull_rolling_kd5_jsd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=42.2s  peak_mem=2641MB
+  [77/160] modernbert_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s4
+  [DONE] n_adapt=9  wall=41.3s  peak_mem=2581MB
+  [78/160] modernbert_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=39.5s  peak_mem=2581MB
+  [79/160] modernbert_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s4
+  [DONE] n_adapt=12  wall=46.6s  peak_mem=2641MB
+  [80/160] modernbert_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s4
+  [DONE] n_adapt=6  wall=38.1s  peak_mem=2641MB
+
+  [ENC/SEED DONE] ModernBERT seed=4  total=700.5s
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [81/160] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=5  wall=22.9s  peak_mem=5207MB
+  [82/160] jina-v2_convex_hull_rolling_kd5_mmd_w100_pct100_s0
+  [DONE] n_adapt=0  wall=20.3s  peak_mem=4740MB
+  [83/160] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=6  wall=27.2s  peak_mem=5294MB
+  [84/160] jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s0
+  [DONE] n_adapt=3  wall=24.8s  peak_mem=5294MB
+  [85/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s0
+  [DONE] n_adapt=4  wall=23.4s  peak_mem=5474MB
+  [86/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s0
+  [DONE] n_adapt=0  wall=20.2s  peak_mem=4740MB
+  [87/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=6  wall=27.5s  peak_mem=5294MB
+  [88/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s0
+  [DONE] n_adapt=3  wall=25.1s  peak_mem=5294MB
+  [89/160] jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s0
+  [DONE] n_adapt=5  wall=21.1s  peak_mem=5530MB
+  [90/160] jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s0
+  [DONE] n_adapt=0  wall=16.6s  peak_mem=4969MB
+  [91/160] jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s0
+  [DONE] n_adapt=7  wall=26.4s  peak_mem=5530MB
+  [92/160] jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s0
+  [DONE] n_adapt=5  wall=25.8s  peak_mem=5530MB
+  [93/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s0
+  [DONE] n_adapt=5  wall=21.8s  peak_mem=5530MB
+  [94/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s0
+  [DONE] n_adapt=0  wall=16.7s  peak_mem=4969MB
+  [95/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s0
+  [DONE] n_adapt=7  wall=26.3s  peak_mem=5530MB
+  [96/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s0
+  [DONE] n_adapt=5  wall=29.1s  peak_mem=5530MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=413.3s
+
+  --- seed=1 ---
+  [97/160] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=2  wall=21.9s  peak_mem=5174MB
+  [98/160] jina-v2_convex_hull_rolling_kd5_mmd_w100_pct100_s1
+  [DONE] n_adapt=2  wall=22.7s  peak_mem=5229MB
+  [99/160] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=4  wall=25.5s  peak_mem=5174MB
+  [100/160] jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s1
+  [DONE] n_adapt=4  wall=25.4s  peak_mem=5215MB
+  [101/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s1
+  [DONE] n_adapt=2  wall=21.7s  peak_mem=5174MB
+  [102/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s1
+  [DONE] n_adapt=2  wall=22.6s  peak_mem=5229MB
+  [103/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=4  wall=25.6s  peak_mem=5174MB
+  [104/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s1
+  [DONE] n_adapt=4  wall=25.2s  peak_mem=5229MB
+  [105/160] jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s1
+  [DONE] n_adapt=5  wall=23.1s  peak_mem=5530MB
+  [106/160] jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s1
+  [DONE] n_adapt=2  wall=21.1s  peak_mem=5174MB
+  [107/160] jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s1
+  [DONE] n_adapt=7  wall=27.6s  peak_mem=5530MB
+  [108/160] jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s1
+  [DONE] n_adapt=2  wall=23.6s  peak_mem=5174MB
+  [109/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s1
+  [DONE] n_adapt=5  wall=23.1s  peak_mem=5530MB
+  [110/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s1
+  [DONE] n_adapt=2  wall=21.2s  peak_mem=5169MB
+  [111/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s1
+  [DONE] n_adapt=5  wall=26.5s  peak_mem=5256MB
+  [112/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s1
+  [DONE] n_adapt=2  wall=23.2s  peak_mem=5174MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=419.0s
+
+  --- seed=2 ---
+  [113/160] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=7  wall=24.4s  peak_mem=5207MB
+  [114/160] jina-v2_convex_hull_rolling_kd5_mmd_w100_pct100_s2
+  [DONE] n_adapt=0  wall=20.6s  peak_mem=4740MB
+  [115/160] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=4  wall=25.1s  peak_mem=5399MB
+  [116/160] jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s2
+  [DONE] n_adapt=2  wall=22.6s  peak_mem=5294MB
+  [117/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s2
+  [DONE] n_adapt=7  wall=24.7s  peak_mem=5207MB
+  [118/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s2
+  [DONE] n_adapt=0  wall=20.5s  peak_mem=4740MB
+  [119/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=4  wall=24.7s  peak_mem=5530MB
+  [120/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s2
+  [DONE] n_adapt=2  wall=22.6s  peak_mem=5294MB
+  [121/160] jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=19.7s  peak_mem=4969MB
+  [122/160] jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s2
+  [DONE] n_adapt=0  wall=16.3s  peak_mem=4969MB
+  [123/160] jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=25.5s  peak_mem=5530MB
+  [124/160] jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=25.7s  peak_mem=5530MB
+  [125/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s2
+  [DONE] n_adapt=2  wall=20.1s  peak_mem=4969MB
+  [126/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s2
+  [DONE] n_adapt=0  wall=16.5s  peak_mem=4969MB
+  [127/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=22.6s  peak_mem=5530MB
+  [128/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s2
+  [DONE] n_adapt=5  wall=25.7s  peak_mem=5530MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=396.1s
+
+  --- seed=3 ---
+  [129/160] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=24.1s  peak_mem=5229MB
+  [130/160] jina-v2_convex_hull_rolling_kd5_mmd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=25.1s  peak_mem=5256MB
+  [131/160] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=6  wall=25.4s  peak_mem=5229MB
+  [132/160] jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s3
+  [DONE] n_adapt=5  wall=27.3s  peak_mem=5256MB
+  [133/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=23.5s  peak_mem=5229MB
+  [134/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s3
+  [DONE] n_adapt=3  wall=25.1s  peak_mem=5256MB
+  [135/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=6  wall=25.7s  peak_mem=5229MB
+  [136/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s3
+  [DONE] n_adapt=5  wall=27.1s  peak_mem=5256MB
+  [137/160] jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s3
+  [DONE] n_adapt=3  wall=22.1s  peak_mem=5229MB
+  [138/160] jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s3
+  [DONE] n_adapt=3  wall=24.2s  peak_mem=5215MB
+  [139/160] jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s3
+  [DONE] n_adapt=5  wall=27.9s  peak_mem=5444MB
+  [140/160] jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s3
+  [DONE] n_adapt=7  wall=31.7s  peak_mem=5530MB
+  [141/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s3
+  [DONE] n_adapt=3  wall=21.1s  peak_mem=5229MB
+  [142/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s3
+  [DONE] n_adapt=3  wall=21.8s  peak_mem=5215MB
+  [143/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s3
+  [DONE] n_adapt=5  wall=27.8s  peak_mem=5444MB
+  [144/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s3
+  [DONE] n_adapt=7  wall=31.6s  peak_mem=5530MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=449.8s
+
+  --- seed=4 ---
+  [145/160] jina-v2_convex_hull_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=8  wall=25.3s  peak_mem=5256MB
+  [146/160] jina-v2_convex_hull_rolling_kd5_mmd_w100_pct100_s4
+  [DONE] n_adapt=3  wall=25.9s  peak_mem=5215MB
+  [147/160] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=8  wall=26.3s  peak_mem=5530MB
+  [148/160] jina-v2_convex_hull_rolling_kd5_jsd_w100_pct100_s4
+  [DONE] n_adapt=2  wall=22.8s  peak_mem=5294MB
+  [149/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w100_pct100_s4
+  [DONE] n_adapt=7  wall=24.1s  peak_mem=5294MB
+  [150/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w100_pct100_s4
+  [DONE] n_adapt=3  wall=25.6s  peak_mem=5215MB
+  [151/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=8  wall=26.1s  peak_mem=5530MB
+  [152/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w100_pct100_s4
+  [DONE] n_adapt=2  wall=22.5s  peak_mem=5294MB
+  [153/160] jina-v2_convex_hull_rolling_kd3_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=22.5s  peak_mem=5530MB
+  [154/160] jina-v2_convex_hull_rolling_kd5_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=22.7s  peak_mem=5530MB
+  [155/160] jina-v2_convex_hull_rolling_kd3_jsd_w200_pct100_s4
+  [DONE] n_adapt=4  wall=27.3s  peak_mem=5530MB
+  [156/160] jina-v2_convex_hull_rolling_kd5_jsd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=29.0s  peak_mem=5530MB
+  [157/160] jina-v2_convex_hull_per_class_rolling_kd3_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=22.7s  peak_mem=5530MB
+  [158/160] jina-v2_convex_hull_per_class_rolling_kd5_mmd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=22.7s  peak_mem=5530MB
+  [159/160] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s4
+  [DONE] n_adapt=4  wall=26.9s  peak_mem=5474MB
+  [160/160] jina-v2_convex_hull_per_class_rolling_kd5_jsd_w200_pct100_s4
+  [DONE] n_adapt=5  wall=28.9s  peak_mem=5530MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=440.1s
+
+======================================================================
+Experiment 24 (tech_non_tech, kd3+kd5) complete.  160 runs.
+  Summary → experiment24_tech_kd35/summary.csv
+  Plots   → experiment24_tech_kd35/{dataset}/plots/
+exp24 done

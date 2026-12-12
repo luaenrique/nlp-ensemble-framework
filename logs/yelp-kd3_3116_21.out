@@ -1,0 +1,56 @@
+[Sun Oct 11 05:27:42 PM -03 2026] array task 21 -> COMBO=yelp5-4-1
+  seeds=0+1+2+3+4  full_grid=0
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 1 selections × 1 detectors × 1 metrics × 1 pct_labeled = 5 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-4-1.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s0
+  [1/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=203  wall=1242.0s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=1257.3s
+
+  --- seed=1 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s1
+  [2/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=302  wall=1356.6s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=1371.2s
+
+  --- seed=2 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s2
+  [3/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=246  wall=1291.6s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=1306.9s
+
+  --- seed=3 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s3
+  [4/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s3
+  [DONE] n_adapt=273  wall=1315.3s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=1330.1s
+
+  --- seed=4 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w100_s4
+  [5/5] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s4
+  [DONE] n_adapt=238  wall=1223.7s  peak_mem=12316MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=1238.7s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp5-4-1 concluido.  5 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp5-4-1.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Sun Oct 11 07:16:41 PM -03 2026] yelp5-4-1 done

@@ -1,0 +1,54 @@
+COMBO=airbnb-3-2  ARMS=signal+hyb05+hyb10  SEEDS=0+1+2
+Device: cuda
+
+Experiment 27 — Deteccao hibrida (sinal OR taxa de erro)
+  COMBO=airbnb-3-2  ->  experiment27_hybrid/airbnb-3-2/
+  bracos=['signal', 'hyb05', 'hyb10']  orcamentos=[0.0, 0.05, 0.1]  seeds=[0, 1, 2]
+  encoder=['Jina-v2']  sel=['convex_hull']  metric=['jsd']  W=[100]  k_drift=3.0
+  ramo de erro: historico=20j  warmup=20j  k=3.0  piso=0.15
+  = 9 retrain runs
+
+
+######################################################################
+  Dataset: datasets/airbnb-comdrift-3-2.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [1/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s0
+  [DONE] n_adapt=141 (sinal=141 erro=0 ambos=0)  rotulos=23,650 (11.89% do stream)  wall=600.1s  peak_mem=12326MB
+  [2/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s0
+  [DONE] n_adapt=104 (sinal=104 erro=0 ambos=0)  rotulos=29,445 (14.80% do stream)  wall=564.6s  peak_mem=12326MB
+  [3/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s0
+  [DONE] n_adapt=134 (sinal=133 erro=1 ambos=0)  rotulos=51,390 (25.84% do stream)  wall=636.8s  peak_mem=12326MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=2191.9s
+
+  --- seed=1 ---
+  [4/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s1
+  [DONE] n_adapt=214 (sinal=214 erro=0 ambos=0)  rotulos=44,400 (22.32% do stream)  wall=720.4s  peak_mem=12327MB
+  [5/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s1
+  [DONE] n_adapt=179 (sinal=179 erro=0 ambos=0)  rotulos=49,395 (24.83% do stream)  wall=689.3s  peak_mem=12327MB
+  [6/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s1
+  [DONE] n_adapt=166 (sinal=166 erro=0 ambos=0)  rotulos=56,190 (28.25% do stream)  wall=669.6s  peak_mem=12327MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=2472.0s
+
+  --- seed=2 ---
+  [7/9] jina-v2_convex_hull_rolling_kd3_jsd_w100_pct100_s2
+  [DONE] n_adapt=12 (sinal=12 erro=0 ambos=0)  rotulos=3,300 (1.66% do stream)  wall=459.8s  peak_mem=12256MB
+  [8/9] jina-v2_convex_hull_hybrid_kd3_b05_jsd_w100_pct100_s2
+  [DONE] n_adapt=24 (sinal=22 erro=2 ambos=0)  rotulos=18,545 (9.32% do stream)  wall=496.3s  peak_mem=12327MB
+  [9/9] jina-v2_convex_hull_hybrid_kd3_b10_jsd_w100_pct100_s2
+  [DONE] n_adapt=15 (sinal=13 erro=2 ambos=0)  rotulos=25,440 (12.79% do stream)  wall=475.4s  peak_mem=12327MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=1824.8s
+
+======================================================================
+Experiment 27 (hibrido) — COMBO=airbnb-3-2 concluido.  9 runs.
+  Summary → experiment27_hybrid/summary_airbnb-3-2.csv
+  Plots   → experiment27_hybrid/{dataset}/plots/
+hybrid airbnb-3-2 done

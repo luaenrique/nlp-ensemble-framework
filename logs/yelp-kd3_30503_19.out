@@ -1,0 +1,58 @@
+[Mon Nov  9 04:06:20 AM -03 2026] array task 19 -> COMBO=yelp5-2-1
+  seeds=0+1+2+3+4  full_grid=0
+  windows=200  selection=convex_hull_per_class
+  metrics=jsd  encoder=default
+Device: cuda
+
+Experiment 17 — Full Grid Sweep
+  1 datasets × 1 encoders × 5 seeds × 1 windows × 1 selections × 1 detectors × 1 metrics × 1 pct_labeled = 5 retrain runs
+
+
+######################################################################
+  Dataset: datasets/yelp-comdrift-2-1.csv
+######################################################################
+
+============================================================
+  Encoder: Jina-v2
+============================================================
+
+  --- seed=0 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w200_s0
+  [1/5] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s0
+  [DONE] n_adapt=10  wall=833.1s  peak_mem=12324MB
+
+  [ENC/SEED DONE] Jina-v2 seed=0  total=852.3s
+
+  --- seed=1 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w200_s1
+  [2/5] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s1
+  [DONE] n_adapt=17  wall=859.8s  peak_mem=12325MB
+
+  [ENC/SEED DONE] Jina-v2 seed=1  total=878.1s
+
+  --- seed=2 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w200_s2
+  [3/5] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s2
+  [DONE] n_adapt=10  wall=834.8s  peak_mem=12325MB
+
+  [ENC/SEED DONE] Jina-v2 seed=2  total=850.0s
+
+  --- seed=3 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w200_s3
+  [4/5] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s3
+  [DONE] n_adapt=15  wall=856.9s  peak_mem=12325MB
+
+  [ENC/SEED DONE] Jina-v2 seed=3  total=872.4s
+
+  --- seed=4 ---
+  [BASELINE reaproveitado] jina-v2_baseline_w200_s4
+  [5/5] jina-v2_convex_hull_per_class_rolling_kd3_jsd_w200_pct100_s4
+  [DONE] n_adapt=18  wall=864.2s  peak_mem=12325MB
+
+  [ENC/SEED DONE] Jina-v2 seed=4  total=879.9s
+
+======================================================================
+Experiment 28 (yelp kd3) — COMBO=yelp5-2-1 concluido.  5 runs.
+  Summary → experiment28_yelp_kd3/summary_yelp5-2-1.csv
+  Plots   → experiment28_yelp_kd3/{dataset}/plots/
+[Mon Nov  9 05:19:03 AM -03 2026] yelp5-2-1 done

@@ -1,0 +1,4 @@
+[Wed Nov 18 12:07:30 PM -03 2026] array task 27 -> COMBO=yelp5-5-2
+  seeds=0+1+2+3+4  full_grid=1
+  windows=default  selection=default
+  metrics=default  encoder=default
