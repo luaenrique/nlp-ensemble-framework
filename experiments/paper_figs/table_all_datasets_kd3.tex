@@ -1,5 +1,5 @@
 \begin{table}[t]\centering
-\caption{Windowed macro-F1 ($\times$100) per dataset and regime: the five best configurations, the supervised benchmark, and the no-adaptation baseline. Best value per block in \textbf{bold}. $n$ is the number of streams (subsets); the baseline is the strongest no-adaptation encoder and window. Encoder J is Jina-v2 and MB is ModernBERT; gl and pc are the global and per-class convex hull. All blocks use $k_{\text{drift}}=3$. For Yelp-2c and Yelp-5c only 5 of the 16 configurations were run at this threshold, chosen as the five best at $k_{\text{drift}}=5$, where the full grid is available; the ranking of the grid is unchanged between the two thresholds on the datasets where both exist, but a configuration outside that five cannot be ruled out of these blocks.}
+\caption{Windowed macro-F1 ($\times$100) per dataset and regime: the five best configurations, the supervised benchmark, and the no-adaptation baseline. Best value per block in \textbf{bold}. $n$ is the number of streams (subsets); the baseline is the strongest no-adaptation encoder and window. Encoder J is Jina-v2 and MB is ModernBERT; gl and pc are the global and per-class convex hull. All blocks use $k_{\text{drift}}=3$. Configurations \texttt{J/gl/JSD/W200} were evaluated on 2--4 of the five seeds rather than all five; every other figure in the table is a mean over five seeds.}
 \label{tab:all_datasets}
 \footnotesize
 \renewcommand{\arraystretch}{0.92}
@@ -13,7 +13,7 @@ Method / configuration & Macro-F1 & & Method / configuration & Macro-F1 \\
 \texttt{J/gl/JSD/W100} & 63.5 & & \texttt{J/pc/JSD/W100} & 64.7 \\
 \texttt{J/gl/MMD/W100} & 57.4 & & \texttt{J/pc/MMD/W100} & 56.0 \\
 \texttt{J/pc/JSD/W200} & 57.3 & & \texttt{J/gl/MMD/W100} & 55.9 \\
-\texttt{J/gl/JSD/W200} & 57.1 & & \texttt{J/pc/JSD/W200} & 44.9 \\
+\texttt{J/gl/JSD/W200} & 57.1 & & \texttt{J/gl/JSD/W200} & 47.1 \\
 DA-Dual-SBERT & \textbf{64.4} & & DA-Dual-SBERT & \textbf{76.7} \\
 Baseline (no adapt.) & 41.2 & & Baseline (no adapt.) & 35.4 \\
 \cline{1-2}\cline{4-5}
@@ -25,7 +25,7 @@ Baseline (no adapt.) & 41.2 & & Baseline (no adapt.) & 35.4 \\
 \texttt{J/pc/MMD/W100} & 47.9 & & \texttt{J/pc/MMD/W100} & 38.1 \\
 \texttt{M/pc/MMD/W100} & 47.8 & & \texttt{J/pc/JSD/W200} & 29.6 \\
 DA-Dual-SBERT & \textbf{70.8} & & DA-Dual-SBERT & 41.6 \\
-Baseline (no adapt.) & 15.4 & & Baseline (no adapt.) & 14.6 \\
+Baseline (no adapt.) & 15.4 & & Baseline (no adapt.) & 15.3 \\
 \cline{1-2}\cline{4-5}
 % ---------- Block 3 ----------
 \multicolumn{2}{l}{\textit{Airbnb -- Class shift ($n$=5)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class swap ($n$=5)}} \\
@@ -35,7 +35,7 @@ Baseline (no adapt.) & 15.4 & & Baseline (no adapt.) & 14.6 \\
 \texttt{J/pc/MMD/W100} & 41.9 & & \texttt{J/pc/MMD/W100} & 30.3 \\
 \texttt{M/gl/MMD/W100} & 37.4 & & \texttt{J/pc/JSD/W200} & 21.6 \\
 DA-Dual-SBERT & \textbf{68.9} & & DA-Dual-SBERT & \textbf{46.5} \\
-Baseline (no adapt.) & 22.9 & & Baseline (no adapt.) & 8.3 \\
+Baseline (no adapt.) & 22.9 & & Baseline (no adapt.) & 9.3 \\
 \cline{1-2}\cline{4-5}
 % ---------- Block 4 ----------
 \multicolumn{2}{l}{\textit{Yelp-binary -- Semantic shift ($n$=4)}} & & \multicolumn{2}{l}{\textit{Yelp-5c -- Class shift ($n$=5)}} \\
@@ -43,7 +43,7 @@ Baseline (no adapt.) & 22.9 & & Baseline (no adapt.) & 8.3 \\
 \texttt{J/pc/JSD/W100} & 85.5 & & \texttt{J/gl/JSD/W100} & 40.9 \\
 \texttt{J/gl/MMD/W100} & 83.1 & & \texttt{J/gl/MMD/W100} & 30.3 \\
 \texttt{J/pc/MMD/W100} & 81.3 & & \texttt{J/pc/MMD/W100} & 29.5 \\
-\texttt{J/pc/JSD/W200} & 74.8 & & \texttt{J/pc/JSD/W200} & 20.3 \\
+\texttt{J/gl/JSD/W200} & 77.6 & & \texttt{J/gl/JSD/W200} & 20.6 \\
 DA-Dual-SBERT & 82.5 & & DA-Dual-SBERT & \textbf{45.7} \\
 Baseline (no adapt.) & 45.6 & & Baseline (no adapt.) & 10.0 \\
 \cline{1-2}\cline{4-5}
