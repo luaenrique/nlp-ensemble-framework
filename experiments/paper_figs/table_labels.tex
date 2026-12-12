@@ -1,0 +1,17 @@
+\begin{table}[t]\centering
+  \caption{Labelling cost of adaptation. Labels are counted as the windows buffered during warning plus the samples selected at each drift event, reconstructed from the per-window logs. The supervised benchmark labels the entire stream. Configuration J/gl/JSD.}
+  \label{tab:labels}
+  \small
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Dataset & Window & Labels/run & Stream & \% labelled \\
+    \midrule
+    Airbnb   & W100 & 66,556 & 199,517 & 33.36\% \\
+             & W200 & 40,375 & 199,400 & 20.25\% \\
+    Yelp-2c  & W100 & 46,974 & 199,943 & 23.49\% \\
+    Yelp-5c  & W100 & 47,427 & 199,943 & 23.72\% \\
+    Tech     & W100 & 1,440 & 22,350 & 6.44\% \\
+             & W200 & 2,360 & 22,200 & 10.63\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
