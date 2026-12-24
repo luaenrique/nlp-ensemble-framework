@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\caption[Wall-clock time and processing time per instance of each method.]{Wall-clock time per run (min) and processing time per instance (ms) for the best configuration of each encoder, the no-adaptation baseline, and the supervised DA-Dual-SBERT method of \citeonline{garcia2026dualsbert}, with the resulting speedup over DA-Dual-SBERT. All adaptive figures use $k_{\text{drift}}=3$, the threshold of the main results; at $k_{\text{drift}}=5$ the method adapts about half as often and is correspondingly faster. Times are medians over subsets and seeds.}
+\label{tab:timing}
+\small
+\begin{tabular}{lrrr}
+\hline
+Method & min/run & ms/inst & Speedup \\
+\hline
+\multicolumn{4}{l}{\textit{Airbnb}} \\
+Ours (\texttt{J/gl/JSD/W100}) & 14.9 & 4.50 & \textbf{2.9$\times$} \\
+Ours (\texttt{M/pc/JSD/W100}) & 9.0 & 2.73 & \textbf{4.7$\times$} \\
+Baseline (Jina) & 6.2 & 1.87 & 6.9$\times$ \\
+Baseline (ModernBERT) & 6.5 & 1.97 & 6.6$\times$ \\
+DA-Dual-SBERT & 42.8 & 12.91 & 1.0$\times$ \\
+\hline
+\multicolumn{4}{l}{\textit{Yelp-binary}} \\
+Ours (\texttt{J/gl/JSD/W100}) & 20.8 & 6.25 & \textbf{2.6$\times$} \\
+Ours (\texttt{M/pc/JSD/W100}) & 14.6 & 4.38 & \textbf{3.7$\times$} \\
+Baseline (Jina) & 12.3 & 3.71 & 4.3$\times$ \\
+Baseline (ModernBERT) & 12.2 & 3.67 & 4.4$\times$ \\
+DA-Dual-SBERT & 53.4 & 16.06 & 1.0$\times$ \\
+\hline
+\multicolumn{4}{l}{\textit{Yelp-5c}} \\
+Ours (\texttt{J/gl/JSD/W100}) & 21.0 & 6.33 & \textbf{4.5$\times$} \\
+Ours (\texttt{M/pc/JSD/W100}) & 14.7 & 4.43 & \textbf{6.5$\times$} \\
+Baseline (Jina) & 12.5 & 3.76 & 7.6$\times$ \\
+Baseline (ModernBERT) & 12.2 & 3.66 & 7.8$\times$ \\
+DA-Dual-SBERT & 95.2 & 28.63 & 1.0$\times$ \\
+\hline
+\multicolumn{4}{l}{\textit{TechNonTech}} \\
+Ours (\texttt{J/gl/JSD/W100}) & 0.4 & 1.15 & \textbf{14.6$\times$} \\
+Ours (\texttt{M/pc/JSD/W100}) & 0.8 & 2.17 & \textbf{7.7$\times$} \\
+Baseline (Jina) & 0.2 & 0.59 & 28.2$\times$ \\
+Baseline (ModernBERT) & 0.2 & 0.64 & 26.4$\times$ \\
+DA-Dual-SBERT & 6.1 & 16.80 & 1.0$\times$ \\
+\hline
+\end{tabular}
+\end{table}

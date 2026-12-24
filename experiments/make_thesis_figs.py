@@ -288,11 +288,12 @@ def fig_deltas():
 
 if __name__ == "__main__":
     dd = fig_detector()
-    airbnb = [d for d in T.all_streams() if d.startswith("airbnb")]
-    top3, _ = fig_top5(airbnb, 3, "fig_top5_kd3_airbnb",
-                       "Full 16-configuration grid at $k_{drift}=3$ exists only for Airbnb.")
-    top5, _ = fig_top5(T.all_streams(), 5, "fig_top5_kd5_all",
-                       "At $k_{drift}=5$ the full grid covers every stream.")
+    # Com o grid de 16 configuracoes completo em k=3 nas quatro familias, o
+    # top-5 sai dos 44 streams no mesmo limiar dos resultados principais. A
+    # versao em k=5, que existia so porque o grid em k=3 cobria apenas o
+    # Airbnb, deixa de ser necessaria.
+    top3, _ = fig_top5(T.all_streams(), 3, "fig_top5_kd3_all",
+                       "Full 16-configuration grid at $k_{drift}=3$ on every "
+                       "dataset.")
     fig_deltas()
-    print("\ntop-5 kd3 (airbnb):", top3)
-    print("top-5 kd5 (44 streams):", top5)
+    print("\ntop-5 kd3 (44 streams):", top3)

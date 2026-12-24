@@ -1,0 +1,124 @@
+% results_analysis.tex: Results and Discussion.
+% Every number here is produced by make_thesis_tables.py / make_thesis_figs.py
+% from the per-window CSVs; nothing is transcribed by hand.
+
+\section{Results and Discussion}
+\label{sec:results}
+
+All numbers below use a single configuration, \texttt{J/gl/JSD/W100} (Jina-v2
+encoder, global convex-hull selection, Jensen--Shannon divergence, window of 100
+instances), with the Rolling detector at $k_{\text{drift}}=3$, applied unchanged
+to all 44 streams. No hyperparameter is tuned per dataset. We report the mean
+windowed macro-F1 (trailing 500 instances), averaged over windows and then over
+five seeds, which is the same prequential metric recomputed from the benchmark's
+own per-instance predictions, so the two systems are measured identically.
+
+\subsection{Adaptation works, and the regime decides by how much}
+
+Table~\ref{tab:main-kd3} is the main result. Against its own non-adapted
+baseline, the method gains $+33.9$ macro-F1 points under semantic shift,
+$+45.8$ under class swap and $+29.6$ under class shift, and it improves on the
+baseline in 43 of the 44 streams. The mechanism under test, selecting boundary
+samples by convex hull and fine-tuning a LoRA adapter with experience replay,
+therefore does what it was designed to do.
+
+The comparison against the supervised DA-Dual-SBERT benchmark is more informative,
+because it separates cleanly by drift regime. Under semantic shift, where the
+text distribution $p(X)$ changes, the method is level with or ahead of a system
+that consumes every label in the stream: $+3.5$ on Yelp-2c, $+4.2$ on Yelp-5c
+and $-1.0$ on Airbnb, winning on 9 of the 13 streams. When the drift is confined
+to $p(y \mid X)$ the remaining distance grows monotonically
+(Figure~\ref{fig:deltas}, right): $-0.9$ to $-14.0$ under class swap and $-4.8$
+to $-26.1$ under class shift. The gain over the baseline, by contrast, is large
+in every regime ($+25.8$ to $+55.5$), so the drift regime does not decide whether
+adaptation helps, only how much of the supervised result it reaches.
+
+This ordering is not incidental, it follows from the detection signal. MMD and
+JSD are computed between embeddings of the current window and of a reference
+set, so they are statistics of $p(X)$ alone. Under class swap and class shift
+the text is unchanged and only the labelling rule is rotated; the signal is
+therefore blind by construction, not merely insensitive. The benchmark wins in
+exactly those regimes because it monitors the error stream, which is observable
+only with labels. Figure~\ref{fig:traces_airbnb} shows this directly: the recovery
+after each drift point is immediate on the semantic-shift panels and slow or
+partial on the class-shift panels, where several drift events pass before the
+signal crosses its threshold.
+
+\subsection{The detector threshold dominates the design space}
+
+Table~\ref{tab:detector-ablation} and Figure~\ref{fig:detector} isolate the
+Rolling threshold, holding everything else fixed. Loosening it from $5\sigma$ to
+$3\sigma$ improves macro-F1 on \emph{all 44 streams}, by $+8.4$ points on
+average (median $+7.2$, maximum $+26.4$), and roughly doubles the number of
+adaptation events. The effect is larger than any difference we observe between
+selection strategies or between the two distance metrics.
+
+This has a direct consequence for how the contribution should be read. The
+novelty of this work is the adaptation strategy, but the empirical ranking says
+the detector threshold is the larger lever, and a sensitivity analysis over that
+threshold is therefore not optional. It also explains part of the earlier
+literature's variance: systems that differ nominally in their sampling policy
+may in practice be separated by how often they fire.
+
+\subsection{Configuration sensitivity}
+
+Figure~\ref{fig:top5} compares the five best configurations against the baseline
+and the benchmark. The ranking is stable and interpretable: all five use the
+Jina-v2 encoder, and four of the five use a window of 100. Window size matters
+more than the choice between global and per-class convex hull, whose boxes
+overlap almost entirely. The per-class variant, which was the main algorithmic
+proposal, is competitive but not separable from the global variant at this
+sample size, and we report it as such.
+
+The spread within the top five is small compared with the spread across streams,
+visible as the height of each box. Stream-to-stream variability, not
+configuration choice, is the dominant source of variance in these results.
+
+\subsection{Cost, and the limit of the label-efficiency claim}
+
+Table~\ref{tab:adaptation-cost} reports how often adaptation actually fires. The
+median stream triggers on 12.4\% of its windows, but 14 of the 44 streams
+trigger on more than a quarter, and the most active, \texttt{airbnb-2-1}, adapts
+on 55.9\% of windows, roughly once every two windows. On those streams the
+system is closer to near-continuous retraining than to drift-triggered
+adaptation, and since every event consumes the labels of the samples it selects,
+the label-efficiency claim must be stated with that bound attached. The honest
+formulation is that the method is label-efficient relative to full supervision
+on the streams where the detector is selective, and that selectivity is itself a
+function of the threshold studied in Section~\ref{sec:results}.
+
+On wall-clock cost the advantage is unambiguous and was measured on the same
+hardware: 9.3--11.3 minutes per 200k-instance run against 43.8 minutes for the
+benchmark, a speedup of $3.9$--$4.7\times$. Two caveats apply. Our timer covers
+the stream loop while the benchmark's also includes model construction, so the
+reported speedup is slightly optimistic for our side; and peak GPU memory is
+12.0\,GB for our method, which we did not measure for the benchmark.
+
+\subsection{Limitations}
+
+Three limitations bound the conclusions.
+
+First, an encoder confound. The benchmark is MiniLM-L6 with full fine-tuning,
+our method is ModernBERT or Jina-v2 with LoRA. We compare against the baseline
+as published rather than re-implementing it on our encoder, so the comparison
+measures two complete systems and not the adaptation strategy in isolation.
+
+Second, TechNonTech is a single real stream, so any per-stream choice of
+configuration would amount to selecting on the test set. We report the global
+configuration, which happens to be the weakest of the sixteen on that stream;
+across the sixteen the result spans 71.6--84.0 (median 81.1), and fourteen of
+them improve on the non-adapted baseline.
+
+Third, labelling latency is not modelled. Both systems assume a label is
+available at the end of the window in which its instance was seen. A deployed
+system would observe labels with delay, which would penalise the
+error-monitoring benchmark more than our label-free detector, so this assumption
+is conservative with respect to our claim rather than favourable to it.
+
+We also note a reproducibility property with methodological consequences: LoRA
+fine-tuning on GPU is not bit-reproducible, and over a few hundred adaptation
+events two nominally identical runs diverge measurably (in one paired check, 130
+against 120 adaptation events and 0.394 against 0.383 macro-F1). Seed-to-seed
+standard deviation reaches 15 macro-F1 points on the most variable streams. All
+comparisons in this chapter are therefore paired within a run and averaged over
+five seeds, and single-seed differences should not be interpreted.

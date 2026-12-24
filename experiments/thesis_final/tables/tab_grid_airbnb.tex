@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Every configuration of the grid on the 15 Airbnb streams with $k_{\text{drift}}=3$, ordered by the mean over all streams. Encoder J is Jina-v2 and M is ModernBERT; gl and pc are the global and per-class convex hull. Values are mean windowed macro-F1 over five seeds and the five subsets of each regime.}
+  \label{tab:grid_airbnb}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Configuration & Sem.\ shift & Cl.\ swap & Cl.\ shift & All \\
+    \midrule
+    \texttt{J/gl/JSD/W100} & 63.5 & 56.8 & 42.8 & 54.4 \\
+    \texttt{J/pc/JSD/W100} & 63.5 & 55.4 & 42.5 & 53.8 \\
+    \texttt{J/gl/MMD/W100} & 57.4 & 49.1 & 42.3 & 49.6 \\
+    \texttt{J/pc/MMD/W100} & 56.6 & 47.9 & 41.9 & 48.8 \\
+    \texttt{J/pc/JSD/W200} & 57.3 & 46.0 & 36.5 & 46.6 \\
+    \texttt{M/pc/MMD/W100} & 55.2 & 47.8 & 36.1 & 46.4 \\
+    \texttt{J/gl/JSD/W200} & 57.1 & 46.0 & 35.6 & 46.2 \\
+    \texttt{M/gl/MMD/W100} & 53.8 & 44.0 & 37.4 & 45.0 \\
+    \texttt{M/pc/JSD/W100} & 53.2 & 43.7 & 32.2 & 43.0 \\
+    \texttt{M/gl/MMD/W200} & 50.7 & 41.2 & 35.8 & 42.6 \\
+    \texttt{J/gl/MMD/W200} & 53.1 & 38.7 & 35.9 & 42.6 \\
+    \texttt{M/pc/MMD/W200} & 50.0 & 41.3 & 36.0 & 42.4 \\
+    \texttt{J/pc/MMD/W200} & 51.1 & 37.6 & 35.1 & 41.3 \\
+    \texttt{M/gl/JSD/W100} & 52.3 & 37.7 & 31.0 & 40.3 \\
+    \texttt{M/gl/JSD/W200} & 49.1 & 33.7 & 27.3 & 36.7 \\
+    \texttt{M/pc/JSD/W200} & 48.0 & 33.2 & 27.5 & 36.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

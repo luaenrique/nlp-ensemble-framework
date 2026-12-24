@@ -1,0 +1,90 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Per-stream results on Airbnb for \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$. Ad.\ is the mean number of adaptation events per run and Rate the fraction of windows that triggered one. $\Delta_{\text{B}}$ and $\Delta_{\text{S}}$ are the gain over the non-adapted baseline and the distance to the supervised benchmark. The $\pm$ term is the standard deviation across five seeds.}
+  \label{tab:streams_airbnb}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llrr@{\,}lrrrrrr@{}}
+    \toprule
+    Stream & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. & $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ & Ad. & Rate (\%) \\
+    \midrule
+    \texttt{airbnb-1-ss}       & Sem.\ shift  & 5 & 63.4 & $\pm$1.7  & 32.5 & 64.0 & $+30.9$ & $-0.6$ & 345 & 17.3 \\
+    \texttt{airbnb-2-ss}       & Sem.\ shift  & 5 & 68.0 & $\pm$1.0  & 32.5 & 64.8 & $+35.4$ & $+3.1$ & 1008 & 50.6 \\
+    \texttt{airbnb-3-ss}       & Sem.\ shift  & 5 & 53.0 & $\pm$9.0  & 32.6 & 64.8 & $+20.4$ & $-11.8$ & 136 & 6.8 \\
+    \texttt{airbnb-4-ss}       & Sem.\ shift  & 5 & 65.5 & $\pm$1.8  & 32.6 & 64.1 & $+32.9$ & $+1.3$ & 528 & 26.5 \\
+    \texttt{airbnb-5-ss}       & Sem.\ shift  & 5 & 67.5 & $\pm$1.0  & 32.6 & 64.4 & $+34.9$ & $+3.1$ & 843 & 42.3 \\
+    \midrule
+    \texttt{airbnb-1-1}        & Cl.\ swap    & 5 & 57.3 & $\pm$12.2 & 9.4 & 69.7 & $+47.9$ & $-12.5$ & 474 & 23.8 \\
+    \texttt{airbnb-2-1}        & Cl.\ swap    & 5 & 67.6 & $\pm$0.5  & 9.4 & 71.2 & $+58.2$ & $-3.6$ & 1111 & 55.9 \\
+    \texttt{airbnb-3-1}        & Cl.\ swap    & 5 & 32.9 & $\pm$13.0 & 9.5 & 70.9 & $+23.5$ & $-37.9$ & 102 & 5.1 \\
+    \texttt{airbnb-4-1}        & Cl.\ swap    & 5 & 61.4 & $\pm$4.7  & 9.4 & 71.2 & $+52.0$ & $-9.8$ & 579 & 29.1 \\
+    \texttt{airbnb-5-1}        & Cl.\ swap    & 5 & 64.8 & $\pm$5.0  & 9.4 & 70.8 & $+55.4$ & $-6.0$ & 918 & 46.2 \\
+    \midrule
+    \texttt{airbnb-1-2}        & Cl.\ shift   & 5 & 38.8 & $\pm$16.1 & 17.1 & 68.6 & $+21.7$ & $-29.9$ & 303 & 15.2 \\
+    \texttt{airbnb-2-2}        & Cl.\ shift   & 5 & 52.4 & $\pm$5.9  & 17.1 & 69.8 & $+35.4$ & $-17.4$ & 571 & 28.7 \\
+    \texttt{airbnb-3-2}        & Cl.\ shift   & 5 & 31.2 & $\pm$11.7 & 17.1 & 68.7 & $+14.1$ & $-37.6$ & 94 & 4.7 \\
+    \texttt{airbnb-4-2}        & Cl.\ shift   & 5 & 58.2 & $\pm$5.7  & 17.0 & 68.4 & $+41.2$ & $-10.2$ & 956 & 48.1 \\
+    \texttt{airbnb-5-2}        & Cl.\ shift   & 5 & 33.6 & $\pm$8.3  & 17.1 & 69.0 & $+16.5$ & $-35.4$ & 164 & 8.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Per-stream results on two-class Yelp for \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$. Ad.\ is the mean number of adaptation events per run and Rate the fraction of windows that triggered one. $\Delta_{\text{B}}$ and $\Delta_{\text{S}}$ are the gain over the non-adapted baseline and the distance to the supervised benchmark. The $\pm$ term is the standard deviation across five seeds.}
+  \label{tab:streams_yelp2c}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llrr@{\,}lrrrrrr@{}}
+    \toprule
+    Stream & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. & $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ & Ad. & Rate (\%) \\
+    \midrule
+    \texttt{yelp-1-ss}         & Sem.\ shift  & 5 & 88.1 & $\pm$1.0  & 45.8 & 82.4 & $+42.3$ & $+5.7$ & 630 & 31.6 \\
+    \texttt{yelp-3-ss}         & Sem.\ shift  & 5 & 86.8 & $\pm$1.8  & 47.6 & 82.7 & $+39.2$ & $+4.1$ & 252 & 12.6 \\
+    \texttt{yelp-4-ss}         & Sem.\ shift  & 5 & 86.6 & $\pm$2.3  & 45.5 & 81.8 & $+41.1$ & $+4.8$ & 243 & 12.2 \\
+    \texttt{yelp-5-ss}         & Sem.\ shift  & 5 & 82.3 & $\pm$3.2  & 43.5 & 82.9 & $+38.9$ & $-0.5$ & 133 & 6.7 \\
+    \midrule
+    \texttt{yelp-1-1}          & Cl.\ swap    & 5 & 89.3 & $\pm$0.8  & 30.1 & 86.5 & $+59.3$ & $+2.8$ & 595 & 29.8 \\
+    \texttt{yelp-2-1}          & Cl.\ swap    & 5 & 83.1 & $\pm$3.5  & 30.0 & 86.6 & $+53.1$ & $-3.5$ & 215 & 10.8 \\
+    \texttt{yelp-3-1}          & Cl.\ swap    & 5 & 83.7 & $\pm$9.5  & 30.1 & 86.6 & $+53.6$ & $-2.9$ & 288 & 14.5 \\
+    \texttt{yelp-4-1}          & Cl.\ swap    & 5 & 86.8 & $\pm$4.3  & 30.0 & 85.9 & $+56.8$ & $+0.9$ & 288 & 14.5 \\
+    \texttt{yelp-5-1}          & Cl.\ swap    & 5 & 84.3 & $\pm$2.4  & 29.5 & 86.3 & $+54.8$ & $-2.0$ & 205 & 10.3 \\
+    \midrule
+    \texttt{yelp-1-2}          & Cl.\ shift   & 5 & 66.5 & $\pm$5.2  & 35.1 & 77.0 & $+31.4$ & $-10.5$ & 124 & 6.2 \\
+    \texttt{yelp-2-2}          & Cl.\ shift   & 5 & 67.8 & $\pm$8.1  & 35.2 & 76.2 & $+32.6$ & $-8.5$ & 154 & 7.7 \\
+    \texttt{yelp-3-2}          & Cl.\ shift   & 5 & 59.9 & $\pm$14.4 & 36.1 & 76.3 & $+23.8$ & $-16.4$ & 92 & 4.6 \\
+    \texttt{yelp-4-2}          & Cl.\ shift   & 5 & 65.1 & $\pm$8.4  & 35.3 & 76.5 & $+29.8$ & $-11.5$ & 137 & 6.9 \\
+    \texttt{yelp-5-2}          & Cl.\ shift   & 5 & 78.0 & $\pm$2.3  & 35.2 & 77.2 & $+42.8$ & $+0.8$ & 547 & 27.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Per-stream results on five-class Yelp for \texttt{J/gl/JSD/W100} with $k_{\text{drift}}=3$. Ad.\ is the mean number of adaptation events per run and Rate the fraction of windows that triggered one. $\Delta_{\text{B}}$ and $\Delta_{\text{S}}$ are the gain over the non-adapted baseline and the distance to the supervised benchmark. The $\pm$ term is the standard deviation across five seeds.}
+  \label{tab:streams_yelp5c}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llrr@{\,}lrrrrrr@{}}
+    \toprule
+    Stream & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. & $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ & Ad. & Rate (\%) \\
+    \midrule
+    \texttt{yelp5-1-ss}        & Sem.\ shift  & 5 & 52.8 & $\pm$0.8  & 17.9 & 40.8 & $+35.0$ & $+12.0$ & 792 & 39.7 \\
+    \texttt{yelp5-3-ss}        & Sem.\ shift  & 5 & 40.9 & $\pm$6.8  & 8.2 & 41.1 & $+32.7$ & $-0.2$ & 137 & 6.9 \\
+    \texttt{yelp5-4-ss}        & Sem.\ shift  & 5 & 45.9 & $\pm$1.8  & 15.4 & 42.1 & $+30.6$ & $+3.8$ & 201 & 10.1 \\
+    \texttt{yelp5-5-ss}        & Sem.\ shift  & 5 & 43.6 & $\pm$4.7  & 17.1 & 42.5 & $+26.6$ & $+1.2$ & 219 & 11.0 \\
+    \midrule
+    \texttt{yelp5-1-1}         & Cl.\ swap    & 5 & 52.9 & $\pm$1.2  & 9.4 & 45.3 & $+43.6$ & $+7.6$ & 759 & 38.1 \\
+    \texttt{yelp5-2-1}         & Cl.\ swap    & 5 & 36.9 & $\pm$8.5  & 6.9 & 46.7 & $+30.0$ & $-9.8$ & 152 & 7.6 \\
+    \texttt{yelp5-3-1}         & Cl.\ swap    & 5 & 34.9 & $\pm$12.0 & 5.0 & 47.0 & $+29.8$ & $-12.1$ & 133 & 6.7 \\
+    \texttt{yelp5-4-1}         & Cl.\ swap    & 5 & 46.4 & $\pm$2.1  & 9.4 & 46.5 & $+36.9$ & $-0.1$ & 252 & 12.7 \\
+    \texttt{yelp5-5-1}         & Cl.\ swap    & 5 & 43.3 & $\pm$7.5  & 10.8 & 46.8 & $+32.5$ & $-3.5$ & 268 & 13.4 \\
+    \midrule
+    \texttt{yelp5-1-2}         & Cl.\ shift   & 5 & 39.1 & $\pm$8.1  & 9.9 & 45.8 & $+29.3$ & $-6.6$ & 244 & 12.2 \\
+    \texttt{yelp5-2-2}         & Cl.\ shift   & 5 & 36.9 & $\pm$9.5  & 10.3 & 46.0 & $+26.6$ & $-9.1$ & 172 & 8.6 \\
+    \texttt{yelp5-3-2}         & Cl.\ shift   & 5 & 44.8 & $\pm$5.2  & 12.2 & 45.1 & $+32.7$ & $-0.2$ & 233 & 11.7 \\
+    \texttt{yelp5-4-2}         & Cl.\ shift   & 5 & 31.4 & $\pm$15.1 & 10.8 & 46.1 & $+20.5$ & $-14.7$ & 114 & 5.7 \\
+    \texttt{yelp5-5-2}         & Cl.\ shift   & 5 & 52.0 & $\pm$1.2  & 7.1 & 45.4 & $+44.9$ & $+6.6$ & 609 & 30.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

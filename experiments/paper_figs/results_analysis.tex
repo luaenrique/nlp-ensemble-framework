@@ -96,27 +96,20 @@ reported speedup is slightly optimistic for our side; and peak GPU memory is
 
 \subsection{Limitations}
 
-Four limitations bound the conclusions.
+Three limitations bound the conclusions.
 
 First, an encoder confound. The benchmark is MiniLM-L6 with full fine-tuning,
 our method is ModernBERT or Jina-v2 with LoRA. We compare against the baseline
 as published rather than re-implementing it on our encoder, so the comparison
 measures two complete systems and not the adaptation strategy in isolation.
 
-Second, coverage of the configuration grid at $k_{\text{drift}}=3$. The full
-16-configuration sweep at that threshold exists for Airbnb and TechNonTech; for
-Yelp only the headline configuration was run at $3\sigma$, with the full grid
-available at $5\sigma$. Figure~\ref{fig:top5} is therefore reported on Airbnb
-for $3\sigma$ and on all streams for $5\sigma$, and the two panels agree on the
-top-five ranking.
-
-Third, TechNonTech is a single real stream, so any per-stream choice of
+Second, TechNonTech is a single real stream, so any per-stream choice of
 configuration would amount to selecting on the test set. We report the global
 configuration, which happens to be the weakest of the sixteen on that stream;
 across the sixteen the result spans 71.6--84.0 (median 81.1), and fourteen of
 them improve on the non-adapted baseline.
 
-Fourth, labelling latency is not modelled. Both systems assume a label is
+Third, labelling latency is not modelled. Both systems assume a label is
 available at the end of the window in which its instance was seen. A deployed
 system would observe labels with delay, which would penalise the
 error-monitoring benchmark more than our label-free detector, so this assumption

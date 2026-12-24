@@ -139,22 +139,12 @@ whole post-drift stretch while the other four recover above 70.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{fig_top5_kd3_airbnb}
+  \includegraphics[width=\linewidth]{fig_top5_kd3_all}
   \caption{The five best configurations against the baseline and the benchmark
-  on the 15 Airbnb streams at $k_{\text{drift}}=3$, one observation per stream.
+  across all 44 streams at $k_{\text{drift}}=3$, one observation per stream.
+  The full 16-configuration grid was run at this threshold on every dataset.
   The horizontal dash inside each box is the mean.}
   \label{fig:top5}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{fig_top5_kd5_all}
-  \caption{The five best configurations on all 44 streams at
-  $k_{\text{drift}}=5$, the threshold at which the full 16-configuration grid
-  covers every stream. The top-five ranking matches that of
-  Figure~\ref{fig:top5}, which is the evidence that the ranking does not depend
-  on the threshold even though the absolute values do.}
-  \label{fig:top5_all}
 \end{figure}
 
 \input{tab_top5_datasets}
@@ -196,9 +186,9 @@ reported in Table~\ref{tab:main-kd3}.
 \section{Full Configuration Grid on Airbnb}
 \label{app:grid}
 
-The complete 16-configuration grid was run at $k_{\text{drift}}=3$ on Airbnb and
-TechNonTech. On Yelp only the headline configuration was run at that threshold,
-with the full grid available at $k_{\text{drift}}=5$, so
-Table~\ref{tab:grid_airbnb} is reported on Airbnb alone.
+The complete 16-configuration grid was run at $k_{\text{drift}}=3$ on every
+dataset. Table~\ref{tab:grid_airbnb} lists it for Airbnb, where the three drift
+regimes share the same streams and the comparison between configurations is
+therefore cleanest.
 
 \input{tab_grid_airbnb}

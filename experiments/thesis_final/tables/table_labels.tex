@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Labelling cost of adaptation for \texttt{J/gl/JSD/W100} at $k_{\text{drift}}=3$. Labels are the instances buffered during warnings plus the instances selected at each drift event, reconstructed from the per-window logs. DA-Dual-SBERT labels the entire stream.}
+  \label{tab:labels}
+  \small
+  \begin{tabular}{lrrr}
+    \hline
+    Dataset & Labels/run & Stream size & Labelled (\%) \\
+    \hline
+    Airbnb      & 66,556 & 199,517 & 33.4 \\
+    Yelp-2c     & 46,974 & 199,943 & 23.5 \\
+    Yelp-5c     & 47,427 & 199,943 & 23.7 \\
+    TechNonTech & 1,440 & 22,350 & 6.4 \\
+    \hline
+  \end{tabular}
+\end{table}

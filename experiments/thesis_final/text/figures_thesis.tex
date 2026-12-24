@@ -1,0 +1,56 @@
+% figures_thesis.tex: ambientes figure para as figuras geradas por
+% make_thesis_figs.py. Os \label casam com os \ref de results_analysis.tex.
+% Requer \usepackage{graphicx} e \graphicspath{{experiments/paper_figs/}}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_airbnb}
+  \caption{Windowed macro-F1 along the Airbnb streams, averaged over the five
+  subsets and five seeds, at one point per window. Dashed: the same encoder and
+  window without adaptation. Dash-dotted: the supervised DA-Dual-SBERT benchmark,
+  which consumes every label. Solid: the proposed method. Vertical dotted lines
+  mark the injected drifts. Under semantic shift the method converges onto the
+  benchmark; under class swap it recovers over roughly 50k instances; under
+  class shift each of the three drifts resets it and the interval is not long
+  enough to close the gap.}
+  \label{fig:traces_airbnb}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_detector_kd3_kd5}
+  \caption{Effect of the Rolling detector threshold, with the configuration held
+  fixed at \texttt{J/gl/JSD/W100}. Left: each stream as one point, $3\sigma$
+  against $5\sigma$; every point lies above the diagonal. Right: the per-stream
+  gain grouped by dataset family. Loosening the threshold improves macro-F1 on
+  all 44 streams, by $+8.4$ points on average, which exceeds any difference we
+  measure between selection strategies or distance metrics.}
+  \label{fig:detector}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_top5_kd3_all}
+  \caption{The five best configurations against the non-adapted baseline and the
+  supervised benchmark, one observation per stream. The full 16-configuration
+  grid at $k_{\text{drift}}=3$ was run on the Airbnb streams; the equivalent
+  figure over all 44 streams at $5\sigma$
+  (\texttt{fig\_top5\_kd5\_all}) yields the same top-five ranking. All five use
+  the Jina-v2 encoder and four use a window of 100. The horizontal dash inside
+  each box is the mean.}
+  \label{fig:top5}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_deltas}
+  \caption{Left: the gain of adaptation over its own non-adapted baseline,
+  which is what the method contributes. Right: the remaining distance to the
+  supervised benchmark, where values above zero mean the label-free method is
+  ahead of a system that consumes every label. Both panels are in macro-F1
+  points on the same scale of measurement, shown separately because their
+  ranges differ. Adaptation contributes between 26 and 55 points in every
+  regime; what changes across regimes is how much of the supervised result
+  remains out of reach.}
+  \label{fig:deltas}
+\end{figure}

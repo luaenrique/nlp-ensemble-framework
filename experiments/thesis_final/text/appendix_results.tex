@@ -1,0 +1,194 @@
+% appendix_results.tex: apendice de resultados suplementares.
+% Requer \usepackage{graphicx,booktabs} e
+% \graphicspath{{experiments/paper_figs/}}.
+% Todas as figuras e tabelas sao geradas por make_thesis_figs.py,
+% make_thesis_tables.py e make_appendix.py.
+
+\chapter{Supplementary Results}
+\label{app:results}
+
+This appendix gathers the figures and extended tables referenced in
+Chapter~\ref{chap:results}. Unless stated otherwise, every result uses the
+configuration \texttt{J/gl/JSD/W100} with the Rolling detector at
+$k_{\text{drift}}=3$, averaged over five seeds.
+
+% ---------------------------------------------------------------------
+\section{Overview and Statistical Analysis}
+\label{app:overview}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_deltas}
+  \caption{Left: the gain of adaptation over its own non-adapted baseline, which
+  is what the method contributes. Right: the remaining distance to the
+  supervised benchmark, where values above zero mean the label-free method is
+  ahead of a system that consumes every label. Both panels are in macro-F1
+  points, shown separately because their ranges differ. Adaptation contributes
+  between 26 and 55 points in every regime; what changes across regimes is how
+  much of the supervised result remains out of reach.}
+  \label{fig:deltas}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_cd_kd3}
+  \caption{Critical difference diagrams (Friedman followed by Nemenyi,
+  $\alpha = 0.05$) comparing the proposed method, the non-adapted baseline and
+  the supervised benchmark, with the five seeds averaged per stream. Top: all 44
+  streams. Middle: the 13 semantic-shift streams. Bottom: the 30 class-swap and
+  class-shift streams. Average ranks in parentheses, lower is better; methods
+  linked by a horizontal bar are not statistically distinguishable. Over all
+  streams the method and the benchmark are statistically equivalent (ranks 1.70
+  and 1.32 against a critical difference of 0.50), and under semantic shift the
+  method takes the better average rank (1.31 against 1.69).}
+  \label{fig:cd}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Evolution Along the Stream}
+\label{app:traces}
+
+Figures~\ref{fig:traces_yelp2c} to~\ref{fig:traces_tech} show the per-window
+macro-F1 of the three systems along the stream. Resolution is one point per
+window, not smoothed into blocks, because the shape of the recovery after each
+drift is what these figures exist to show. Airbnb is in
+Figure~\ref{fig:traces_airbnb} in Chapter~\ref{chap:results}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_yelp2c}
+  \caption{Two-class Yelp, averaged over subsets and seeds. Semantic shift has
+  four subsets because the source file for subset~2 does not exist. Under
+  semantic shift and class swap the proposed method sits above the supervised
+  benchmark for most of the post-drift stream; under class shift it recovers
+  after each of the three drifts but does not close the gap within the
+  interval.}
+  \label{fig:traces_yelp2c}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_yelp5c}
+  \caption{Five-class Yelp, averaged over subsets and seeds. Absolute values are
+  lower than in the two-class case because macro-F1 over five classes is
+  structurally smaller, which is why the families are reported separately
+  throughout; the shape of the curves is the comparable quantity.}
+  \label{fig:traces_yelp5c}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_traces_tech}
+  \caption{TechNonTech (real drift) for \texttt{J/gl/MMD/W100}, the best
+  configuration on this stream, averaged over five seeds with the band showing
+  $\pm1$ s.d. The method tracks the benchmark closely until the drift and then
+  recovers to roughly 85 against the benchmark's 92. This is a single stream, so
+  no configuration can be selected on it without selecting on the test set.}
+  \label{fig:traces_tech}
+\end{figure}
+
+Figures~\ref{fig:streams_airbnb} to~\ref{fig:streams_yelp5c} disaggregate the
+same data by subset, so that the between-subset spread the averages hide becomes
+visible. The spread is substantial and is the main source of variance in the
+aggregated tables: on Airbnb class swap, subset~3 stays near 20 macro-F1 for the
+whole post-drift stretch while the other four recover above 70.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_streams_airbnb}
+  \caption{Airbnb: windowed macro-F1 for every subset, one panel per drift
+  regime, averaged over five seeds. The horizontal dotted line is the benchmark
+  mean for that regime and the vertical dotted lines mark the injected drifts.}
+  \label{fig:streams_airbnb}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_streams_yelp2c}
+  \caption{Two-class Yelp: windowed macro-F1 for every subset, one panel per
+  drift regime.}
+  \label{fig:streams_yelp2c}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_streams_yelp5c}
+  \caption{Five-class Yelp: windowed macro-F1 for every subset, one panel per
+  drift regime.}
+  \label{fig:streams_yelp5c}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Design Choices}
+\label{app:design}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_detector_kd3_kd5}
+  \caption{Effect of the Rolling detector threshold, with the configuration
+  fixed at \texttt{J/gl/JSD/W100}. Left: each stream as one point,
+  $k_{\text{drift}}=3$ against $k_{\text{drift}}=5$; every point lies above the
+  diagonal. Right: per-stream gain grouped by dataset family. The looser
+  threshold improves macro-F1 on all 44 streams, by $+8.4$ points on average,
+  which is larger than any difference we measure between selection strategies or
+  distance metrics.}
+  \label{fig:detector}
+\end{figure}
+
+\input{table_detector_ablation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_top5_kd3_all}
+  \caption{The five best configurations against the baseline and the benchmark
+  across all 44 streams at $k_{\text{drift}}=3$, one observation per stream.
+  The full 16-configuration grid was run at this threshold on every dataset.
+  The horizontal dash inside each box is the mean.}
+  \label{fig:top5}
+\end{figure}
+
+\input{tab_top5_datasets}
+
+% ---------------------------------------------------------------------
+\section{Computational Cost}
+\label{app:cost}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig_exec_time_kd3}
+  \caption{Wall-clock minutes per run on the 200k-instance Airbnb streams, one
+  row per method, each point a run. At $k_{\text{drift}}=3$ the adaptive
+  configuration takes 14.7 minutes on average against 11.6 at
+  $k_{\text{drift}}=5$, because it fires roughly twice as often: the accuracy
+  gain of the looser threshold is paid for in compute. The speedup over the
+  supervised benchmark is therefore $3.0\times$ at $3\sigma$ and $3.8\times$ at
+  $5\sigma$. The spread of the adaptive row reflects how many drift events each
+  run triggered.}
+  \label{fig:exec_time}
+\end{figure}
+
+\input{table_adaptation_cost}
+
+% ---------------------------------------------------------------------
+\section{Per-Stream Results}
+\label{app:streams}
+
+Tables~\ref{tab:streams_airbnb},~\ref{tab:streams_yelp2c}
+and~\ref{tab:streams_yelp5c} list the results of \texttt{J/gl/JSD/W100} with
+$k_{\text{drift}}=3$ for every stream. Stream names follow the pattern
+\texttt{<dataset>-<subset>-<regime>}, where the regime is \texttt{ss} (semantic
+shift), \texttt{1} (class swap) or \texttt{2} (class shift). TechNonTech is
+reported in Table~\ref{tab:main-kd3}.
+
+\input{tab_streams_kd3}
+
+% ---------------------------------------------------------------------
+\section{Full Configuration Grid on Airbnb}
+\label{app:grid}
+
+The complete 16-configuration grid was run at $k_{\text{drift}}=3$ on every
+dataset. Table~\ref{tab:grid_airbnb} lists it for Airbnb, where the three drift
+regimes share the same streams and the comparison between configurations is
+therefore cleanest.
+
+\input{tab_grid_airbnb}

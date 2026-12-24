@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Global against per-class convex hull, paired by stream. Everything else is held fixed (Jina-v2 encoder, JSD, window of 100, Rolling detector at $k_{\text{drift}}=3$), so the difference isolates the selection strategy. The $\pm$ term is the standard deviation across the five seeds, pooled over the streams of the block. The two variants are statistically indistinguishable over the 44 streams (Wilcoxon signed-rank, $W = 381$, $p = 0.19$); per-class wins on 17 of 44 streams and the median absolute difference is 0.8 macro-F1 points, well inside the seed-to-seed spread. The chapter therefore reports the global variant throughout.}
+  \label{tab:selection}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llrr@{\,}lr@{\,}lr@{}}
+    \toprule
+     &  &  & \multicolumn{2}{c}{Global} & \multicolumn{2}{c}{Per-class} &  \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Dataset & Regime & $n$ & \multicolumn{2}{c}{\texttt{J/gl/JSD/W100}} & \multicolumn{2}{c}{\texttt{J/pc/JSD/W100}} & $\Delta$ \\
+    \midrule
+    Airbnb   & Sem.\ shift  &  5 & 63.5 & $\pm$4.2 & 63.5 & $\pm$3.2 & $+0.0$ \\
+             & Cl.\ swap    &  5 & 56.8 & $\pm$8.5 & 55.4 & $\pm$8.4 & $-1.4$ \\
+             & Cl.\ shift   &  5 & 42.8 & $\pm$10.3 & 42.5 & $\pm$7.8 & $-0.4$ \\
+    \midrule
+    Yelp-2c  & Sem.\ shift  &  4 & 86.0 & $\pm$2.2 & 85.5 & $\pm$2.6 & $-0.5$ \\
+             & Cl.\ swap    &  5 & 85.4 & $\pm$5.1 & 85.3 & $\pm$3.4 & $-0.1$ \\
+             & Cl.\ shift   &  5 & 67.4 & $\pm$8.7 & 64.7 & $\pm$10.2 & $-2.7$ \\
+    \midrule
+    Yelp-5c  & Sem.\ shift  &  4 & 45.8 & $\pm$4.2 & 46.2 & $\pm$3.7 & $+0.4$ \\
+             & Cl.\ swap    &  5 & 42.9 & $\pm$7.5 & 43.2 & $\pm$7.4 & $+0.4$ \\
+             & Cl.\ shift   &  5 & 40.9 & $\pm$9.1 & 41.8 & $\pm$8.3 & $+0.9$ \\
+    \midrule
+    Tech     & Real         &  1 & 72.0 & $\pm$6.5 & 71.6 & $\pm$6.8 & $-0.5$ \\
+    \midrule
+    All      &              & 44 & 59.0 & $\pm$7.2 & 58.6 & $\pm$6.8 & $-0.4$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

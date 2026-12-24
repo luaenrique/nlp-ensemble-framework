@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Detector sensitivity. Same configuration (J/gl/JSD/W100),
+  only the Rolling threshold changes: $k_{\text{drift}}=3$ ($3\sigma$) against
+  $k_{\text{drift}}=5$ ($5\sigma$). Ad.\ is the mean number of adaptation events
+  per run. The looser threshold adapts roughly twice as often and wins on
+  44 of the 44 streams, so the detector threshold, not the sample
+  selection strategy, is the dominant lever in this system.}
+  \label{tab:detector-ablation}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llrrrrrrr@{}}
+    \toprule
+     &  &  & \multicolumn{2}{c}{$k_{\text{drift}}=3$} & \multicolumn{2}{c}{$k_{\text{drift}}=5$} &  &  \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Dataset & Regime & $n$ & F1 & Ad. & F1 & Ad. & $\Delta$F1 & Bench. \\
+    \midrule
+    Airbnb   & Sem.\ shift  &  5 & 63.5 & 572 & 56.6 & 243 & +6.9 & 64.4 \\
+             & Cl.\ swap    &  5 & 56.8 & 637 & 43.5 & 304 & +13.3 & 70.8 \\
+             & Cl.\ shift   &  5 & 42.8 & 418 & 30.1 & 126 & +12.7 & 68.9 \\
+    \midrule
+    Yelp-2c  & Sem.\ shift  &  4 & 86.0 & 314 & 82.1 & 138 & +3.8 & 82.5 \\
+             & Cl.\ swap    &  5 & 85.4 & 318 & 75.0 & 153 & +10.4 & 86.4 \\
+             & Cl.\ shift   &  5 & 67.4 & 211 & 54.7 & 79 & +12.8 & 76.7 \\
+    \midrule
+    Yelp-5c  & Sem.\ shift  &  4 & 45.8 & 337 & 41.1 & 163 & +4.7 & 41.6 \\
+             & Cl.\ swap    &  5 & 42.9 & 313 & 39.1 & 170 & +3.7 & 46.5 \\
+             & Cl.\ shift   &  5 & 40.9 & 274 & 34.0 & 139 & +6.9 & 45.7 \\
+    \midrule
+    Tech     & Real         &  1 & 72.0 & 6 & 69.2 & 3 & +2.8 & 92.1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

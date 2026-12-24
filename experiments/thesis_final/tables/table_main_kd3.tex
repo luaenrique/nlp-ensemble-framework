@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Mean windowed macro-F1 ($\times 100$) by dataset family and drift
+  regime, for the single configuration J/gl/JSD/W100 and the
+  Rolling detector at $k_{\text{drift}}=3$, applied unchanged to every stream
+  (no per-dataset tuning). Base.\ is the same encoder and window without
+  adaptation. Bench.\ is the supervised DA-Dual-SBERT method, which consumes
+  every label in the stream. $\Delta_{\text{B}}$ is the gain of adaptation
+  over its own baseline, which is what the method contributes;
+  $\Delta_{\text{S}}$ is the distance to the supervised benchmark.
+  The $\pm$ term is the standard deviation across the five seeds, pooled over
+  the streams of the block. Families are reported separately because Yelp-5c
+  is a five-class problem whose macro-F1 is structurally lower; pooling it
+  masks the result under semantic shift.}
+  \label{tab:main-kd3}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llrr@{\,}lrrrr@{}}
+    \toprule
+    Dataset & Regime & $n$ & \multicolumn{2}{c}{Ours} & Base. & Bench. & $\Delta_{\text{B}}$ & $\Delta_{\text{S}}$ \\
+    \midrule
+    Airbnb   & Sem.\ shift  &  5 & 63.5 & $\pm$4.2  & 32.6 & 64.4 & $+30.9$ & $-1.0$ \\
+             & Cl.\ swap    &  5 & 56.8 & $\pm$8.5  & 9.4 & 70.8 & $+47.4$ & $-14.0$ \\
+             & Cl.\ shift   &  5 & 42.8 & $\pm$10.3 & 17.1 & 68.9 & $+25.8$ & $-26.1$ \\
+    \midrule
+    Yelp-2c  & Sem.\ shift  &  4 & 86.0 & $\pm$2.2  & 45.6 & 82.5 & $+40.4$ & $+3.5$ \\
+             & Cl.\ swap    &  5 & 85.4 & $\pm$5.1  & 29.9 & 86.4 & $+55.5$ & $-0.9$ \\
+             & Cl.\ shift   &  5 & 67.4 & $\pm$8.7  & 35.4 & 76.7 & $+32.1$ & $-9.2$ \\
+    \midrule
+    Yelp-5c  & Sem.\ shift  &  4 & 45.8 & $\pm$4.2  & 14.6 & 41.6 & $+31.2$ & $+4.2$ \\
+             & Cl.\ swap    &  5 & 42.9 & $\pm$7.5  & 8.3 & 46.5 & $+34.6$ & $-3.6$ \\
+             & Cl.\ shift   &  5 & 40.9 & $\pm$9.1  & 10.0 & 45.7 & $+30.8$ & $-4.8$ \\
+    \midrule
+    Tech     & Real         &  1 & 72.0 & $\pm$6.5  & 79.4 & 92.1 & $-7.4$ & $-20.1$ \\
+    \midrule
+    All      &              & 44 & 59.0 & $\pm$6.8  & 23.5 & 65.6 & $+35.5$ & $-6.5$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
